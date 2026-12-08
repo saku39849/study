@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Unit 6 単元テスト 語句対策クイズ</title>
+  <style>
+    :root {
+      --primary: #2563eb;
+      --primary-hover: #1d4ed8;
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --text: #1e293b;
+      --muted: #64748b;
+      --correct: #16a34a;
+      --correct-bg: #dcfce7;
+      --wrong: #dc2626;
+      --wrong-bg: #fee2e2;
+      --border: #e2e8f0;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Hiragino Kaku Gothic ProN", sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      margin: 0;
+      padding: 20px 16px 60px;
+      line-height: 1.6;
+    }
+
+    .container {
+      max-width: 760px;
+      margin: 0 auto;
+    }
+
+    header {
+      text-align: center;
+      margin-bottom: 24px;
+    }
+    h1 {
+      font-size: 1.5rem;
+      margin: 0 0 8px;
+    }
+    .subtitle {
+      color: var(--muted);
+      font-size: 0.9rem;
+      margin: 0;
+    }
+
+    .controls {
+      display: flex;
+      gap: 10px;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin-bottom: 20px;
+    }
+
+    button {
+      background-color: var(--primary);
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      padding: 10px 18px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.15s;
+    }
+    button:hover { background-color: var(--primary-hover); }
+    button.secondary {
+      background-color: #fff;
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+    button.secondary:hover { background-color: #f1f5f9; }
+
+    .score-board {
+      background: var(--card);
+      border: 2px solid var(--primary);
+      border-radius: 12px;
+      padding: 16px;
+      text-align: center;
+      margin-bottom: 20px;
+      font-size: 1.1rem;
+      font-weight: bold;
+      display: none;
+    }
+
+    .question-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px 20px;
+      margin-bottom: 16px;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+    }
+    .question-card.is-correct {
+      border-color: var(--correct);
+      background-color: #f0fdf4;
+    }
+    .question-card.is-wrong {
+      border-color: var(--wrong);
+      background-color: #fef2f2;
+    }
+
+    .jp-text {
+      font-weight: 700;
+      margin-bottom: 12px;
+      font-size: 1rem;
+    }
+
+    .en-sentence {
+      font-size: 1.05rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      line-height: 2.1;
+    }
+
+    input.blank {
+      border: none;
+      border-bottom: 2px solid #94a3b8;
+      background: #f1f5f9;
+      border-radius: 4px 4px 0 0;
+      padding: 2px 6px;
+      font-size: 1rem;
+      font-family: inherit;
+      color: var(--text);
+      text-align: center;
+      outline: none;
+      transition: border-color 0.15s, background 0.15s;
+    }
+    input.blank:focus {
+      border-bottom-color: var(--primary);
+      background: #e0e7ff;
+    }
+    input.blank.correct {
+      border-bottom-color: var(--correct);
+      background: var(--correct-bg);
+      color: #14532d;
+      font-weight: bold;
+    }
+    input.blank.wrong {
+      border-bottom-color: var(--wrong);
+      background: var(--wrong-bg);
+      color: #7f1d1d;
+    }
+
+    .feedback {
+      margin-top: 12px;
+      padding-top: 10px;
+      border-top: 1px dashed var(--border);
+      font-size: 0.9rem;
+      display: none;
+    }
+    .feedback.show { display: block; }
+    .answer-key {
+      font-weight: bold;
+      color: var(--primary);
+      margin-bottom: 4px;
+    }
+    .grammar-note {
+      color: var(--muted);
+    }
+
+    .bottom-actions {
+      text-align: center;
+      margin-top: 28px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Unit 6 単元テスト 語句対策クイズ</h1>
+      <p class="subtitle">空欄に当てはまる英単語を入力して「採点する」を押してください</p>
+    </header>
+
+    <div class="controls">
+      <button class="secondary" onclick="resetQuiz(false)">順番通りリセット</button>
+      <button class="secondary" onclick="resetQuiz(true)">シャッフルして出題</button>
+      <button class="secondary" onclick="toggleAllAnswers()">答え・解説をすべて表示</button>
+    </div>
+
+    <div id="scoreBoard" class="score-board"></div>
+    <div id="quizContainer"></div>
+
+    <div class="bottom-actions">
+      <button onclick="gradeQuiz()">採点する</button>
+    </div>
+  </div>
+
+  <script>
+    const quizData = [
+      {
+        id: 1,
+        jp: "学校に行ければいいのに。",
+        parts: ["I ", null, " I ", null, " ", null, " to school."],
+        answers: ["wish", "could", "go"],
+        full: "I wish I could go to school.",
+        note: "【仮定法過去】I wish + 主語 + 過去形 で「〜だったらいいのに」を表します。"
+      },
+      {
+        id: 2,
+        jp: "あなたは今までにこのように感じたことはありますか。",
+        parts: ["Have you ever ", null, " ", null, " ", null, "?"],
+        answers: ["felt", "this", "way"],
+        full: "Have you ever felt this way?",
+        note: "【現在完了（経験）】Have you ever + 過去分詞 / this way（このように）。"
+      },
+      {
+        id: 3,
+        jp: "未使用の学用品を私たちに送ってください。",
+        parts: [null, " ", null, " ", null, " school ", null, "."],
+        answers: ["Send", "us", "unused", "supplies"],
+        full: "Send us unused school supplies.",
+        note: "【命令文】Send + 人 + モノ（人にモノを送る）。school supplies（学用品）。"
+      },
+      {
+        id: 4,
+        jp: "あなたたちは海外の子供たちにそれらを寄付することができます。",
+        parts: ["You can ", null, " them to children ", null, "."],
+        answers: ["donate", "abroad"],
+        full: "You can donate them to children abroad.",
+        note: "donate A to B（AをBに寄付する） / abroad（海外へ・海外の）。"
+      },
+      {
+        id: 5,
+        jp: "それまでに、26万個より多くのランドセルが送られています。",
+        parts: [null, " ", null, ", ", null, " ", null, " 260,000 backpacks have ", null, " ", null, "."],
+        answers: ["So", "far", "more", "than", "been", "sent"],
+        full: "So far, more than 260,000 backpacks have been sent.",
+        note: "So far（今のところ・それまでに） / have been + 過去分詞（現在完了の受動態）。"
+      },
+      {
+        id: 6,
+        jp: "もし勉強しなかったら、読んだり書いたりできないでしょう。",
+        parts: ["If you ", null, " ", null, ", you ", null, " read or write."],
+        answers: ["didn't", "study", "couldn't"],
+        full: "If you didn't study, you couldn't read or write.",
+        note: "【仮定法過去】If + 主語 + 過去形, 主語 + could(would) + 原形。"
+      },
+      {
+        id: 7,
+        jp: "学校のない生活を想像してください。",
+        parts: [null, " your life ", null, " school."],
+        answers: ["Imagine", "without"],
+        full: "Imagine your life without school.",
+        note: "Imagine（〜を想像する） / without（〜なしで・〜のない）。"
+      },
+      {
+        id: 8,
+        jp: "もしあなたが読み書きできなければ、本から情報を得ることができないでしょう。",
+        parts: ["If you ", null, " ", null, ", you ", null, " get information ", null, " books."],
+        answers: ["were", "illiterate", "couldn't", "through"],
+        full: "If you were illiterate, you couldn't get information through books.",
+        note: "仮定法のbe動詞は原則 were を使用。illiterate（読み書きができない）/ through（〜を通して）。"
+      },
+      {
+        id: 9,
+        jp: "もし、彼が私の電話番号を知っていれば、私に電話をかけてくれるのにな。",
+        parts: ["If he ", null, " my phone number, he ", null, " ", null, " me."],
+        answers: ["knew", "would", "call"],
+        full: "If he knew my phone number, he would call me.",
+        note: "【仮定法過去】know の過去形 knew と will の過去形 would を使います。"
+      },
+      {
+        id: 10,
+        jp: "生徒たちは学校の用意ができています。",
+        parts: ["Students are ", null, " ", null, " school."],
+        answers: ["ready", "for"],
+        full: "Students are ready for school.",
+        note: "be ready for 〜（〜の準備ができている）。"
+      },
+      {
+        id: 11,
+        jp: "子供たちは屋外でランドセルを机として使うことができます。",
+        parts: ["Children can use backpacks ", null, " desks ", null, " the ", null, " ", null, "."],
+        answers: ["as", "in", "open", "air"],
+        full: "Children can use backpacks as desks in the open air.",
+        note: "use A as B（AをBとして使う） / in the open air（屋外で）。"
+      },
+      {
+        id: 12,
+        jp: "ランドセルの大部分はペンとノートと一緒に届きます。",
+        parts: [null, " ", null, " backpacks come with pens and notebooks."],
+        answers: ["Most", "of"],
+        full: "Most of backpacks come with pens and notebooks.",
+        note: "Most of 〜（〜の大部分） / come with 〜（〜と一緒に届く・〜が付いている）。"
+      },
+      {
+        id: 13,
+        jp: "そのことが彼らの両親に息子や娘を学校に通わせるように促すことになります。",
+        parts: ["It ", null, " their ", null, " ", null, " send their ", null, " (and) ", null, " to school."],
+        answers: ["encourages", "parents", "to", "sons", "daughters"],
+        full: "It encourages their parents to send their sons and daughters to school.",
+        note: "encourage + 人 + to + 動詞の原形（人に〜するよう促す）。主語が It なので三単現の s をつけます。"
+      },
+      {
+        id: 14,
+        jp: "他の物品やサービスが地球上のあちこちである国から別の国へと移動しています。",
+        parts: [null, " goods and ", null, " travel from ", null, " country to ", null, " all around the ", null, "."],
+        answers: ["Other", "services", "one", "another", "globe"],
+        full: "Other goods and services travel from one country to another all around the globe.",
+        note: "from one 〜 to another（ある〜から別の〜へ） / the globe（地球）。"
+      },
+      {
+        id: 15,
+        jp: "日本は生き残るために外国との貿易に頼っています。",
+        parts: ["Japan ", null, " ", null, " foreign trade ", null, " its ", null, "."],
+        answers: ["depends", "on", "for", "survival"],
+        full: "Japan depends on foreign trade for its survival.",
+        note: "depend on A for B（BのためにAに頼る） / survival（生き残り・生存）。"
+      },
+      {
+        id: 16,
+        jp: "私たちが食べている鶏肉の3分の1は外国から来ています。",
+        parts: [null, " ", null, " the chicken ", null, " we eat ", null, " from other countries."],
+        answers: ["one-third", "of", "that", "comes"],
+        full: "One-third of the chicken that we eat comes from other countries.",
+        note: "one-third（3分の1） / that（関係代名詞） / 主語が単数扱いなので comes。"
+      },
+      {
+        id: 17,
+        jp: "もし私たちが鶏肉を輸入しなかったら、フライドチキンはかなり高価になっているでしょう。",
+        parts: ["If we ", null, " ", null, " chicken, fried chicken ", null, " be ", null, " ", null, "."],
+        answers: ["didn't", "import", "would", "quite", "expensive"],
+        full: "If we didn't import chicken, fried chicken would be quite expensive.",
+        note: "import（輸入する） / quite（かなり） / expensive（高価な）。"
+      },
+      {
+        id: 18,
+        jp: "実際、多くの商品が海外で作られています。",
+        parts: [null, " ", null, ", many products are made in other countries."],
+        answers: ["In", "fact"],
+        full: "In fact, many products are made in other countries.",
+        note: "In fact（実際・実は） / are made（作られている：受動態）。"
+      },
+      {
+        id: 19,
+        jp: "電子機器も例外ではありません。",
+        parts: [null, " devices are ", null, " ", null, "."],
+        answers: ["Electronic", "no", "exception"],
+        full: "Electronic devices are no exception.",
+        note: "Electronic（電子の） / be no exception（例外ではない）。"
+      },
+      {
+        id: 20,
+        jp: "私たちの外国との関係はますます相互依存するようになっています。",
+        parts: ["Our ", null, " with foreign countries are becoming ", null, " and ", null, " ", null, "."],
+        answers: ["relationships", "more", "more", "interdependent"],
+        full: "Our relationships with foreign countries are becoming more and more interdependent.",
+        note: "more and more 〜（ますます〜） / interdependent（相互に依存し合う）。"
+      }
+    ];
+
+    let currentQuestions = [...quizData];
+    let showAll = false;
+
+    function normalize(str) {
+      return str
+        .trim()
+        .toLowerCase()
+        .replace(/[’‘]/g, "'")
+        .replace(/\s+/g, " ");
+    }
+
+    function renderQuiz() {
+      const container = document.getElementById("quizContainer");
+      container.innerHTML = "";
+      document.getElementById("scoreBoard").style.display = "none";
+
+      currentQuestions.forEach((q, idx) => {
+        const card = document.createElement("div");
+        card.className = "question-card";
+        card.id = `card-${idx}`;
+
+        const jp = document.createElement("div");
+        jp.className = "jp-text";
+        jp.textContent = `(${q.id}) ${q.jp}`;
+        card.appendChild(jp);
+
+        const en = document.createElement("div");
+        en.className = "en-sentence";
+
+        let blankIndex = 0;
+        q.parts.forEach(part => {
+          if (part !== null) {
+            const span = document.createElement("span");
+            span.textContent = part;
+            en.appendChild(span);
+          } else {
+            const ans = q.answers[blankIndex];
+            const input = document.createElement("input");
+            input.type = "text";
+            input.className = "blank";
+            input.dataset.qIdx = idx;
+            input.dataset.bIdx = blankIndex;
+            input.autocomplete = "off";
+            input.autocapitalize = "none";
+            input.spellcheck = false;
+            input.style.width = `${Math.max(ans.length * 11 + 20, 64)}px`;
+            en.appendChild(input);
+            blankIndex++;
+          }
+        });
+        card.appendChild(en);
+
+        const fb = document.createElement("div");
+        fb.className = "feedback" + (showAll ? " show" : "");
+        fb.id = `fb-${idx}`;
+        fb.innerHTML = `
+          <div class="answer-key">正解：${q.full}</div>
+          <div class="grammar-note">${q.note}</div>
+        `;
+        card.appendChild(fb);
+
+        container.appendChild(card);
+      });
+    }
+
+    function gradeQuiz() {
+      let correctCount = 0;
+
+      currentQuestions.forEach((q, idx) => {
+        const card = document.getElementById(`card-${idx}`);
+        const fb = document.getElementById(`fb-${idx}`);
+        const inputs = card.querySelectorAll("input.blank");
+        let allBlankCorrect = true;
+
+        inputs.forEach((input, bIdx) => {
+          const userVal = normalize(input.value);
+          const expected = normalize(q.answers[bIdx]);
+
+          input.classList.remove("correct", "wrong");
+
+          // (13)はプリント表記の encourage と三単現の encourages の両方を許容
+          const isMatch =
+            userVal === expected ||
+            (q.id === 13 && bIdx === 0 && userVal === "encourage");
+
+          if (isMatch) {
+            input.classList.add("correct");
+          } else {
+            input.classList.add("wrong");
+            allBlankCorrect = false;
+          }
+        });
+
+        card.classList.remove("is-correct", "is-wrong");
+        if (allBlankCorrect) {
+          card.classList.add("is-correct");
+          correctCount++;
+        } else {
+          card.classList.add("is-wrong");
+        }
+        fb.classList.add("show");
+      });
+
+      const scoreBoard = document.getElementById("scoreBoard");
+      scoreBoard.textContent = `結果：${currentQuestions.length} 問中 ${correctCount} 問正解！`;
+      scoreBoard.style.display = "block";
+      scoreBoard.scrollIntoView({ behavior: "smooth", block: "center" });
+    }
+
+    function resetQuiz(shuffle) {
+      showAll = false;
+      currentQuestions = [...quizData];
+      if (shuffle) {
+        for (let i = currentQuestions.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [currentQuestions[i], currentQuestions[j]] = [currentQuestions[j], currentQuestions[i]];
+        }
+      }
+      renderQuiz();
+    }
+
+    function toggleAllAnswers() {
+      showAll = !showAll;
+      document.querySelectorAll(".feedback").forEach(el => {
+        el.classList.toggle("show", showAll);
+      });
+    }
+
+    renderQuiz();
+  </script>
+</body>
+</html>

@@ -1,930 +1,990 @@
 <!DOCTYPE html>
 <html lang="ja">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>歴史年号＆応用テスト対策トレーナー v4</title>
-  <style>
-    :root {
-      --bg: #0f172a;
-      --card: #1e293b;
-      --card-2: #273549;
-      --text: #f8fafc;
-      --muted: #94a3b8;
-      --accent: #38bdf8;
-      --accent-2: #f43f5e;
-      --warn: #f59e0b;
-      --ok: #22c55e;
-      --ng: #ef4444;
-      --border: #334155;
-    }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>中3 保健体育 定期テスト対策（保健編6章）</title>
+<style>
+  :root {
+    --primary: #2563eb;
+    --primary-dark: #1d4ed8;
+    --bg: #f1f5f9;
+    --card: #ffffff;
+    --text: #1e293b;
+    --sub: #64748b;
+    --success: #16a34a;
+    --danger: #dc2626;
+    --border: #e2e8f0;
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.5;
+  }
+  header {
+    background: linear-gradient(135deg, #1e40af, #3b82f6);
+    color: #fff;
+    padding: 16px;
+    text-align: center;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.12);
+  }
+  header h1 { margin: 0; font-size: 1.15rem; }
+  header p { margin: 4px 0 0; font-size: 0.8rem; opacity: 0.9; }
 
-    * {
-      box-sizing: border-box;
-      -webkit-tap-highlight-color: transparent;
-    }
+  .container {
+    max-width: 640px;
+    margin: 0 auto;
+    padding: 14px;
+  }
 
-    body {
-      margin: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Yu Gothic", sans-serif;
-      background: linear-gradient(160deg, #0f172a 0%, #172033 100%);
-      color: var(--text);
-      min-height: 100vh;
-      padding: 14px;
-    }
+  /* コントロールパネル */
+  .controls {
+    background: var(--card);
+    border-radius: 12px;
+    padding: 12px;
+    margin-bottom: 14px;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.06);
+  }
+  .tabs {
+    display: flex;
+    gap: 6px;
+    overflow-x: auto;
+    padding-bottom: 6px;
+    margin-bottom: 10px;
+  }
+  .tab-btn {
+    flex-shrink: 0;
+    padding: 6px 12px;
+    border-radius: 20px;
+    border: 1px solid var(--border);
+    background: #f8fafc;
+    color: var(--text);
+    font-size: 0.82rem;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .tab-btn.active {
+    background: var(--primary);
+    color: #fff;
+    border-color: var(--primary);
+  }
 
-    .app {
-      max-width: 820px;
-      margin: 0 auto;
-    }
+  .mode-row {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+  }
+  .mode-switch {
+    display: flex;
+    background: #e2e8f0;
+    border-radius: 8px;
+    padding: 3px;
+  }
+  .mode-btn {
+    border: none;
+    background: transparent;
+    padding: 6px 12px;
+    border-radius: 6px;
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: var(--sub);
+    cursor: pointer;
+  }
+  .mode-btn.active {
+    background: #fff;
+    color: var(--primary);
+    box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+  }
+  .sub-actions {
+    display: flex;
+    gap: 6px;
+  }
+  .mini-btn {
+    border: 1px solid var(--border);
+    background: #fff;
+    color: var(--text);
+    padding: 6px 10px;
+    border-radius: 8px;
+    font-size: 0.78rem;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .mini-btn.active-miss {
+    background: #fef2f2;
+    color: var(--danger);
+    border-color: #fca5a5;
+  }
 
-    header {
-      background: linear-gradient(135deg, rgba(56, 189, 248, 0.22), rgba(244, 63, 94, 0.22));
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 16px 18px;
-      margin-bottom: 12px;
-    }
+  /* 進捗バー */
+  .progress-wrap {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 12px;
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: var(--sub);
+  }
+  .progress-bar {
+    flex: 1;
+    height: 8px;
+    background: #cbd5e1;
+    border-radius: 4px;
+    overflow: hidden;
+  }
+  .progress-fill {
+    height: 100%;
+    background: var(--primary);
+    width: 0%;
+    transition: width 0.25s ease;
+  }
 
-    h1 {
-      margin: 0 0 4px;
-      font-size: 1.28rem;
-    }
+  /* 問題カード */
+  .card {
+    background: var(--card);
+    border-radius: 14px;
+    padding: 20px 16px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.06);
+    margin-bottom: 14px;
+  }
+  .badge-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+  }
+  .unit-badge {
+    display: inline-block;
+    font-size: 0.75rem;
+    font-weight: 700;
+    padding: 3px 9px;
+    border-radius: 6px;
+    background: #dbeafe;
+    color: #1e40af;
+  }
+  .type-badge {
+    font-size: 0.72rem;
+    color: var(--sub);
+    font-weight: 600;
+  }
+  .question-text {
+    font-size: 1.05rem;
+    font-weight: 700;
+    margin: 8px 0 16px;
+    white-space: pre-wrap;
+  }
 
-    .sub {
-      margin: 0;
-      color: var(--muted);
-      font-size: 0.85rem;
-    }
+  /* 4択ボタン */
+  .choices {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .choice-btn {
+    width: 100%;
+    text-align: left;
+    padding: 13px 14px;
+    border: 2px solid var(--border);
+    border-radius: 10px;
+    background: #fff;
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: var(--text);
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  .choice-btn:active { transform: scale(0.99); }
+  .choice-btn.correct {
+    border-color: var(--success);
+    background: #f0fdf4;
+    color: #14532d;
+  }
+  .choice-btn.wrong {
+    border-color: var(--danger);
+    background: #fef2f2;
+    color: #7f1d1d;
+  }
+  .choice-btn:disabled { cursor: default; }
 
-    .controls {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 12px;
-      margin-bottom: 12px;
-      display: grid;
-      gap: 10px;
-    }
+  /* 解説ボックス */
+  .explain-box {
+    margin-top: 14px;
+    padding: 12px;
+    border-radius: 10px;
+    background: #f8fafc;
+    border-left: 4px solid var(--primary);
+    font-size: 0.88rem;
+    display: none;
+  }
+  .explain-box.show { display: block; }
+  .explain-title { font-weight: 700; margin-bottom: 4px; }
 
-    .mode-tabs {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 6px;
-    }
+  /* 暗記カードモード */
+  .flash-answer {
+    display: none;
+    margin-top: 14px;
+    padding: 14px;
+    background: #f0fdf4;
+    border: 1px solid #bbf7d0;
+    border-radius: 10px;
+  }
+  .flash-answer.show { display: block; }
+  .flash-ans-main {
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: #15803d;
+    margin-bottom: 6px;
+  }
+  .flash-note {
+    font-size: 0.85rem;
+    color: #334155;
+  }
+  .reveal-btn {
+    width: 100%;
+    padding: 13px;
+    border: none;
+    border-radius: 10px;
+    background: var(--primary);
+    color: #fff;
+    font-size: 0.95rem;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .judge-row {
+    display: none;
+    gap: 10px;
+    margin-top: 12px;
+  }
+  .judge-row.show { display: flex; }
+  .judge-btn {
+    flex: 1;
+    padding: 12px;
+    border: none;
+    border-radius: 10px;
+    font-size: 0.92rem;
+    font-weight: 700;
+    color: #fff;
+    cursor: pointer;
+  }
+  .btn-ok { background: var(--success); }
+  .btn-ng { background: var(--danger); }
 
-    .mode-btn {
-      background: var(--card-2);
-      color: var(--text);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 10px 4px;
-      font-weight: 700;
-      font-size: 0.82rem;
-      cursor: pointer;
-    }
+  /* 次へボタン */
+  .next-btn {
+    width: 100%;
+    padding: 14px;
+    border: none;
+    border-radius: 12px;
+    background: #0f172a;
+    color: #fff;
+    font-size: 0.98rem;
+    font-weight: 700;
+    cursor: pointer;
+    display: none;
+  }
+  .next-btn.show { display: block; }
 
-    .mode-btn.active {
-      background: linear-gradient(135deg, #0284c7, #e11d48);
-      border-color: transparent;
-      color: #fff;
-    }
-
-    .filter-row {
-      display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-    }
-
-    select {
-      background: var(--card-2);
-      color: var(--text);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 8px 10px;
-      font-size: 0.85rem;
-      cursor: pointer;
-    }
-
-    .stats {
-      display: flex;
-      gap: 12px;
-      font-size: 0.84rem;
-      color: var(--muted);
-    }
-
-    .stats strong {
-      color: var(--accent);
-    }
-
-    .stats strong.weak-num {
-      color: var(--warn);
-    }
-
-    .panel {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 16px;
-      min-height: 310px;
-    }
-
-    .q-meta {
-      display: inline-block;
-      font-size: 0.76rem;
-      padding: 4px 10px;
-      border-radius: 999px;
-      background: rgba(56, 189, 248, 0.15);
-      color: var(--accent);
-      margin-bottom: 10px;
-      font-weight: 700;
-    }
-
-    .q-title {
-      font-size: 1.06rem;
-      line-height: 1.6;
-      margin: 0 0 12px;
-      font-weight: 700;
-    }
-
-    .hint-box {
-      background: rgba(245, 158, 11, 0.12);
-      border: 1px solid rgba(245, 158, 11, 0.4);
-      border-radius: 10px;
-      padding: 10px 12px;
-      font-size: 0.88rem;
-      color: #fde68a;
-      margin-bottom: 12px;
-      display: none;
-    }
-
-    .hint-box.show {
-      display: block;
-    }
-
-    .choices {
-      display: grid;
-      gap: 9px;
-    }
-
-    .choice-btn {
-      text-align: left;
-      background: var(--card-2);
-      color: var(--text);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 12px 14px;
-      font-size: 0.94rem;
-      line-height: 1.45;
-      cursor: pointer;
-    }
-
-    .choice-btn.correct {
-      background: rgba(34, 197, 94, 0.22);
-      border-color: var(--ok);
-    }
-
-    .choice-btn.wrong {
-      background: rgba(239, 68, 68, 0.22);
-      border-color: var(--ng);
-    }
-
-    .order-area {
-      display: grid;
-      gap: 12px;
-    }
-
-    .picked-box {
-      background: #131c2e;
-      border: 1px dashed #475569;
-      border-radius: 12px;
-      padding: 12px;
-      min-height: 98px;
-    }
-
-    .picked-label {
-      font-size: 0.78rem;
-      color: var(--muted);
-      margin-bottom: 8px;
-    }
-
-    .picked-list {
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-    }
-
-    .picked-chip {
-      background: rgba(56, 189, 248, 0.16);
-      border: 1px solid rgba(56, 189, 248, 0.45);
-      border-radius: 8px;
-      padding: 8px 10px;
-      font-size: 0.9rem;
-    }
-
-    .sheet-item {
-      background: var(--card-2);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 12px;
-      margin-bottom: 9px;
-      cursor: pointer;
-    }
-
-    .sheet-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-    }
-
-    .sheet-hint {
-      margin-top: 6px;
-      font-size: 0.82rem;
-      color: var(--muted);
-    }
-
-    .mask {
-      background: #0f172a;
-      color: transparent;
-      border-radius: 6px;
-      padding: 2px 8px;
-      border: 1px solid #475569;
-      user-select: none;
-      display: inline-block;
-    }
-
-    .mask.revealed {
-      background: rgba(34, 197, 94, 0.16);
-      color: #86efac;
-      border-color: rgba(34, 197, 94, 0.45);
-    }
-
-    .feedback {
-      margin-top: 14px;
-      padding: 12px 14px;
-      border-radius: 12px;
-      font-size: 0.9rem;
-      line-height: 1.58;
-      display: none;
-    }
-
-    .feedback.show {
-      display: block;
-    }
-
-    .feedback.ok {
-      background: rgba(34, 197, 94, 0.15);
-      border: 1px solid rgba(34, 197, 94, 0.5);
-    }
-
-    .feedback.ng {
-      background: rgba(239, 68, 68, 0.15);
-      border: 1px solid rgba(239, 68, 68, 0.5);
-    }
-
-    .actions {
-      margin-top: 14px;
-      display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-
-    .primary-btn {
-      background: var(--accent);
-      color: #061322;
-      border: none;
-      border-radius: 10px;
-      padding: 10px 15px;
-      font-weight: 800;
-      font-size: 0.9rem;
-      cursor: pointer;
-    }
-
-    .secondary-btn {
-      background: var(--card-2);
-      color: var(--text);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 10px 13px;
-      font-weight: 700;
-      font-size: 0.86rem;
-      cursor: pointer;
-    }
-
-    .danger-btn {
-      background: rgba(239, 68, 68, 0.16);
-      color: #fca5a5;
-      border: 1px solid rgba(239, 68, 68, 0.45);
-      border-radius: 10px;
-      padding: 10px 13px;
-      font-weight: 700;
-      font-size: 0.86rem;
-      cursor: pointer;
-    }
-  </style>
+  /* 結果画面 */
+  .result-card {
+    text-align: center;
+    padding: 28px 16px;
+  }
+  .score-big {
+    font-size: 2.4rem;
+    font-weight: 800;
+    color: var(--primary);
+    margin: 10px 0;
+  }
+  .retry-btn {
+    margin-top: 12px;
+    padding: 12px 24px;
+    border: none;
+    border-radius: 10px;
+    background: var(--primary);
+    color: #fff;
+    font-size: 0.95rem;
+    font-weight: 700;
+    cursor: pointer;
+  }
+</style>
 </head>
 <body>
-  <div class="app">
-    <header>
-      <h1>歴史年号＆応用テスト対策トレーナー v4</h1>
-      <p class="sub">全範囲・順番並べ・応用4択・つながりクイズ・苦手自動復習・赤シート対応</p>
-    </header>
 
-    <div class="controls">
-      <div class="mode-tabs">
-        <button class="mode-btn active" data-mode="order">順番並べ</button>
-        <button class="mode-btn" data-mode="quiz">応用4択</button>
-        <button class="mode-btn" data-mode="weak">苦手復習</button>
-        <button class="mode-btn" data-mode="sheet">赤シート</button>
+<header>
+  <h1>中3 保健体育 定期テスト対策</h1>
+  <p>保健編 6章「健康と環境」全単元まとめ（全46問）</p>
+</header>
+
+<div class="container">
+  <div class="controls">
+    <div class="tabs" id="unitTabs">
+      <button class="tab-btn active" data-unit="all">すべて</button>
+      <button class="tab-btn" data-unit="3">3. 空気と換気</button>
+      <button class="tab-btn" data-unit="4">4. 水の役割</button>
+      <button class="tab-btn" data-unit="5">5. 廃棄物処理</button>
+      <button class="tab-btn" data-unit="6">6. 環境問題</button>
+    </div>
+    <div class="mode-row">
+      <div class="mode-switch">
+        <button class="mode-btn active" id="modeQuiz">4択クイズ</button>
+        <button class="mode-btn" id="modeFlash">暗記カード（記述対応）</button>
       </div>
-
-      <div class="filter-row">
-        <div style="display:flex;gap:8px;flex-wrap:wrap;">
-          <select id="eraFilter">
-            <option value="ALL">すべての時代・分野</option>
-            <option value="古代">古代（原始〜飛鳥・奈良・平安）</option>
-            <option value="中世">中世（鎌倉・南北朝・室町）</option>
-            <option value="近世">近世（安土桃山・江戸）</option>
-            <option value="近代">近代（明治・大正・戦前昭和）</option>
-            <option value="現代">現代（戦後昭和・平成・令和）</option>
-            <option value="世界史">世界史・同時代の動き</option>
-          </select>
-
-          <select id="orderDir">
-            <option value="asc">古い順（昔 → 今）</option>
-            <option value="desc">新しい順（今 → 昔）</option>
-          </select>
-        </div>
-
-        <div class="stats">
-          <span>正解: <strong id="scoreCount">0</strong></span>
-          <span>連続: <strong id="streakCount">0</strong></span>
-          <span>苦手: <strong id="weakCount" class="weak-num">0</strong></span>
-        </div>
+      <div class="sub-actions">
+        <button class="mini-btn" id="missFilterBtn">苦手のみ (0)</button>
+        <button class="mini-btn" id="shuffleBtn">シャッフル</button>
       </div>
     </div>
-
-    <div class="panel" id="panel"></div>
   </div>
 
-  <script>
-    const EVENTS = [
-      // 古代
-      { id: "e001", year: -221, label: "前221年", text: "秦の始皇帝が中国を統一する", era: "世界史", hint: "万里の長城・兵馬俑。文字や貨幣を統一" },
-      { id: "e002", year: -202, label: "前202年", text: "漢（前漢）が中国を統一する", era: "世界史", hint: "シルクロードが開かれ、儒学が重視される" },
-      { id: "e003", year: 57, label: "57年", text: "倭の奴国の王が漢（後漢）に使いを送る", era: "古代", hint: "光武帝から「漢委奴国王」の金印を授かる" },
-      { id: "e004", year: 105, label: "105年", text: "中国で製紙法が改良される（蔡倫）", era: "世界史", hint: "後漢の時代。のちにイスラム世界を経てヨーロッパへ" },
-      { id: "e005", year: 239, label: "239年", text: "邪馬台国の卑弥呼が魏に使いを送る", era: "古代", hint: "「親魏倭王」の称号と銅鏡100枚などを贈られる" },
-      { id: "e006", year: 313, label: "313年", text: "ローマ帝国がキリスト教を公認する", era: "世界史", hint: "コンスタンティヌス帝のミラノ勅令" },
-      { id: "e007", year: 391, label: "391年頃", text: "倭が高句麗と戦う", era: "古代", hint: "広開土王（好太王）の碑に記される" },
-      { id: "e008", year: 395, label: "395年", text: "ローマ帝国が東西に分裂する", era: "世界史", hint: "西ローマ帝国は476年に滅亡" },
-      { id: "e009", year: 478, label: "478年", text: "倭王武が中国の南朝に使いを送る", era: "古代", hint: "ワカタケル大王（雄略天皇）。鉄剣銘文と一致" },
-      { id: "e010", year: 538, label: "538年（または552年）", text: "百済から仏像・経典がおくられる（仏教の伝来）", era: "古代", hint: "聖明王から欽明天皇へ。蘇我氏と物部氏が対立" },
-      { id: "e011", year: 589, label: "589年", text: "隋が中国を統一する", era: "世界史", hint: "南北朝時代の終わり。日本の遣隋使派遣につながる" },
-      { id: "e012", year: 593, label: "593年", text: "聖徳太子（厩戸皇子）が政務に参加する", era: "古代", hint: "推古天皇の摂政。冠位十二階・十七条の憲法" },
-      { id: "e013", year: 607, label: "607年", text: "小野妹子を隋に送る（遣隋使）", era: "古代", hint: "対等な外交を目指し、法隆寺もこの頃建立" },
-      { id: "e014", year: 618, label: "618年", text: "唐が建国する", era: "世界史", hint: "律令制度を整え、日本の大化の改新・遣唐使に影響" },
-      { id: "e015", year: 645, label: "645年", text: "大化の改新が始まる", era: "古代", hint: "中大兄皇子と中臣鎌足が蘇我入鹿を倒し公地公民制へ" },
-      { id: "e016", year: 663, label: "663年", text: "白村江の戦い", era: "古代", hint: "百済復興を助けた倭軍が唐・新羅連合軍に大敗" },
-      { id: "e017", year: 672, label: "672年", text: "壬申の乱", era: "古代", hint: "大海人皇子が勝利し天武天皇として即位" },
-      { id: "e018", year: 701, label: "701年", text: "大宝律令ができる", era: "古代", hint: "藤原不比等らが中心。刑罰（律）と政治の決まり（令）" },
-      { id: "e019", year: 710, label: "710年", text: "都を奈良（平城京）に移す", era: "古代", hint: "「なんと（710）立派な平城京」。唐の長安をモデル" },
-      { id: "e020", year: 743, label: "743年", text: "墾田永年私財法が出される", era: "古代", hint: "新しく開墾した土地の永久私有を認め、荘園が生まれる" },
-      { id: "e021", year: 794, label: "794年", text: "都を京都（平安京）に移す", era: "古代", hint: "「なくよ（794）うぐいす平安京」。桓武天皇" },
-      { id: "e022", year: 894, label: "894年", text: "遣唐使派遣の延期が提案される（菅原道真）", era: "古代", hint: "「白紙（894）に戻そう遣唐使」。国風文化が発達" },
-      { id: "e023", year: 935, label: "935年", text: "平将門の乱が始まる", era: "古代", hint: "関東で反乱。西国では939年に藤原純友の乱" },
-      { id: "e024", year: 1016, label: "1016年", text: "藤原道長が摂政になる", era: "古代", hint: "摂関政治の全盛期。「この世をば…」の歌" },
-      { id: "e025", year: 1086, label: "1086年", text: "白河上皇の院政が始まる", era: "古代", hint: "天皇の位をゆずった上皇が政治を行う仕組み" },
+  <div class="progress-wrap">
+    <span id="progressText">1 / 46</span>
+    <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+    <span id="scoreText">正解: 0</span>
+  </div>
 
-      // 中世
-      { id: "e026", year: 1156, label: "1156年", text: "保元の乱", era: "中世", hint: "天皇家と摂関家の対立に源氏・平氏の武士が動員" },
-      { id: "e027", year: 1159, label: "1159年", text: "平治の乱", era: "中世", hint: "平清盛が源義朝を破り、平氏政権の基盤を固める" },
-      { id: "e028", year: 1167, label: "1167年", text: "平清盛が太政大臣になる", era: "中世", hint: "武士として初の太政大臣。日宋貿易を推進" },
-      { id: "e029", year: 1185, label: "1185年", text: "平氏がほろびる（壇ノ浦の戦い）・守護・地頭設置", era: "中世", hint: "源頼朝が国ごとに守護、荘園・公領ごとに地頭を設置" },
-      { id: "e030", year: 1192, label: "1192年", text: "源頼朝が征夷大将軍になる", era: "中世", hint: "「いいくに（1192）つくろう鎌倉幕府」" },
-      { id: "e031", year: 1206, label: "1206年", text: "チンギス・ハンがモンゴルを統一する", era: "世界史", hint: "のちにフビライ・ハンが元を建て日本へ襲来" },
-      { id: "e032", year: 1221, label: "1221年", text: "承久の乱", era: "中世", hint: "後鳥羽上皇が敗れ、幕府が六波羅探題を設置" },
-      { id: "e033", year: 1232, label: "1232年", text: "御成敗式目ができる（北条泰時）", era: "中世", hint: "武士のための最初の成文法（貞永式目）" },
-      { id: "e034", year: 1274, label: "1274年", text: "文永の役（1回目のモンゴル襲来・元寇）", era: "中世", hint: "集団戦法・てつはうに苦戦。暴風雨で元軍撤退" },
-      { id: "e035", year: 1281, label: "1281年", text: "弘安の役（2回目のモンゴル襲来）", era: "中世", hint: "防塁を築いて防戦。恩賞不足で御家人が窮乏" },
-      { id: "e036", year: 1297, label: "1297年", text: "永仁の徳政令", era: "中世", hint: "御家人の借金帳消し・売却地の無償返還を命じる" },
-      { id: "e037", year: 1333, label: "1333年", text: "鎌倉幕府がほろびる", era: "中世", hint: "後醍醐天皇や足利尊氏・新田義貞らの挙兵による" },
-      { id: "e038", year: 1334, label: "1334年", text: "建武の新政", era: "中世", hint: "後醍醐天皇による天皇中心の政治。武士の不満を招く" },
-      { id: "e039", year: 1338, label: "1338年", text: "足利尊氏が征夷大将軍になる", era: "中世", hint: "京都に室町幕府を開く。南北朝の動乱が続く" },
-      { id: "e040", year: 1392, label: "1392年", text: "南朝と北朝が統一される（足利義満）", era: "中世", hint: "南北朝の合一。金閣（鹿苑寺）の建築や日明貿易へ" },
-      { id: "e041", year: 1404, label: "1404年", text: "日明貿易（勘合貿易）が始まる", era: "中世", hint: "倭寇と区別するため「勘合」という合札を使用" },
-      { id: "e042", year: 1467, label: "1467年", text: "応仁の乱が始まる", era: "中世", hint: "将軍家の跡継ぎ争いから京都が焼け野原に。戦国時代へ" },
-      { id: "e043", year: 1485, label: "1485年", text: "山城国一揆", era: "中世", hint: "国人と農民が団結して守護大名を追い出し自治を行う" },
-      { id: "e044", year: 1488, label: "1488年", text: "加賀一向一揆", era: "中世", hint: "浄土真宗の門徒が守護を倒し約100年間自治を続ける" },
+  <div id="quizArea"></div>
+  <button class="next-btn" id="nextBtn">次の問題へ →</button>
+</div>
 
-      // 近世
-      { id: "e045", year: 1492, label: "1492年", text: "コロンブスがアメリカ大陸に到達する", era: "世界史", hint: "大航海時代。1498年にはバスコ・ダ・ガマがインドへ" },
-      { id: "e046", year: 1517, label: "1517年", text: "ルターが宗教改革を始める", era: "世界史", hint: "ドイツで免罪符販売を批判。プロテスタント誕生" },
-      { id: "e047", year: 1543, label: "1543年", text: "ポルトガル人が鉄砲を伝える（種子島）", era: "近世", hint: "「いごよさん（1543）鉄砲伝来」。戦法・城づくりが一変" },
-      { id: "e048", year: 1549, label: "1549年", text: "キリスト教の伝来（ザビエル・鹿児島）", era: "近世", hint: "イエズス会の宣教師。南蛮貿易も盛んになる" },
-      { id: "e049", year: 1573, label: "1573年", text: "室町幕府がほろびる（織田信長）", era: "近世", hint: "15代将軍足利義昭を京都から追放。安土桃山時代へ" },
-      { id: "e050", year: 1582, label: "1582年", text: "本能寺の変・天正遣欧使節の出発", era: "近世", hint: "明智光秀が織田信長を討つ。太閤検地も始まる" },
-      { id: "e051", year: 1588, label: "1588年", text: "刀狩令（豊臣秀吉）", era: "近世", hint: "農民から武器を取り上げ、兵農分離を進める" },
-      { id: "e052", year: 1590, label: "1590年", text: "豊臣秀吉が全国を統一する", era: "近世", hint: "小田原の北条氏を滅ぼし戦国時代を終結させる" },
-      { id: "e053", year: 1600, label: "1600年", text: "関ヶ原の戦い", era: "近世", hint: "東軍（徳川家康）が西軍（石田三成）に勝利" },
-      { id: "e054", year: 1603, label: "1603年", text: "徳川家康が征夷大将軍になる（江戸幕府）", era: "近世", hint: "江戸に幕府を開き、約260年続く泰平の世へ" },
-      { id: "e055", year: 1635, label: "1635年", text: "参勤交代が制度化される（武家諸法度改定）", era: "近世", hint: "3代将軍徳川家光。大名に1年おきの江戸住まいを義務化" },
-      { id: "e056", year: 1637, label: "1637年", text: "島原・天草一揆", era: "近世", hint: "天草四郎を総大将とした重税とキリスト教弾圧への抵抗" },
-      { id: "e057", year: 1641, label: "1641年", text: "鎖国の体制が固まる（オランダ商館を出島へ）", era: "近世", hint: "1639年のポルトガル船来航禁止に続き完成" },
-      { id: "e058", year: 1716, label: "1716年", text: "享保の改革が始まる（徳川吉宗）", era: "近世", hint: "目安箱の設置・上げ米の制・公事方御定書" },
-      { id: "e059", year: 1776, label: "1776年", text: "アメリカの独立宣言", era: "世界史", hint: "イギリス植民地からの独立戦争中に発表" },
-      { id: "e060", year: 1787, label: "1787年", text: "寛政の改革（松平定信）", era: "近世", hint: "天明のききんの後、囲い米の制・棄捐令などを実施" },
-      { id: "e061", year: 1789, label: "1789年", text: "フランス革命・人権宣言", era: "世界史", hint: "バスティーユ牢獄襲撃から絶対王政を打倒" },
-      { id: "e062", year: 1837, label: "1837年", text: "大塩の乱（大塩平八郎）", era: "近世", hint: "天保のききんで苦しむ人々を救うため大坂で挙兵" },
-      { id: "e063", year: 1840, label: "1840年", text: "アヘン戦争（清とイギリス）", era: "世界史", hint: "1842年の南京条約で香港をイギリスに割譲" },
-      { id: "e064", year: 1841, label: "1841年", text: "天保の改革（水野忠邦）", era: "近世", hint: "株仲間の解散・人返しの法・上知令" },
-      { id: "e065", year: 1853, label: "1853年", text: "アメリカの使節ペリーが浦賀に来る", era: "近世", hint: "黒船来航。開国を迫り翌年再び来航" },
-      { id: "e066", year: 1854, label: "1854年", text: "日米和親条約", era: "近世", hint: "下田・函館の2港を開港。約200年の鎖国が終わる" },
-      { id: "e067", year: 1858, label: "1858年", text: "日米修好通商条約・安政の大獄", era: "近世", hint: "関税自主権なし・領事裁判権を認める不平等条約" },
+<script>
+const QUESTIONS = [
+  // 単元3：空気の汚れと換気
+  {
+    id: "3-1", unit: "3", unitName: "3. 空気の汚れと換気", type: "重要語句",
+    q: "室内の空気の汚れを知る目安になる気体は何ですか。",
+    a: "二酸化炭素",
+    choices: ["二酸化炭素", "一酸化炭素", "窒素", "オゾン"],
+    note: "人が呼吸をしたり暖房機器を使ったりすると増えるため、室内の空気の汚れの目安になります。"
+  },
+  {
+    id: "3-2", unit: "3", unitName: "3. 空気の汚れと換気", type: "重要語句",
+    q: "室内の汚れた空気を新鮮な空気と入れ換えることを何といいますか。",
+    a: "換気",
+    choices: ["換気", "浄化", "循環", "ろ過"],
+    note: "室内の二酸化炭素濃度が基準を超えないように定期的に行う必要があります。"
+  },
+  {
+    id: "3-3", unit: "3", unitName: "3. 空気の汚れと換気", type: "重要語句",
+    q: "窓の開放や建物の隙間などで行われる換気を何といいますか。",
+    a: "自然換気",
+    choices: ["自然換気", "人工換気", "強制換気", "循環換気"],
+    note: "換気扇などの空調機器を使うものは「人工換気」といいます。"
+  },
+  {
+    id: "3-4", unit: "3", unitName: "3. 空気の汚れと換気", type: "重要語句",
+    q: "換気扇などの空調機器を利用した換気を何といいますか。",
+    a: "人工換気",
+    choices: ["人工換気", "自然換気", "機械循環", "強制排気"],
+    note: "窓の開放などによる「自然換気」と区別して覚えましょう。"
+  },
+  {
+    id: "3-5", unit: "3", unitName: "3. 空気の汚れと換気", type: "重要語句",
+    q: "物が不完全燃焼したときに発生する、無色・無臭の有毒な気体は何ですか。",
+    a: "一酸化炭素",
+    choices: ["一酸化炭素", "二酸化炭素", "二酸化硫黄", "アンモニア"],
+    note: "無色・無臭のため気づきにくく、非常に危険です。"
+  },
+  {
+    id: "3-6", unit: "3", unitName: "3. 空気の汚れと換気", type: "重要語句",
+    q: "血液中で酸素を運ぶ働きをしており、一酸化炭素と強く結合する性質をもつ成分は何ですか。",
+    a: "ヘモグロビン",
+    choices: ["ヘモグロビン", "血小板", "白血球", "インスリン"],
+    note: "一酸化炭素は酸素よりも強くヘモグロビンと結びつきます。"
+  },
+  {
+    id: "3-7", unit: "3", unitName: "3. 空気の汚れと換気", type: "重要語句",
+    q: "一酸化炭素を吸い込むことで全身が酸素不足になり引き起こされる症状を何といいますか。",
+    a: "一酸化炭素中毒",
+    choices: ["一酸化炭素中毒", "二酸化炭素中毒", "光化学スモッグ", "過呼吸症候群"],
+    note: "脳をはじめとする全身で酸素が不足し、命に関わることもあります。"
+  },
+  {
+    id: "3-8", unit: "3", unitName: "3. 空気の汚れと換気", type: "記述対策",
+    q: "空気中の二酸化炭素の濃度が増加して酸素が減少すると、体にどのような影響が現れますか。2つ答えなさい。",
+    a: "呼吸数が増す、頭痛がする。",
+    choices: [
+      "呼吸数が増す、頭痛がする。",
+      "体温が急激に下がる、耳鳴りがする。",
+      "視力が低下する、関節が痛む。",
+      "血圧が下がる、発疹が出る。"
+    ],
+    note: "記述問題では「呼吸数が増す」「頭痛がする」の2点を書けるようにしましょう。"
+  },
+  {
+    id: "3-9", unit: "3", unitName: "3. 空気の汚れと換気", type: "記述対策",
+    q: "窓を開けて効率よく自然換気をするためには、どのように窓やドアを開けるのがよいですか。",
+    a: "空気の出入り口になるドアや窓を2か所開ける。",
+    choices: [
+      "空気の出入り口になるドアや窓を2か所開ける。",
+      "天井に最も近い高い窓を1か所だけ全開にする。",
+      "外の空気を入れないようドアを閉めて換気扇を止める。",
+      "床に近い低い窓を1か所だけ細く開ける。"
+    ],
+    note: "2か所開けることで室内に空気の流れができ、効率よく入れ換わります。"
+  },
+  {
+    id: "3-10", unit: "3", unitName: "3. 空気の汚れと換気", type: "記述対策",
+    q: "一酸化炭素が人体に有害である理由を、「酸素」「ヘモグロビン」の2語を使って説明しなさい。",
+    a: "血液中のヘモグロビンと強く結合する性質があり、酸素とヘモグロビンとの結合が妨げられて全身で酸素が不足するから。",
+    choices: [
+      "血液中のヘモグロビンと強く結合し、酸素との結合を妨げて全身で酸素が不足するから。",
+      "肺の中の酸素をすべて二酸化炭素に変え、ヘモグロビンを破壊するから。",
+      "ヘモグロビンの量を急激に増やし、血液が酸素を運べなくなるから。",
+      "酸素と結びついて有毒な液体になり、ヘモグロビンを溶かすから。"
+    ],
+    note: "記述の超頻出問題です。「ヘモグロビンと強く結合」「酸素との結合が妨げられる」「酸素不足」がキーワード！"
+  },
+  {
+    id: "3-11", unit: "3", unitName: "3. 空気の汚れと換気", type: "数値・基準",
+    q: "学校環境衛生基準では、室内の二酸化炭素の濃度は何％以下であることが望ましいとされていますか。",
+    a: "0.15％以下",
+    choices: ["0.15％以下", "0.0006％以下", "1.5％以下", "5.0％以下"],
+    note: "二酸化炭素は0.15％以下、一酸化炭素の空気中濃度は0.0006％（6ppm）以下と決められています。"
+  },
+  {
+    id: "3-12", unit: "3", unitName: "3. 空気の汚れと換気", type: "トピックス",
+    q: "大量の放射線を受けると、やけどのような症状が出たり、細胞の何が傷つけられてがんになったりすることがありますか。",
+    a: "遺伝子",
+    choices: ["遺伝子", "細胞壁", "葉緑体", "神経細胞"],
+    note: "放射線は目に見えませんが、大量に受けると細胞の遺伝子が傷つけられることがあります。"
+  },
 
-      // 近代
-      { id: "e068", year: 1867, label: "1867年", text: "大政奉還・王政復古の大号令", era: "近代", hint: "徳川慶喜が政権を朝廷に返上。江戸幕府の終わり" },
-      { id: "e069", year: 1868, label: "1868年", text: "五箇条の御誓文・戊辰戦争が始まる", era: "近代", hint: "明治維新の基本方針を示す。江戸を東京に改称" },
-      { id: "e070", year: 1871, label: "1871年", text: "廃藩置県・岩倉使節団派遣", era: "近代", hint: "藩を廃止して県を置き、中央集権を進める" },
-      { id: "e071", year: 1872, label: "1872年", text: "学制公布・新橋〜横浜間に鉄道開通", era: "近代", hint: "文明開化。国民皆学を目指す" },
-      { id: "e072", year: 1873, label: "1873年", text: "徴兵令・地租改正", era: "近代", hint: "満20歳以上の男子に兵役。税を現金納（地価の3%）へ" },
-      { id: "e073", year: 1889, label: "1889年", text: "大日本帝国憲法発布", era: "近代", hint: "アジア初の近代憲法。天皇主権を定める" },
-      { id: "e074", year: 1890, label: "1890年", text: "第1回帝国議会が開かれる", era: "近代", hint: "衆議院（直接国税15円以上の満25歳以上男子）と貴族院" },
-      { id: "e075", year: 1894, label: "1894年", text: "日清戦争が始まる・領事裁判権の撤廃に成功", era: "近代", hint: "朝鮮の甲午農民戦争をきっかけに開戦。陸奥宗光が条約改正" },
-      { id: "e076", year: 1895, label: "1895年", text: "下関条約・三国干渉", era: "近代", hint: "遼東半島などを得るが、ロシア・ドイツ・フランスの干渉で返還" },
-      { id: "e077", year: 1902, label: "1902年", text: "日英同盟", era: "近代", hint: "ロシアの南下に対抗するためイギリスと同盟" },
-      { id: "e078", year: 1904, label: "1904年", text: "日露戦争が始まる", era: "近代", hint: "満州・朝鮮の支配をめぐり開戦。1905年ポーツマス条約" },
-      { id: "e079", year: 1910, label: "1910年", text: "韓国併合・大逆事件", era: "近代", hint: "朝鮮総督府を置き植民地支配を行う" },
-      { id: "e080", year: 1911, label: "1911年", text: "関税自主権を回復する・辛亥革命", era: "近代", hint: "小村寿太郎の交渉で不平等条約の完全改正を達成" },
-      { id: "e081", year: 1914, label: "1914年", text: "第一次世界大戦が始まる（日本も参戦）", era: "近代", hint: "日英同盟を理由にドイツへ宣戦。大戦景気が起こる" },
-      { id: "e082", year: 1917, label: "1917年", text: "ロシア革命（レーニン）", era: "世界史", hint: "世界初の社会主義政府が誕生。1922年ソ連成立" },
-      { id: "e083", year: 1919, label: "1919年", text: "ベルサイユ条約・三・一独立運動・五・四運動", era: "近代", hint: "戦後の講和条約。朝鮮・中国で民族運動が高まる" },
-      { id: "e084", year: 1923, label: "1923年", text: "関東大震災", era: "近代", hint: "首都圏に甚大な被害。震災手形など経済にも打撃" },
-      { id: "e085", year: 1925, label: "1925年", text: "普通選挙法・治安維持法成立", era: "近代", hint: "満25歳以上の全男子に選挙権。同時に社会主義などを厳しく取締り" },
-      { id: "e086", year: 1929, label: "1929年", text: "世界恐慌が起こる（ニューヨーク株価暴落）", era: "世界史", hint: "アメリカから世界へ拡大。昭和恐慌へつながる" },
-      { id: "e087", year: 1931, label: "1931年", text: "満州事変（柳条湖事件）", era: "近代", hint: "関東軍が鉄道を爆破し満州占領。翌年満州国建国" },
-      { id: "e088", year: 1932, label: "1932年", text: "五・一五事件", era: "近代", hint: "海軍青年将校らが犬養毅首相を暗殺。政党内閣が終わる" },
-      { id: "e089", year: 1933, label: "1933年", text: "国際連盟脱退・ドイツでヒトラー政権成立", era: "近代", hint: "リットン報告書をめぐり日本が連盟を脱退" },
-      { id: "e090", year: 1936, label: "1936年", text: "二・二六事件", era: "近代", hint: "陸軍青年将校らのクーデター未遂。軍部の発言力が拡大" },
-      { id: "e091", year: 1937, label: "1937年", text: "日中戦争が始まる（盧溝橋事件）", era: "近代", hint: "1938年に国家総動員法が制定され戦時体制へ" },
-      { id: "e092", year: 1939, label: "1939年", text: "第二次世界大戦が始まる", era: "世界史", hint: "ドイツのポーランド侵攻に対し英仏が宣戦布告" },
-      { id: "e093", year: 1941, label: "1941年", text: "太平洋戦争が始まる（真珠湾攻撃）", era: "近代", hint: "4月に日ソ中立条約、12月に米英と開戦" },
+  // 単元4：水の役割と飲料水の条件
+  {
+    id: "4-1", unit: "4", unitName: "4. 水の役割と飲料水の条件", type: "数値・割合",
+    q: "成人（25歳）の体重の約何％を水分が占めていますか。",
+    a: "約60％",
+    choices: ["約60％", "約50％", "約75％", "約40％"],
+    note: "赤ちゃんは約70〜80％、25歳は約60％、高齢者は約50％です。"
+  },
+  {
+    id: "4-2", unit: "4", unitName: "4. 水の役割と飲料水の条件", type: "数値・割合",
+    q: "人が汗やふん便・尿として1日に体外へ排出する水分量は約何Lですか。",
+    a: "2〜2.5L",
+    choices: ["2〜2.5L", "0.5〜1L", "4〜5L", "10L"],
+    note: "排出する分と同じだけ、飲料水や食べ物から補給してバランスをとっています。"
+  },
+  {
+    id: "4-3", unit: "4", unitName: "4. 水の役割と飲料水の条件", type: "重要語句",
+    q: "体内の水分が失われて、激しい喉の渇きや頭痛、めまいなどの症状が現れることを何といいますか。",
+    a: "脱水（脱水症状）",
+    choices: ["脱水（脱水症状）", "貧血", "熱中症", "低体温症"],
+    note: "体重の4％程度の脱水は水を飲むことで回復しますが、6％程度になると点滴が必要になります。"
+  },
+  {
+    id: "4-4", unit: "4", unitName: "4. 水の役割と飲料水の条件", type: "重要語句",
+    q: "飲料水が安全に供給されるよう、水質に対して定められている一定の基準を何といいますか。",
+    a: "水質基準",
+    choices: ["水質基準", "環境基準", "衛生基準", "浄化基準"],
+    note: "浄水場で浄化されたあと、水質検査によって水質基準を満たしているか確認されます。"
+  },
+  {
+    id: "4-5", unit: "4", unitName: "4. 水の役割と飲料水の条件", type: "重要語句",
+    q: "水道水を作るために、水を沈殿・ろ過・消毒する施設を何といいますか。",
+    a: "浄水場",
+    choices: ["浄水場", "下水処理場", "浄化槽", "貯水池"],
+    note: "飲み水を作るのが「浄水場」、汚れた水をきれいにするのが「下水処理場」です。"
+  },
+  {
+    id: "4-6", unit: "4", unitName: "4. 水の役割と飲料水の条件", type: "重要語句",
+    q: "浄水場で水を消毒するために注入される薬品（物質）は何ですか。",
+    a: "塩素",
+    choices: ["塩素", "酸素", "窒素", "二酸化炭素"],
+    note: "病原菌などを消毒するために塩素を注入します。"
+  },
+  {
+    id: "4-7", unit: "4", unitName: "4. 水の役割と飲料水の条件", type: "重要語句",
+    q: "水の用途のうち、家庭や事務所・飲食店などで使われる水をまとめて何といいますか。",
+    a: "生活用水",
+    choices: ["生活用水", "公共用水", "産業用水", "農業用水"],
+    note: "生活用水は「家庭用水」と「都市活動用水（事務所・飲食店など）」に分かれます。"
+  },
+  {
+    id: "4-8", unit: "4", unitName: "4. 水の役割と飲料水の条件", type: "重要語句",
+    q: "学校や病院などで使われる水を何といいますか。",
+    a: "公共用水",
+    choices: ["公共用水", "生活用水", "産業用水", "都市活動用水"],
+    note: "学校・病院・公園など公共の施設で使われる水です。"
+  },
+  {
+    id: "4-9", unit: "4", unitName: "4. 水の役割と飲料水の条件", type: "重要語句",
+    q: "農業や工業などで使われる水を何といいますか。",
+    a: "産業用水",
+    choices: ["産業用水", "生活用水", "公共用水", "都市活動用水"],
+    note: "農業用水や工業用水などをまとめて産業用水といいます。"
+  },
+  {
+    id: "4-10", unit: "4", unitName: "4. 水の役割と飲料水の条件", type: "記述対策",
+    q: "水は体の中でどのような役割を果たしていますか。3つのはたらきを答えなさい。",
+    a: "栄養分を運ぶ、不要な物を体外に出す、汗となって体温を下げる。",
+    choices: [
+      "栄養分を運ぶ、不要な物を体外に出す、汗となって体温を下げる。",
+      "酸素を作る、骨を強くする、筋肉を増やす。",
+      "病原菌を直接攻撃する、血糖値を上げる、血液を固める。",
+      "脂肪を分解する、体温を上げる、消化液を止める。"
+    ],
+    note: "体のなかの水分の3つの役割は記述問題でそのまま出やすいです。"
+  },
+  {
+    id: "4-11", unit: "4", unitName: "4. 水の役割と飲料水の条件", type: "並べ替え",
+    q: "水道水が浄水場で浄化される正しい順番はどれですか。",
+    a: "沈殿 → ろ過 → 消毒（塩素を注入）",
+    choices: [
+      "沈殿 → ろ過 → 消毒（塩素を注入）",
+      "ろ過 → 沈殿 → 消毒（塩素を注入）",
+      "消毒（塩素を注入） → 沈殿 → ろ過",
+      "沈殿 → 消毒（塩素を注入） → ろ過"
+    ],
+    note: "まず大きなゴミを「沈殿」させ、細かい汚れを「ろ過」で取り、最後に「消毒」します。"
+  },
+  {
+    id: "4-12", unit: "4", unitName: "4. 水の役割と飲料水の条件", type: "トピックス",
+    q: "体内の水分の割合は、年齢によってどのように変化しますか。",
+    a: "赤ちゃんは約70〜80％、25歳は約60％、高齢者は約50％と、年を取るに従って減っていく。",
+    choices: [
+      "赤ちゃんは約70〜80％、25歳は約60％、高齢者は約50％と、年を取るに従って減っていく。",
+      "赤ちゃんは約50％、25歳は約60％、高齢者は約80％と、年を取るに従って増えていく。",
+      "赤ちゃんから高齢者まで、年齢に関係なく常に約60％で一定である。",
+      "25歳が最も多く約80％で、赤ちゃんと高齢者はどちらも約50％である。"
+    ],
+    note: "年齢を重ねるほど体内の水分割合は少なくなります。"
+  },
 
-      // 現代
-      { id: "e094", year: 1945, label: "1945年", text: "ポツダム宣言受諾（終戦）・国際連合発足", era: "現代", hint: "東京大空襲・沖縄戦・広島と長崎への原爆投下を経て降伏" },
-      { id: "e095", year: 1946, label: "1946年", text: "日本国憲法の公布（1947年5月3日施行）", era: "現代", hint: "国民主権・基本的人権の尊重・平和主義の3原則" },
-      { id: "e096", year: 1949, label: "1949年", text: "中華人民共和国成立（毛沢東）", era: "世界史", hint: "中国共産党が内戦に勝利。東西冷戦がアジアへ波及" },
-      { id: "e097", year: 1950, label: "1950年", text: "朝鮮戦争が始まる（〜1953年）", era: "現代", hint: "日本に特需景気が起こり、警察予備隊（のちの自衛隊）設置" },
-      { id: "e098", year: 1951, label: "1951年", text: "サンフランシスコ平和条約・日米安全保障条約", era: "現代", hint: "吉田茂首相が調印。1952年発効で主権を回復" },
-      { id: "e099", year: 1956, label: "1956年", text: "日ソ共同宣言（国交回復）・国際連合に加盟", era: "現代", hint: "鳩山一郎内閣。国際社会への本格復帰" },
-      { id: "e100", year: 1960, label: "1960年", text: "日米新安全保障条約（岸信介内閣）", era: "現代", hint: "安保闘争が高まる。この頃から高度経済成長が本格化" },
-      { id: "e101", year: 1964, label: "1964年", text: "東京オリンピック・東海道新幹線開通", era: "現代", hint: "高度経済成長の象徴。OECD加盟" },
-      { id: "e102", year: 1965, label: "1965年", text: "日韓基本条約", era: "現代", hint: "大韓民国との国交を正常化" },
-      { id: "e103", year: 1972, label: "1972年", text: "沖縄が日本に復帰する・日中国交正常化", era: "現代", hint: "佐藤栄作内閣で沖縄返還、田中角栄内閣で日中共同声明" },
-      { id: "e104", year: 1973, label: "1973年", text: "第1次石油危機（オイルショック）", era: "現代", hint: "第四次中東戦争をきっかけに原油価格が高騰し高度経済成長が終わる" },
-      { id: "e105", year: 1978, label: "1978年", text: "日中平和友好条約", era: "現代", hint: "福田赳夫内閣。日中間の平和と友好関係を確認" },
-      { id: "e106", year: 1989, label: "1989年", text: "平成が始まる・ベルリンの壁崩壊・冷戦終結宣言", era: "現代", hint: "消費税導入（3%）。米ソ首脳のマルタ会談で冷戦終結" },
-      { id: "e107", year: 1991, label: "1991年", text: "湾岸戦争・ソビエト連邦解体", era: "世界史", hint: "バブル経済崩壊もこの頃。1992年にPKO協力法成立" },
-      { id: "e108", year: 1993, label: "1993年", text: "ヨーロッパ連合（EU）発足・非自民連立内閣成立", era: "現代", hint: "細川護熙内閣が誕生し55年体制が終わる" },
-      { id: "e109", year: 1995, label: "1995年", text: "阪神・淡路大震災", era: "現代", hint: "1月17日発生。ボランティア元年とも呼ばれる" },
-      { id: "e110", year: 2001, label: "2001年", text: "アメリカ同時多発テロ", era: "世界史", hint: "9月11日発生。アフガニスタン攻撃・イラク戦争へ" },
-      { id: "e111", year: 2008, label: "2008年", text: "世界金融危機（リーマンショック）", era: "世界史", hint: "アメリカ発の金融危機が世界同時不況に拡大" },
-      { id: "e112", year: 2011, label: "2011年", text: "東日本大震災", era: "現代", hint: "3月11日発生。巨大津波と原発事故により甚大な被害" },
-      { id: "e113", year: 2015, label: "2015年", text: "パリ協定採択・選挙権年齢18歳以上へ引き下げ決定", era: "現代", hint: "地球温暖化対策の国際枠組み。2016年から18歳選挙権実施" },
-      { id: "e114", year: 2019, label: "2019年", text: "令和が始まる", era: "現代", hint: "万葉集を典拠とする初の元号" }
-    ];
+  // 単元5：生活にともなう廃棄物の処理
+  {
+    id: "5-1", unit: "5", unitName: "5. 生活にともなう廃棄物の処理", type: "重要語句",
+    q: "毎日の生活で台所や風呂などから流される排水を何といいますか。",
+    a: "生活雑排水",
+    choices: ["生活雑排水", "生活排水", "産業排水", "雨水"],
+    note: "「し尿」を含まない台所・風呂・洗濯などの排水が「生活雑排水」です。"
+  },
+  {
+    id: "5-2", unit: "5", unitName: "5. 生活にともなう廃棄物の処理", type: "重要語句",
+    q: "私たちの体から排泄されるふん便や尿のことを何といいますか。",
+    a: "し尿",
+    choices: ["し尿", "生活雑排水", "汚泥", "廃棄物"],
+    note: "し尿と生活雑排水を合わせたものが「生活排水」です。"
+  },
+  {
+    id: "5-3", unit: "5", unitName: "5. 生活にともなう廃棄物の処理", type: "重要語句",
+    q: "「生活雑排水」と、「し尿」やそれを流すために使われた水を合わせて何といいますか。",
+    a: "生活排水",
+    choices: ["生活排水", "生活雑排水", "公共用水", "産業排水"],
+    note: "「生活雑排水」と「生活排水」の言葉の使い分けはテストのひっかけ定番です！"
+  },
+  {
+    id: "5-4", unit: "5", unitName: "5. 生活にともなう廃棄物の処理", type: "重要語句",
+    q: "下水道が完備されている地域で、生活雑排水やし尿が処理される施設は何ですか。",
+    a: "下水処理場",
+    choices: ["下水処理場", "浄水場", "し尿処理施設", "清掃工場"],
+    note: "下水道を通って下水処理場に集められ、きれいにしてから川や海へ放流されます。"
+  },
+  {
+    id: "5-5", unit: "5", unitName: "5. 生活にともなう廃棄物の処理", type: "重要語句",
+    q: "下水道がまだ行き渡っていない地域で、生活排水を微生物のはたらきで処理する設備を何といいますか。",
+    a: "浄化槽（合併処理浄化槽）",
+    choices: ["浄化槽（合併処理浄化槽）", "浄水場", "貯水槽", "焼却施設"],
+    note: "微生物のはたらきを利用して汚水をきれいにする設備です。"
+  },
+  {
+    id: "5-6", unit: "5", unitName: "5. 生活にともなう廃棄物の処理", type: "重要語句",
+    q: "家庭や学校などから出されるごみは、回収された後、主にどのような2つの方法で処理されますか。",
+    a: "焼却、埋め立て",
+    choices: ["焼却、埋め立て", "ろ過、消毒", "沈殿、分解", "乾燥、圧縮"],
+    note: "近年は焼却施設や埋め立て地の処理能力が限界に近づいていることが問題です。"
+  },
+  {
+    id: "5-7", unit: "5", unitName: "5. 生活にともなう廃棄物の処理", type: "記述対策",
+    q: "生活排水やごみが適切に処理されないと発生する環境問題を3つ答えなさい。",
+    a: "水質汚濁、悪臭、土壌汚染",
+    choices: [
+      "水質汚濁、悪臭、土壌汚染",
+      "地盤沈下、騒音、振動",
+      "地球温暖化、オゾン層破壊、酸性雨",
+      "光化学スモッグ、砂漠化、森林伐採"
+    ],
+    note: "水質汚濁・悪臭・土壌汚染の原因となり、私たちの健康にも害を与えます。"
+  },
+  {
+    id: "5-8", unit: "5", unitName: "5. 生活にともなう廃棄物の処理", type: "記述対策",
+    q: "下水処理には、汚水を取り除いて生活環境を改善する他に、どのような役割がありますか。",
+    a: "居住地の雨水による浸水を防ぐ役割。",
+    choices: [
+      "居住地の雨水による浸水を防ぐ役割。",
+      "水道水に塩素を注入して消毒する役割。",
+      "家庭の飲み水を直接供給する役割。",
+      "ごみを焼却して発電する役割。"
+    ],
+    note: "大雨が降ったときに街が水浸しになる（浸水）のを防ぐ重要な役割もあります。"
+  },
+  {
+    id: "5-9", unit: "5", unitName: "5. 生活にともなう廃棄物の処理", type: "記述対策",
+    q: "廃棄物を衛生的に管理するために、私たちが日々の生活のなかで心がけるべき行動を2つ答えなさい。",
+    a: "ごみを減らす工夫をする、油は下水に流さない（適切な処理をする）。",
+    choices: [
+      "ごみを減らす工夫をする、油は下水に流さない。",
+      "ごみはすべて庭で燃やす、油は水で薄めて流す。",
+      "資源ごみもすべて燃えるごみに出す、節水をやめる。",
+      "下水道がない地域では川に直接排水を流す。"
+    ],
+    note: "油をそのまま下水に流すと水質汚濁の大きな原因になります。"
+  },
+  {
+    id: "5-10", unit: "5", unitName: "5. 生活にともなう廃棄物の処理", type: "穴埋め",
+    q: "近年、ごみの（ ① ）施設や（ ② ）地の処理能力が限界に近づいており、一部は（ ③ ）ごみとして再利用されている。",
+    a: "① 焼却 ② 埋め立て ③ 資源",
+    choices: [
+      "① 焼却 ② 埋め立て ③ 資源",
+      "① 浄化 ② 処分 ③ 産業",
+      "① ろ過 ② 貯水 ③ 生活",
+      "① 分別 ② 処理 ③ 有害"
+    ],
+    note: "資源ごみとして再利用（リサイクル）することで、焼却や埋め立ての量を減らしています。"
+  },
+  {
+    id: "5-11", unit: "5", unitName: "5. 生活にともなう廃棄物の処理", type: "トピックス",
+    q: "大規模な自然災害が起こると、廃棄物が衛生的に管理できなくなることで、どのような健康への影響が出ることがありますか。",
+    a: "感染症が流行しやすくなること。",
+    choices: [
+      "感染症が流行しやすくなること。",
+      "一酸化炭素中毒が必ず発生すること。",
+      "体内の水分割合が80％に増えること。",
+      "気管支炎がすぐに治ること。"
+    ],
+    note: "トイレが使えなくなったりごみ回収が止まったりすることで、衛生環境が悪化し感染症が広がりやすくなります。"
+  },
 
-    const STORAGE_KEY = "history_trainer_weak_ids_v4";
-    let weakIds = new Set(JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]"));
+  // 単元6：環境問題への取り組み
+  {
+    id: "6-1", unit: "6", unitName: "6. 環境問題への取り組み", type: "重要語句",
+    q: "自然界に捨てられた廃棄物が、動植物に取り込まれたり、微生物に分解されたり、大気や海水中に拡散したりする働きを何といいますか。",
+    a: "自然の浄化作用",
+    choices: ["自然の浄化作用", "食物連鎖", "循環型社会", "水質基準"],
+    note: "この限界を超える量の物質が捨てられると、環境汚染が起こります。"
+  },
+  {
+    id: "6-2", unit: "6", unitName: "6. 環境問題への取り組み", type: "重要語句",
+    q: "自動車の排出ガスや工場から出る煙などの大気汚染によって引き起こされることがある、呼吸器官の病気を2つ答えなさい。",
+    a: "気管支炎、喘息（ぜんそく）",
+    choices: [
+      "気管支炎、喘息（ぜんそく）",
+      "水俣病、イタイイタイ病",
+      "脱水症状、熱中症",
+      "一酸化炭素中毒、貧血"
+    ],
+    note: "大気汚染は呼吸器官に悪影響をおよぼします。"
+  },
+  {
+    id: "6-3", unit: "6", unitName: "6. 環境問題への取り組み", type: "重要語句",
+    q: "工場の活動や人の生活にともなって生じる、広い範囲の大気汚染、水質汚濁、土壌汚染、騒音、振動、悪臭、地盤沈下などによる被害を何といいますか。",
+    a: "公害",
+    choices: ["公害", "災害", "環境基準", "生活習慣病"],
+    note: "日本では1950〜1960年代に公害による健康被害が大きな社会問題となりました。"
+  },
+  {
+    id: "6-4", unit: "6", unitName: "6. 環境問題への取り組み", type: "重要語句",
+    q: "日本で1950〜1960年代に社会問題となった公害による健康被害の一例として、教科書に挙げられている病気は何ですか。",
+    a: "水俣病",
+    choices: ["水俣病", "気管支炎", "赤潮", "インフルエンザ"],
+    note: "工場排水に含まれる有害物質が魚介類に蓄積し、それを食べた人に健康被害が出ました。"
+  },
+  {
+    id: "6-5", unit: "6", unitName: "6. 環境問題への取り組み", type: "重要語句・年代",
+    q: "自然環境を保全し、公害を発生させない社会づくりを世界各国と協力しながら進めるために、1993年に制定された法律は何ですか。",
+    a: "環境基本法",
+    choices: ["環境基本法", "公害対策基本法", "廃棄物処理法", "食品リサイクル法"],
+    note: "1993年制定の「環境基本法」は社会科でも保健体育でも重要です。"
+  },
+  {
+    id: "6-6", unit: "6", unitName: "6. 環境問題への取り組み", type: "重要語句",
+    q: "再利用できないごみと資源となる物を分別回収することで、ごみの量を減らし、資源を循環させて利用する社会を何といいますか。",
+    a: "循環型社会",
+    choices: ["循環型社会", "情報化社会", "高齢社会", "消費社会"],
+    note: "ごみの減量と分別回収によって循環型社会の推進が求められています。"
+  },
+  {
+    id: "6-7", unit: "6", unitName: "6. 環境問題への取り組み", type: "記述対策",
+    q: "排水に含まれる有害物質などが、なぜ人の健康に悪影響をおよぼすことがあるのか説明しなさい。",
+    a: "自然の浄化作用の限界をこえて汚染された飲み水や、有害物質を吸収した農作物・魚介類を通じて人の体に取り込まれるから。",
+    choices: [
+      "汚染された飲み水や、有害物質を吸収した農作物・魚介類を通じて人の体に取り込まれるから。",
+      "空気中の酸素と反応して、すべて一酸化炭素に変化するから。",
+      "人間の皮膚に触れるだけで一瞬で遺伝子を破壊するから。",
+      "下水処理場で塩素と混ざることで強い毒ガスを発生させるから。"
+    ],
+    note: "「飲み水」「農作物や魚介類を通じて体に取り込まれる」という流れを押さえましょう。"
+  },
+  {
+    id: "6-8", unit: "6", unitName: "6. 環境問題への取り組み", type: "記述対策",
+    q: "「公害」に含まれる7つの現象（典型7公害）をすべて答えなさい。",
+    a: "大気汚染、水質汚濁、土壌汚染、騒音、振動、悪臭、地盤沈下",
+    choices: [
+      "大気汚染、水質汚濁、土壌汚染、騒音、振動、悪臭、地盤沈下",
+      "大気汚染、水質汚濁、土壌汚染、地球温暖化、酸性雨、砂漠化、赤潮",
+      "騒音、振動、悪臭、地盤沈下、放射線、感染症、脱水",
+      "大気汚染、水質汚濁、悪臭、ゴミ問題、食品ロス、浸水、赤潮"
+    ],
+    note: "「大気汚染・水質汚濁・土壌汚染・騒音・振動・悪臭・地盤沈下」の7つです。"
+  },
+  {
+    id: "6-9", unit: "6", unitName: "6. 環境問題への取り組み", type: "記述対策",
+    q: "家庭や地域から出されるごみを減らすために、私たちが身近に取り組むことができる対策を2つ答えなさい。",
+    a: "ごみの減量、分別回収",
+    choices: [
+      "ごみの減量、分別回収",
+      "焼却施設の建設、埋め立て地の拡大",
+      "塩素の注入、沈殿とろ過",
+      "自然換気、人工換気"
+    ],
+    note: "「ごみの減量」と「分別回収」で循環型社会を目指します。"
+  },
+  {
+    id: "6-10", unit: "6", unitName: "6. 環境問題への取り組み", type: "トピックス",
+    q: "本来食べられたはずの食品の廃棄量を減らすために、一人一人が心掛けるべき「3つの切り」をすべて答えなさい。",
+    a: "買い過ぎず、使い切り、食べ切る",
+    choices: [
+      "買い過ぎず、使い切り、食べ切る",
+      "切り分け、水切り、塩切り",
+      "買いだめし、作り置きし、冷凍する",
+      "減らし、分け、再利用する"
+    ],
+    note: "日本では年間500万〜800万トン（1人あたり毎日おにぎり1〜2個分）の食品廃棄が出ています。"
+  },
+  {
+    id: "6-11", unit: "6", unitName: "6. 環境問題への取り組み", type: "ミニ知識",
+    q: "日本一大きい湖である琵琶湖では、かつて何が大量発生するなどの水質悪化が問題となりましたか。",
+    a: "赤潮",
+    choices: ["赤潮", "アオコ", "水俣病", "地盤沈下"],
+    note: "その後、地域の人々が協力して清掃をするなど環境を守る取り組みが続けられています。"
+  }
+];
 
-    let currentMode = "order";
-    let currentEra = "ALL";
-    let orderDirection = "asc";
-    let score = 0;
-    let streak = 0;
+// 状態管理
+let currentUnit = "all";
+let currentMode = "quiz"; // "quiz" | "flash"
+let missOnly = false;
+let missedIds = new Set(JSON.parse(localStorage.getItem("hoken6_missed") || "[]"));
+let deck = [];
+let index = 0;
+let score = 0;
+let answered = false;
 
-    let orderOptions = [];
-    let pickedOrder = [];
-    let orderSolved = false;
+function saveMissed() {
+  localStorage.setItem("hoken6_missed", JSON.stringify([...missedIds]));
+  document.getElementById("missFilterBtn").textContent = `苦手のみ (${missedIds.size})`;
+}
 
-    let quizTarget = null;
-    let quizType = "year";
-    let quizChoices = [];
-    let quizSolved = false;
-    let hintVisible = false;
+function buildDeck(shuffle = false) {
+  let list = QUESTIONS.filter(q => currentUnit === "all" || q.unit === currentUnit);
+  if (missOnly) {
+    list = list.filter(q => missedIds.has(q.id));
+  }
+  if (shuffle) {
+    list = [...list].sort(() => Math.random() - 0.5);
+  }
+  deck = list;
+  index = 0;
+  score = 0;
+  answered = false;
+  render();
+}
 
-    const panel = document.getElementById("panel");
-    const eraFilter = document.getElementById("eraFilter");
-    const orderDir = document.getElementById("orderDir");
-    const scoreCount = document.getElementById("scoreCount");
-    const streakCount = document.getElementById("streakCount");
-    const weakCount = document.getElementById("weakCount");
+function shuffleChoices(arr) {
+  return [...arr].sort(() => Math.random() - 0.5);
+}
 
-    function saveWeakIds() {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify([...weakIds]));
-      weakCount.textContent = weakIds.size;
-    }
+function render() {
+  saveMissed();
+  const area = document.getElementById("quizArea");
+  const nextBtn = document.getElementById("nextBtn");
+  nextBtn.classList.remove("show");
 
-    function addWeak(item) {
-      if (!item || !item.id) return;
-      weakIds.add(item.id);
-      saveWeakIds();
-    }
+  if (deck.length === 0) {
+    document.getElementById("progressText").textContent = "0 / 0";
+    document.getElementById("progressFill").style.width = "0%";
+    document.getElementById("scoreText").textContent = "正解: 0";
+    area.innerHTML = `
+      <div class="card result-card">
+        <h3>該当する問題がありません</h3>
+        <p style="color:var(--sub);font-size:0.9rem;">苦手問題が0問か、選択中の単元に該当問題がありません。</p>
+        <button class="retry-btn" onclick="resetFilter()">すべての問題を表示</button>
+      </div>
+    `;
+    return;
+  }
 
-    function removeWeak(item) {
-      if (!item || !item.id) return;
-      weakIds.delete(item.id);
-      saveWeakIds();
-    }
+  if (index >= deck.length) {
+    document.getElementById("progressText").textContent = `${deck.length} / ${deck.length}`;
+    document.getElementById("progressFill").style.width = "100%";
+    const rate = Math.round((score / deck.length) * 100);
+    area.innerHTML = `
+      <div class="card result-card">
+        <div class="unit-badge">お疲れさまでした！</div>
+        <div class="score-big">${score} / ${deck.length} 問正解</div>
+        <p style="font-weight:700;color:var(--sub);">正答率 ${rate}%（現在の苦手登録: ${missedIds.size}問）</p>
+        <button class="retry-btn" onclick="buildDeck(false)">最初からもう一度</button>
+        <button class="retry-btn" style="background:#0f172a;margin-left:6px;" onclick="buildDeck(true)">シャッフルして挑戦</button>
+      </div>
+    `;
+    return;
+  }
 
-    function getPool() {
-      if (currentEra === "ALL") return EVENTS;
-      return EVENTS.filter(e => e.era === currentEra);
-    }
+  const q = deck[index];
+  answered = false;
+  document.getElementById("progressText").textContent = `${index + 1} / ${deck.length}`;
+  document.getElementById("progressFill").style.width = `${((index) / deck.length) * 100}%`;
+  document.getElementById("scoreText").textContent = `正解: ${score}`;
 
-    function shuffle(arr) {
-      const copy = [...arr];
-      for (let i = copy.length - 1; i > 0; i--) {
-        const j = Math.floor(Math.random() * (i + 1));
-        [copy[i], copy[j]] = [copy[j], copy[i]];
-      }
-      return copy;
-    }
-
-    function updateStats(isCorrect) {
-      if (isCorrect) {
-        score += 1;
-        streak += 1;
-      } else {
-        streak = 0;
-      }
-      scoreCount.textContent = score;
-      streakCount.textContent = streak;
-    }
-
-    function setupOrderQuestion() {
-      const pool = getPool();
-      const source = pool.length >= 4 ? pool : EVENTS;
-      const uniqueByYear = [];
-      const usedYears = new Set();
-      for (const item of shuffle(source)) {
-        if (!usedYears.has(item.year)) {
-          usedYears.add(item.year);
-          uniqueByYear.push(item);
-        }
-        if (uniqueByYear.length === 4) break;
-      }
-      orderOptions = shuffle(uniqueByYear);
-      pickedOrder = [];
-      orderSolved = false;
-      renderOrder();
-    }
-
-    function renderOrder() {
-      const remaining = orderOptions.filter(item => !pickedOrder.includes(item));
-      const dirLabel = orderDirection === "asc" ? "古い順（昔 → 今）" : "新しい順（今 → 昔）";
-      panel.innerHTML = `
-        <div class="q-meta">順番並べテスト（${dirLabel}）</div>
-        <p class="q-title">出来事が起きた順に、下から4つタップして並べてね！</p>
-
-        <div class="order-area">
-          <div class="picked-box">
-            <div class="picked-label">選択した順番（1番目 → 4番目）</div>
-            <div class="picked-list">
-              ${pickedOrder.length === 0
-                ? `<span style="color:var(--muted);font-size:0.86rem;">まだ選ばれていません</span>`
-                : pickedOrder.map((it, idx) => `<div class="picked-chip">${idx + 1}. ${it.text}</div>`).join("")
-              }
-            </div>
-          </div>
-
-          <div class="choices">
-            ${remaining.map(item => `
-              <button class="choice-btn" data-id="${item.id}">${item.text}</button>
-            `).join("")}
-          </div>
+  if (currentMode === "quiz") {
+    const opts = shuffleChoices(q.choices);
+    area.innerHTML = `
+      <div class="card">
+        <div class="badge-row">
+          <span class="unit-badge">${q.unitName}</span>
+          <span class="type-badge">${q.type}${missedIds.has(q.id) ? " ・ ★苦手" : ""}</span>
         </div>
-
-        <div class="feedback" id="feedback"></div>
-
-        <div class="actions">
-          <button class="secondary-btn" id="undoOrderBtn">1つ戻す</button>
-          <button class="secondary-btn" id="resetOrderBtn">やり直す</button>
-          <button class="primary-btn" id="nextOrderBtn">次の問題</button>
+        <div class="question-text">${q.q}</div>
+        <div class="choices" id="choicesBox">
+          ${opts.map(opt => `<button class="choice-btn" data-val="${escapeHtml(opt)}">${escapeHtml(opt)}</button>`).join("")}
         </div>
-      `;
-
-      panel.querySelectorAll(".choice-btn").forEach(btn => {
-        btn.addEventListener("click", () => {
-          if (orderSolved) return;
-          const found = remaining.find(it => it.id === btn.dataset.id);
-          if (!found) return;
-          pickedOrder.push(found);
-
-          if (pickedOrder.length === 4) {
-            orderSolved = true;
-            const correctSorted = [...orderOptions].sort((a, b) =>
-              orderDirection === "asc" ? a.year - b.year : b.year - a.year
-            );
-            const isAllRight = pickedOrder.every((it, idx) => it.id === correctSorted[idx].id);
-            updateStats(isAllRight);
-
-            if (!isAllRight) {
-              pickedOrder.forEach((it, idx) => {
-                if (it.id !== correctSorted[idx].id) addWeak(it);
-              });
-            }
-
-            renderOrder();
-            const fb = document.getElementById("feedback");
-            fb.classList.add("show", isAllRight ? "ok" : "ng");
-            fb.innerHTML = `
-              <strong>${isAllRight ? "完璧！全問正解！" : "惜しい！正しい順番はこちら（間違えた項目は苦手リストに追加）："}</strong><br>
-              ${correctSorted.map((it, i) => `${i + 1}. <b>${it.label}</b>：${it.text}`).join("<br>")}
-            `;
-            return;
-          }
-          renderOrder();
-        });
-      });
-
-      document.getElementById("undoOrderBtn").addEventListener("click", () => {
-        if (orderSolved || pickedOrder.length === 0) return;
-        pickedOrder.pop();
-        renderOrder();
-      });
-
-      document.getElementById("resetOrderBtn").addEventListener("click", () => {
-        pickedOrder = [];
-        orderSolved = false;
-        renderOrder();
-      });
-
-      document.getElementById("nextOrderBtn").addEventListener("click", setupOrderQuestion);
-    }
-
-    function setupQuizQuestion(forceWeak = false) {
-      let pool = getPool();
-      if (forceWeak) {
-        pool = EVENTS.filter(e => weakIds.has(e.id));
-        if (pool.length === 0) {
-          panel.innerHTML = `
-            <div class="q-meta">苦手復習モード</div>
-            <p class="q-title">現在、苦手リストに登録されている問題はありません！</p>
-            <p style="color:var(--muted);font-size:0.9rem;line-height:1.6;">
-              「順番並べ」や「応用4択」で間違えた問題が自動的にここへ登録されます。まずは通常モードでチャレンジしてみよう！
-            </p>
-            <div class="actions">
-              <button class="primary-btn" id="goQuizBtn">応用4択へ行く</button>
-            </div>
-          `;
-          document.getElementById("goQuizBtn").addEventListener("click", () => {
-            document.querySelector('[data-mode="quiz"]').click();
-          });
-          return;
-        }
-      }
-
-      const source = pool.length >= 1 ? pool : EVENTS;
-      const allSorted = [...EVENTS].sort((a, b) => a.year - b.year);
-      const target = shuffle(source)[0];
-      quizTarget = target;
-      hintVisible = false;
-      quizSolved = false;
-
-      // 出題タイプを5種類から選択（苦手モードでは年号・出来事・つながりを中心に出題）
-      const types = forceWeak
-        ? ["year", "event", "next", "era"]
-        : ["year", "event", "oldest", "next", "era"];
-      quizType = shuffle(types)[0];
-
-      if (quizType === "year") {
-        const others = shuffle(EVENTS.filter(e => e.id !== target.id && e.label !== target.label)).slice(0, 3);
-        quizChoices = shuffle([target, ...others]).map(item => ({
-          label: item.label,
-          isCorrect: item.id === target.id,
-          detail: `${item.label}：${item.text}`
-        }));
-      } else if (quizType === "event") {
-        const others = shuffle(EVENTS.filter(e => e.id !== target.id)).slice(0, 3);
-        quizChoices = shuffle([target, ...others]).map(item => ({
-          label: item.text,
-          isCorrect: item.id === target.id,
-          detail: `${item.label}：${item.text}`
-        }));
-      } else if (quizType === "oldest") {
-        const uniqueYears = [target];
-        const used = new Set([target.year]);
-        for (const item of shuffle(EVENTS)) {
-          if (!used.has(item.year)) {
-            used.add(item.year);
-            uniqueYears.push(item);
-          }
-          if (uniqueYears.length === 4) break;
-        }
-        const oldest = [...uniqueYears].sort((a, b) => a.year - b.year)[0];
-        quizTarget = oldest;
-        quizChoices = shuffle(uniqueYears).map(item => ({
-          label: item.text,
-          isCorrect: item.id === oldest.id,
-          detail: `${item.label}：${item.text}`
-        }));
-      } else if (quizType === "next") {
-        const idx = allSorted.findIndex(e => e.id === target.id);
-        const nextItem = idx >= 0 && idx < allSorted.length - 1 ? allSorted[idx + 1] : allSorted[idx - 1];
-        const baseItem = idx >= 0 && idx < allSorted.length - 1 ? target : nextItem;
-        const answerItem = idx >= 0 && idx < allSorted.length - 1 ? nextItem : target;
-        quizTarget = baseItem;
-        const others = shuffle(EVENTS.filter(e => e.id !== baseItem.id && e.id !== answerItem.id)).slice(0, 3);
-        quizChoices = shuffle([answerItem, ...others]).map(item => ({
-          label: item.text,
-          isCorrect: item.id === answerItem.id,
-          detail: `${item.label}：${item.text}`
-        }));
-      } else {
-        // 同じ時代（era）の出来事当て
-        const sameEra = shuffle(EVENTS.filter(e => e.era === target.era && e.id !== target.id));
-        const matchItem = sameEra[0] || target;
-        const diffEra = shuffle(EVENTS.filter(e => e.era !== target.era)).slice(0, 3);
-        quizChoices = shuffle([matchItem, ...diffEra]).map(item => ({
-          label: item.text,
-          isCorrect: item.id === matchItem.id,
-          detail: `${item.label}（${item.era}）：${item.text}`
-        }));
-      }
-
-      renderQuiz(forceWeak);
-    }
-
-    function renderQuiz(forceWeak) {
-      let badge = `応用4択（${quizTarget.era}）`;
-      let titleHtml = "";
-
-      if (quizType === "year") {
-        titleHtml = `「${quizTarget.text}」が起きた年号・時期はどれ？`;
-      } else if (quizType === "event") {
-        titleHtml = `「${quizTarget.label}」に起きた出来事はどれ？`;
-      } else if (quizType === "oldest") {
-        badge = "年代比較クイズ";
-        titleHtml = `次のうち、<strong>一番古い</strong>出来事はどれ？`;
-      } else if (quizType === "next") {
-        badge = "つながり・前後クイズ";
-        titleHtml = `「${quizTarget.text}（${quizTarget.label}）」の<strong>あと</strong>に起きた出来事はどれ？`;
-      } else {
-        badge = "時代のまとまり・同時代クイズ";
-        titleHtml = `「${quizTarget.text}」と<strong>同じ時代区分（${quizTarget.era}）</strong>の出来事はどれ？`;
-      }
-
-      if (forceWeak) badge = `苦手克服モード ／ ${badge}`;
-
-      panel.innerHTML = `
-        <div class="q-meta">${badge}</div>
-        <p class="q-title">${titleHtml}</p>
-        <div class="hint-box ${hintVisible ? "show" : ""}" id="hintBox">
-          💡 ヒント：${quizTarget.hint}
+        <div class="explain-box" id="explainBox">
+          <div class="explain-title" id="explainTitle"></div>
+          <div>${escapeHtml(q.note)}</div>
         </div>
-
-        <div class="choices">
-          ${quizChoices.map((c, idx) => `
-            <button class="choice-btn" data-idx="${idx}">${c.label}</button>
-          `).join("")}
-        </div>
-
-        <div class="feedback" id="feedback"></div>
-
-        <div class="actions">
-          <button class="secondary-btn" id="hintBtn">💡 ヒントを見る</button>
-          <button class="primary-btn" id="nextQuizBtn">次の問題</button>
-          ${forceWeak ? `<button class="danger-btn" id="clearWeakBtn">苦手リストをリセット</button>` : ""}
-        </div>
-      `;
-
-      document.getElementById("hintBtn").addEventListener("click", () => {
-        hintVisible = !hintVisible;
-        document.getElementById("hintBox").classList.toggle("show", hintVisible);
-      });
-
-      panel.querySelectorAll(".choice-btn").forEach(btn => {
-        btn.addEventListener("click", () => {
-          if (quizSolved) return;
-          quizSolved = true;
-          const idx = Number(btn.dataset.idx);
-          const chosen = quizChoices[idx];
-          updateStats(chosen.isCorrect);
-
-          if (chosen.isCorrect) {
-            if (forceWeak) removeWeak(quizTarget);
-          } else {
-            addWeak(quizTarget);
-          }
-
-          panel.querySelectorAll(".choice-btn").forEach((b, i) => {
-            if (quizChoices[i].isCorrect) b.classList.add("correct");
-            else if (i === idx) b.classList.add("wrong");
-          });
-
-          const fb = document.getElementById("feedback");
-          fb.classList.add("show", chosen.isCorrect ? "ok" : "ng");
-          fb.innerHTML = `
-            <strong>${chosen.isCorrect ? (forceWeak ? "正解！苦手リストから解除したよ！" : "正解！") : "不正解！（苦手リストに自動登録したよ）"}</strong><br>
-            ${quizChoices.map(c => `・${c.detail}`).join("<br>")}
-            <div style="margin-top:6px;color:#fde68a;">💡 ポイント：${quizTarget.hint}</div>
-          `;
-        });
-      });
-
-      document.getElementById("nextQuizBtn").addEventListener("click", () => setupQuizQuestion(forceWeak));
-
-      const clearBtn = document.getElementById("clearWeakBtn");
-      if (clearBtn) {
-        clearBtn.addEventListener("click", () => {
-          weakIds.clear();
-          saveWeakIds();
-          setupQuizQuestion(true);
-        });
-      }
-    }
-
-    function renderSheet() {
-      const list = getPool();
-      panel.innerHTML = `
-        <div class="q-meta">赤シート暗記（全${list.length}件）</div>
-        <p class="q-title">タップで年号・出来事を表示/隠し切り替え（ヒント付き）</p>
-        <div class="actions" style="margin-top:0;margin-bottom:14px;">
-          <button class="secondary-btn" id="hideAllBtn">すべて隠す</button>
-          <button class="secondary-btn" id="showAllBtn">すべて表示</button>
-          <button class="secondary-btn" id="toggleHintsBtn">ヒント一括切替</button>
-        </div>
-        <div>
-          ${list.map((item, idx) => `
-            <div class="sheet-item" data-row="${idx}">
-              <div class="sheet-top">
-                <div>
-                  <span class="mask">${item.label}</span>
-                  <span style="margin-left:8px;" class="mask">${item.text}</span>
-                </div>
-                <span style="font-size:0.76rem;color:var(--muted);white-space:nowrap;">${item.era}</span>
-              </div>
-              <div class="sheet-hint">💡 ${item.hint}</div>
-            </div>
-          `).join("")}
-        </div>
-      `;
-
-      panel.querySelectorAll(".sheet-item").forEach(row => {
-        row.addEventListener("click", () => {
-          row.querySelectorAll(".mask").forEach(m => m.classList.toggle("revealed"));
-        });
-      });
-
-      document.getElementById("hideAllBtn").addEventListener("click", () => {
-        panel.querySelectorAll(".mask").forEach(m => m.classList.remove("revealed"));
-      });
-
-      document.getElementById("showAllBtn").addEventListener("click", () => {
-        panel.querySelectorAll(".mask").forEach(m => m.classList.add("revealed"));
-      });
-
-      let showHints = true;
-      document.getElementById("toggleHintsBtn").addEventListener("click", () => {
-        showHints = !showHints;
-        panel.querySelectorAll(".sheet-hint").forEach(h => {
-          h.style.display = showHints ? "block" : "none";
-        });
-      });
-    }
-
-    function renderCurrentMode() {
-      if (currentMode === "order") setupOrderQuestion();
-      else if (currentMode === "quiz") setupQuizQuestion(false);
-      else if (currentMode === "weak") setupQuizQuestion(true);
-      else renderSheet();
-    }
-
-    document.querySelectorAll(".mode-btn").forEach(btn => {
-      btn.addEventListener("click", () => {
-        document.querySelectorAll(".mode-btn").forEach(b => b.classList.remove("active"));
-        btn.classList.add("active");
-        currentMode = btn.dataset.mode;
-        renderCurrentMode();
-      });
+      </div>
+    `;
+    document.querySelectorAll(".choice-btn").forEach(btn => {
+      btn.addEventListener("click", () => handleChoice(btn, q));
     });
-
-    eraFilter.addEventListener("change", () => {
-      currentEra = eraFilter.value;
-      renderCurrentMode();
+  } else {
+    area.innerHTML = `
+      <div class="card">
+        <div class="badge-row">
+          <span class="unit-badge">${q.unitName}</span>
+          <span class="type-badge">${q.type}（記述・暗記）${missedIds.has(q.id) ? " ・ ★苦手" : ""}</span>
+        </div>
+        <div class="question-text">${q.q}</div>
+        <button class="reveal-btn" id="revealBtn">答えを表示する</button>
+        <div class="flash-answer" id="flashAnswer">
+          <div class="flash-ans-main">${escapeHtml(q.a)}</div>
+          <div class="flash-note">${escapeHtml(q.note)}</div>
+        </div>
+        <div class="judge-row" id="judgeRow">
+          <button class="judge-btn btn-ok" id="btnOk">覚えた（正解）</button>
+          <button class="judge-btn btn-ng" id="btnNg">まだ曖昧（苦手登録）</button>
+        </div>
+      </div>
+    `;
+    document.getElementById("revealBtn").addEventListener("click", () => {
+      document.getElementById("revealBtn").style.display = "none";
+      document.getElementById("flashAnswer").classList.add("show");
+      document.getElementById("judgeRow").classList.add("show");
     });
-
-    orderDir.addEventListener("change", () => {
-      orderDirection = orderDir.value;
-      if (currentMode === "order") setupOrderQuestion();
+    document.getElementById("btnOk").addEventListener("click", () => {
+      score++;
+      missedIds.delete(q.id);
+      index++;
+      render();
     });
+    document.getElementById("btnNg").addEventListener("click", () => {
+      missedIds.add(q.id);
+      index++;
+      render();
+    });
+  }
+}
 
-    saveWeakIds();
-    renderCurrentMode();
-  </script>
+function handleChoice(btn, q) {
+  if (answered) return;
+  answered = true;
+  const selected = btn.getAttribute("data-val");
+  const isCorrect = selected === q.a;
+  const allBtns = document.querySelectorAll(".choice-btn");
+
+  allBtns.forEach(b => {
+    b.disabled = true;
+    if (b.getAttribute("data-val") === q.a) {
+      b.classList.add("correct");
+    }
+  });
+
+  const explainBox = document.getElementById("explainBox");
+  const explainTitle = document.getElementById("explainTitle");
+
+  if (isCorrect) {
+    score++;
+    missedIds.delete(q.id);
+    explainTitle.textContent = "⭕ 正解！";
+    explainTitle.style.color = "var(--success)";
+  } else {
+    btn.classList.add("wrong");
+    missedIds.add(q.id);
+    explainTitle.textContent = `❌ 不正解（正解: ${q.a}）`;
+    explainTitle.style.color = "var(--danger)";
+  }
+
+  saveMissed();
+  document.getElementById("scoreText").textContent = `正解: ${score}`;
+  explainBox.classList.add("show");
+  document.getElementById("nextBtn").classList.add("show");
+}
+
+function escapeHtml(str) {
+  return str.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+}
+
+function resetFilter() {
+  missOnly = false;
+  document.getElementById("missFilterBtn").classList.remove("active-miss");
+  buildDeck(false);
+}
+
+// イベント登録
+document.querySelectorAll(".tab-btn").forEach(tab => {
+  tab.addEventListener("click", () => {
+    document.querySelectorAll(".tab-btn").forEach(t => t.classList.remove("active"));
+    tab.classList.add("active");
+    currentUnit = tab.dataset.unit;
+    buildDeck(false);
+  });
+});
+
+document.getElementById("modeQuiz").addEventListener("click", () => {
+  currentMode = "quiz";
+  document.getElementById("modeQuiz").classList.add("active");
+  document.getElementById("modeFlash").classList.remove("active");
+  buildDeck(false);
+});
+
+document.getElementById("modeFlash").addEventListener("click", () => {
+  currentMode = "flash";
+  document.getElementById("modeFlash").classList.add("active");
+  document.getElementById("modeQuiz").classList.remove("active");
+  buildDeck(false);
+});
+
+document.getElementById("missFilterBtn").addEventListener("click", () => {
+  missOnly = !missOnly;
+  document.getElementById("missFilterBtn").classList.toggle("active-miss", missOnly);
+  buildDeck(false);
+});
+
+document.getElementById("shuffleBtn").addEventListener("click", () => {
+  buildDeck(true);
+});
+
+document.getElementById("nextBtn").addEventListener("click", () => {
+  index++;
+  render();
+});
+
+// 初期起動
+buildDeck(false);
+</script>
 </body>
 </html>

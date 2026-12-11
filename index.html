@@ -1,990 +1,1811 @@
 <!DOCTYPE html>
 <html lang="ja">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>中3 保健体育 定期テスト対策（保健編6章）</title>
-<style>
-  :root {
-    --primary: #2563eb;
-    --primary-dark: #1d4ed8;
-    --bg: #f1f5f9;
-    --card: #ffffff;
-    --text: #1e293b;
-    --sub: #64748b;
-    --success: #16a34a;
-    --danger: #dc2626;
-    --border: #e2e8f0;
-  }
-  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
-  body {
-    margin: 0;
-    font-family: -apple-system, BlinkMacSystemFont, "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif;
-    background: var(--bg);
-    color: var(--text);
-    line-height: 1.5;
-  }
-  header {
-    background: linear-gradient(135deg, #1e40af, #3b82f6);
-    color: #fff;
-    padding: 16px;
-    text-align: center;
-    box-shadow: 0 2px 8px rgba(0,0,0,0.12);
-  }
-  header h1 { margin: 0; font-size: 1.15rem; }
-  header p { margin: 4px 0 0; font-size: 0.8rem; opacity: 0.9; }
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>テスト対策ポータル｜国語（漢字）・英語（Unit 6）</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --card: #1e293b;
+      --card-2: #273549;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-2: #f43f5e;
+      --ok: #22c55e;
+      --warn: #f59e0b;
+      --border: #334155;
 
-  .container {
-    max-width: 640px;
-    margin: 0 auto;
-    padding: 14px;
-  }
+      /* 英語セクション用ライト系スタイル */
+      --en-primary: #2563eb;
+      --en-primary-hover: #1d4ed8;
+      --en-bg: #f8fafc;
+      --en-card: #ffffff;
+      --en-text: #1e293b;
+      --en-muted: #64748b;
+      --en-correct: #16a34a;
+      --en-correct-bg: #dcfce7;
+      --en-wrong: #dc2626;
+      --en-wrong-bg: #fee2e2;
+      --en-border: #e2e8f0;
+    }
 
-  /* コントロールパネル */
-  .controls {
-    background: var(--card);
-    border-radius: 12px;
-    padding: 12px;
-    margin-bottom: 14px;
-    box-shadow: 0 1px 4px rgba(0,0,0,0.06);
-  }
-  .tabs {
-    display: flex;
-    gap: 6px;
-    overflow-x: auto;
-    padding-bottom: 6px;
-    margin-bottom: 10px;
-  }
-  .tab-btn {
-    flex-shrink: 0;
-    padding: 6px 12px;
-    border-radius: 20px;
-    border: 1px solid var(--border);
-    background: #f8fafc;
-    color: var(--text);
-    font-size: 0.82rem;
-    font-weight: 600;
-    cursor: pointer;
-  }
-  .tab-btn.active {
-    background: var(--primary);
-    color: #fff;
-    border-color: var(--primary);
-  }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
 
-  .mode-row {
-    display: flex;
-    gap: 8px;
-    align-items: center;
-    justify-content: space-between;
-    flex-wrap: wrap;
-  }
-  .mode-switch {
-    display: flex;
-    background: #e2e8f0;
-    border-radius: 8px;
-    padding: 3px;
-  }
-  .mode-btn {
-    border: none;
-    background: transparent;
-    padding: 6px 12px;
-    border-radius: 6px;
-    font-size: 0.82rem;
-    font-weight: 600;
-    color: var(--sub);
-    cursor: pointer;
-  }
-  .mode-btn.active {
-    background: #fff;
-    color: var(--primary);
-    box-shadow: 0 1px 3px rgba(0,0,0,0.1);
-  }
-  .sub-actions {
-    display: flex;
-    gap: 6px;
-  }
-  .mini-btn {
-    border: 1px solid var(--border);
-    background: #fff;
-    color: var(--text);
-    padding: 6px 10px;
-    border-radius: 8px;
-    font-size: 0.78rem;
-    font-weight: 600;
-    cursor: pointer;
-  }
-  .mini-btn.active-miss {
-    background: #fef2f2;
-    color: var(--danger);
-    border-color: #fca5a5;
-  }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Hiragino Kaku Gothic ProN", "Yu Gothic", "Segoe UI", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      padding-bottom: 60px;
+    }
 
-  /* 進捗バー */
-  .progress-wrap {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    margin-bottom: 12px;
-    font-size: 0.82rem;
-    font-weight: 600;
-    color: var(--sub);
-  }
-  .progress-bar {
-    flex: 1;
-    height: 8px;
-    background: #cbd5e1;
-    border-radius: 4px;
-    overflow: hidden;
-  }
-  .progress-fill {
-    height: 100%;
-    background: var(--primary);
-    width: 0%;
-    transition: width 0.25s ease;
-  }
+    /* 最上部：教科スイッチバー */
+    .subject-bar {
+      background: linear-gradient(135deg, #1d4ed8, #be123c);
+      padding: 12px 16px;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 4px 14px rgba(0,0,0,0.45);
+    }
+    .subject-bar-inner {
+      max-width: 820px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .brand-title {
+      font-size: 1rem;
+      font-weight: bold;
+      margin: 0;
+      color: #fff;
+    }
+    .subject-switch {
+      display: flex;
+      background: rgba(15, 23, 42, 0.45);
+      padding: 4px;
+      border-radius: 12px;
+      gap: 4px;
+    }
+    .subject-btn {
+      border: none;
+      background: transparent;
+      color: #e2e8f0;
+      padding: 7px 16px;
+      border-radius: 9px;
+      font-size: 0.9rem;
+      font-weight: bold;
+      cursor: pointer;
+      transition: 0.15s;
+    }
+    .subject-btn.active {
+      background: #ffffff;
+      color: #0f172a;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.25);
+    }
 
-  /* 問題カード */
-  .card {
-    background: var(--card);
-    border-radius: 14px;
-    padding: 20px 16px;
-    box-shadow: 0 2px 10px rgba(0,0,0,0.06);
-    margin-bottom: 14px;
-  }
-  .badge-row {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    margin-bottom: 10px;
-  }
-  .unit-badge {
-    display: inline-block;
-    font-size: 0.75rem;
-    font-weight: 700;
-    padding: 3px 9px;
-    border-radius: 6px;
-    background: #dbeafe;
-    color: #1e40af;
-  }
-  .type-badge {
-    font-size: 0.72rem;
-    color: var(--sub);
-    font-weight: 600;
-  }
-  .question-text {
-    font-size: 1.05rem;
-    font-weight: 700;
-    margin: 8px 0 16px;
-    white-space: pre-wrap;
-  }
+    .container {
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 14px;
+    }
 
-  /* 4択ボタン */
-  .choices {
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-  }
-  .choice-btn {
-    width: 100%;
-    text-align: left;
-    padding: 13px 14px;
-    border: 2px solid var(--border);
-    border-radius: 10px;
-    background: #fff;
-    font-size: 0.95rem;
-    font-weight: 600;
-    color: var(--text);
-    cursor: pointer;
-    transition: all 0.15s;
-  }
-  .choice-btn:active { transform: scale(0.99); }
-  .choice-btn.correct {
-    border-color: var(--success);
-    background: #f0fdf4;
-    color: #14532d;
-  }
-  .choice-btn.wrong {
-    border-color: var(--danger);
-    background: #fef2f2;
-    color: #7f1d1d;
-  }
-  .choice-btn:disabled { cursor: default; }
+    /* ================= 国語（漢字道場）スタイル ================= */
+    .jp-header-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .jp-sub {
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+    .tabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      margin-bottom: 14px;
+    }
+    .tab-btn {
+      background: var(--card);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 6px;
+      font-size: 0.8rem;
+      font-weight: bold;
+      cursor: pointer;
+      text-align: center;
+      transition: 0.15s;
+    }
+    .tab-btn.active {
+      background: linear-gradient(135deg, #2563eb, #e11d48);
+      border-color: transparent;
+      box-shadow: 0 2px 10px rgba(225,29,72,0.4);
+    }
+    .panel {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+      margin-bottom: 14px;
+    }
+    .controls-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    @media (max-width: 520px) {
+      .controls-grid { grid-template-columns: 1fr; }
+    }
+    .panel label {
+      display: block;
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+    .panel select, button.action-btn {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--card-2);
+      color: var(--text);
+      font-size: 0.92rem;
+    }
+    button.primary-btn {
+      width: 100%;
+      padding: 13px;
+      border: none;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #2563eb, #e11d48);
+      color: #fff;
+      font-size: 1rem;
+      font-weight: bold;
+      cursor: pointer;
+      margin-top: 4px;
+    }
+    button.primary-btn:active { transform: scale(0.98); }
+    .stats-bar {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .badge {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      font-weight: bold;
+      background: #334155;
+      color: #e2e8f0;
+    }
+    .badge.read { background: #0284c7; color: #fff; }
+    .badge.write { background: #e11d48; color: #fff; }
+    .badge.special { background: #7c3aed; color: #fff; }
+    .q-sentence {
+      font-size: 1.45rem;
+      font-weight: bold;
+      text-align: center;
+      padding: 22px 12px;
+      background: var(--bg);
+      border-radius: 12px;
+      margin: 12px 0;
+      letter-spacing: 0.04em;
+      border: 1px solid var(--border);
+    }
+    .q-sentence .target {
+      color: #fbbf24;
+      text-decoration: underline;
+      text-decoration-color: #f43f5e;
+      text-underline-offset: 6px;
+      padding: 0 3px;
+    }
+    .choices {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+    @media (max-width: 480px) {
+      .choices { grid-template-columns: 1fr; }
+    }
+    .choice-btn {
+      background: var(--card-2);
+      border: 2px solid var(--border);
+      color: var(--text);
+      padding: 14px 12px;
+      border-radius: 12px;
+      font-size: 1.15rem;
+      font-weight: bold;
+      cursor: pointer;
+      transition: 0.12s;
+    }
+    .choice-btn.correct { background: rgba(34,197,94,0.25); border-color: var(--ok); color: #86efac; }
+    .choice-btn.wrong { background: rgba(244,63,94,0.25); border-color: var(--accent-2); color: #fda4af; }
 
-  /* 解説ボックス */
-  .explain-box {
-    margin-top: 14px;
-    padding: 12px;
-    border-radius: 10px;
-    background: #f8fafc;
-    border-left: 4px solid var(--primary);
-    font-size: 0.88rem;
-    display: none;
-  }
-  .explain-box.show { display: block; }
-  .explain-title { font-weight: 700; margin-bottom: 4px; }
+    .tile-answer-box {
+      min-height: 54px;
+      background: var(--bg);
+      border: 2px dashed var(--accent);
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 8px;
+      font-size: 1.5rem;
+      font-weight: bold;
+      margin-bottom: 12px;
+    }
+    .tile-pool {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      justify-content: center;
+      margin-bottom: 12px;
+    }
+    .tile-btn {
+      min-width: 48px;
+      height: 48px;
+      padding: 0 12px;
+      font-size: 1.3rem;
+      font-weight: bold;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--card-2);
+      color: var(--text);
+      cursor: pointer;
+    }
+    .tile-btn.used { opacity: 0.25; pointer-events: none; }
 
-  /* 暗記カードモード */
-  .flash-answer {
-    display: none;
-    margin-top: 14px;
-    padding: 14px;
-    background: #f0fdf4;
-    border: 1px solid #bbf7d0;
-    border-radius: 10px;
-  }
-  .flash-answer.show { display: block; }
-  .flash-ans-main {
-    font-size: 1.05rem;
-    font-weight: 700;
-    color: #15803d;
-    margin-bottom: 6px;
-  }
-  .flash-note {
-    font-size: 0.85rem;
-    color: #334155;
-  }
-  .reveal-btn {
-    width: 100%;
-    padding: 13px;
-    border: none;
-    border-radius: 10px;
-    background: var(--primary);
-    color: #fff;
-    font-size: 0.95rem;
-    font-weight: 700;
-    cursor: pointer;
-  }
-  .judge-row {
-    display: none;
-    gap: 10px;
-    margin-top: 12px;
-  }
-  .judge-row.show { display: flex; }
-  .judge-btn {
-    flex: 1;
-    padding: 12px;
-    border: none;
-    border-radius: 10px;
-    font-size: 0.92rem;
-    font-weight: 700;
-    color: #fff;
-    cursor: pointer;
-  }
-  .btn-ok { background: var(--success); }
-  .btn-ng { background: var(--danger); }
+    .canvas-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+    }
+    canvas#drawPad {
+      background: #ffffff;
+      border-radius: 12px;
+      touch-action: none;
+      border: 3px solid var(--accent);
+      max-width: 100%;
+    }
+    .row-btns {
+      display: flex;
+      gap: 8px;
+      width: 100%;
+    }
+    .row-btns button {
+      flex: 1;
+      padding: 11px;
+      border-radius: 10px;
+      border: none;
+      font-weight: bold;
+      cursor: pointer;
+      font-size: 0.92rem;
+    }
+    .feedback {
+      margin-top: 12px;
+      padding: 12px;
+      border-radius: 10px;
+      text-align: center;
+      font-weight: bold;
+      display: none;
+    }
+    .feedback.show { display: block; }
+    .feedback.ok { background: rgba(34,197,94,0.2); border: 1px solid var(--ok); color: #86efac; }
+    .feedback.ng { background: rgba(244,63,94,0.2); border: 1px solid var(--accent-2); color: #fda4af; }
 
-  /* 次へボタン */
-  .next-btn {
-    width: 100%;
-    padding: 14px;
-    border: none;
-    border-radius: 12px;
-    background: #0f172a;
-    color: #fff;
-    font-size: 0.98rem;
-    font-weight: 700;
-    cursor: pointer;
-    display: none;
-  }
-  .next-btn.show { display: block; }
+    .note-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 8px;
+      border-bottom: 1px solid var(--border);
+      gap: 10px;
+    }
+    .note-q { font-size: 1.05rem; }
+    .note-q .u {
+      text-decoration: underline;
+      text-decoration-color: #f43f5e;
+      text-underline-offset: 4px;
+      font-weight: bold;
+    }
+    .note-ans {
+      font-weight: bold;
+      color: #fbbf24;
+      background: var(--bg);
+      padding: 4px 10px;
+      border-radius: 8px;
+      min-width: 86px;
+      text-align: center;
+      cursor: pointer;
+      user-select: none;
+    }
+    .note-ans.hidden-ans {
+      color: transparent;
+      border: 1px dashed var(--muted);
+    }
+    .note-ans.hidden-ans::after {
+      content: "タップで表示";
+      color: var(--muted);
+      font-size: 0.72rem;
+    }
 
-  /* 結果画面 */
-  .result-card {
-    text-align: center;
-    padding: 28px 16px;
-  }
-  .score-big {
-    font-size: 2.4rem;
-    font-weight: 800;
-    color: var(--primary);
-    margin: 10px 0;
-  }
-  .retry-btn {
-    margin-top: 12px;
-    padding: 12px 24px;
-    border: none;
-    border-radius: 10px;
-    background: var(--primary);
-    color: #fff;
-    font-size: 0.95rem;
-    font-weight: 700;
-    cursor: pointer;
-  }
-</style>
+    /* ================= 英語（Unit 6）スタイル ================= */
+    .en-wrapper {
+      background-color: var(--en-bg);
+      color: var(--en-text);
+      border-radius: 16px;
+      padding: 20px 16px 32px;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.25);
+    }
+    .en-header {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+    .en-header h2 {
+      font-size: 1.4rem;
+      margin: 0 0 6px;
+      color: var(--en-text);
+    }
+    .en-subtitle {
+      color: var(--en-muted);
+      font-size: 0.9rem;
+      margin: 0;
+    }
+    .controls {
+      display: flex;
+      gap: 10px;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin-bottom: 20px;
+    }
+    .en-wrapper button {
+      background-color: var(--en-primary);
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      padding: 10px 18px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.15s;
+    }
+    .en-wrapper button:hover { background-color: var(--en-primary-hover); }
+    .en-wrapper button.secondary {
+      background-color: #fff;
+      color: var(--en-text);
+      border: 1px solid var(--en-border);
+    }
+    .en-wrapper button.secondary:hover { background-color: #f1f5f9; }
+
+    .score-board {
+      background: var(--en-card);
+      border: 2px solid var(--en-primary);
+      border-radius: 12px;
+      padding: 16px;
+      text-align: center;
+      margin-bottom: 20px;
+      font-size: 1.1rem;
+      font-weight: bold;
+      display: none;
+      color: var(--en-text);
+    }
+    .question-card {
+      background: var(--en-card);
+      border: 1px solid var(--en-border);
+      border-radius: 12px;
+      padding: 18px 20px;
+      margin-bottom: 16px;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+      color: var(--en-text);
+    }
+    .question-card.is-correct {
+      border-color: var(--en-correct);
+      background-color: #f0fdf4;
+    }
+    .question-card.is-wrong {
+      border-color: var(--en-wrong);
+      background-color: #fef2f2;
+    }
+    .jp-text {
+      font-weight: 700;
+      margin-bottom: 12px;
+      font-size: 1rem;
+      color: var(--en-text);
+    }
+    .en-sentence {
+      font-size: 1.05rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      line-height: 2.1;
+      color: var(--en-text);
+    }
+    input.blank {
+      border: none;
+      border-bottom: 2px solid #94a3b8;
+      background: #f1f5f9;
+      border-radius: 4px 4px 0 0;
+      padding: 2px 6px;
+      font-size: 1rem;
+      font-family: inherit;
+      color: var(--en-text);
+      text-align: center;
+      outline: none;
+      transition: border-color 0.15s, background 0.15s;
+    }
+    input.blank:focus {
+      border-bottom-color: var(--en-primary);
+      background: #e0e7ff;
+    }
+    input.blank.correct {
+      border-bottom-color: var(--en-correct);
+      background: var(--en-correct-bg);
+      color: #14532d;
+      font-weight: bold;
+    }
+    input.blank.wrong {
+      border-bottom-color: var(--en-wrong);
+      background: var(--en-wrong-bg);
+      color: #7f1d1d;
+    }
+    .en-feedback {
+      margin-top: 12px;
+      padding-top: 10px;
+      border-top: 1px dashed var(--en-border);
+      font-size: 0.9rem;
+      display: none;
+    }
+    .en-feedback.show { display: block; }
+    .answer-key {
+      font-weight: bold;
+      color: var(--en-primary);
+      margin-bottom: 4px;
+    }
+    .grammar-note {
+      color: var(--en-muted);
+    }
+    .bottom-actions {
+      text-align: center;
+      margin-top: 24px;
+    }
+
+    @media print {
+      body { background: #fff; color: #000; padding: 0; }
+      .subject-bar, .tabs, .no-print, #englishSection { display: none !important; }
+      .panel { border: none; background: #fff; padding: 0; }
+      .note-item { border-bottom: 1px solid #999; page-break-inside: avoid; }
+      .note-q .u { text-decoration: underline; }
+      .note-ans.hidden-ans {
+        border: 1px solid #333;
+        width: 120px;
+        height: 30px;
+        background: #fff;
+      }
+      .note-ans.hidden-ans::after { content: ""; }
+    }
+  </style>
 </head>
 <body>
 
-<header>
-  <h1>中3 保健体育 定期テスト対策</h1>
-  <p>保健編 6章「健康と環境」全単元まとめ（全46問）</p>
-</header>
-
-<div class="container">
-  <div class="controls">
-    <div class="tabs" id="unitTabs">
-      <button class="tab-btn active" data-unit="all">すべて</button>
-      <button class="tab-btn" data-unit="3">3. 空気と換気</button>
-      <button class="tab-btn" data-unit="4">4. 水の役割</button>
-      <button class="tab-btn" data-unit="5">5. 廃棄物処理</button>
-      <button class="tab-btn" data-unit="6">6. 環境問題</button>
-    </div>
-    <div class="mode-row">
-      <div class="mode-switch">
-        <button class="mode-btn active" id="modeQuiz">4択クイズ</button>
-        <button class="mode-btn" id="modeFlash">暗記カード（記述対応）</button>
-      </div>
-      <div class="sub-actions">
-        <button class="mini-btn" id="missFilterBtn">苦手のみ (0)</button>
-        <button class="mini-btn" id="shuffleBtn">シャッフル</button>
+  <!-- 教科切り替えバー -->
+  <div class="subject-bar">
+    <div class="subject-bar-inner">
+      <h1 class="brand-title">テスト対策ポータル</h1>
+      <div class="subject-switch">
+        <button id="btnSubjectJp" class="subject-btn active" onclick="switchSubject('jp')">国語（漢字・語句）</button>
+        <button id="btnSubjectEn" class="subject-btn" onclick="switchSubject('en')">英語（Unit 6）</button>
       </div>
     </div>
   </div>
 
-  <div class="progress-wrap">
-    <span id="progressText">1 / 46</span>
-    <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
-    <span id="scoreText">正解: 0</span>
+  <div class="container">
+    <!-- ================= 国語セクション ================= -->
+    <div id="japaneseSection">
+      <div class="jp-header-meta">
+        <span class="jp-sub">p.46〜57 完全収録｜スマホ変換バレ防止＆ノート練習対応</span>
+        <span id="totalMasterBadge" class="badge">習得 0 / 0</span>
+      </div>
+
+      <div class="tabs no-print">
+        <button class="tab-btn active" data-mode="choice">① 4択スピード</button>
+        <button class="tab-btn" data-mode="tile">② 漢字タイル組立て</button>
+        <button class="tab-btn" data-mode="draw">③ 指書き自己採点</button>
+        <button class="tab-btn" data-mode="card">④ 赤シート暗記</button>
+        <button class="tab-btn" data-mode="weak">⑤ 苦手だけ特訓</button>
+        <button class="tab-btn" data-mode="note">⑥ ノート練習用</button>
+      </div>
+
+      <!-- 設定パネル -->
+      <div class="panel no-print" id="setupPanel">
+        <div class="controls-grid">
+          <div>
+            <label>出題範囲（ページ・単元）</label>
+            <select id="categorySelect">
+              <option value="ALL">すべて（全問題ランダム）</option>
+              <option value="P47_READ">p.47 常用漢字(2) 読み ①〜㉕</option>
+              <option value="P47_SPEC">p.47 特別な読み方をする語 1〜13</option>
+              <option value="P49_READ">p.49 常用漢字(3) 読み ①〜㉕</option>
+              <option value="P49_SPEC">p.49 特別な読み方をする語 1〜13</option>
+              <option value="CH1">p.50 チャレンジ ①（書き取り）</option>
+              <option value="CH2">p.50 チャレンジ ②（書き取り）</option>
+              <option value="CH3">p.51 チャレンジ ③（書き取り）</option>
+              <option value="CH4">p.51 チャレンジ ④（書き取り）</option>
+              <option value="CH5">p.52 チャレンジ ⑤（書き取り）</option>
+              <option value="CH6">p.52 チャレンジ ⑥（書き取り）</option>
+              <option value="CH7">p.53 チャレンジ ⑦（書き取り）</option>
+              <option value="CH8">p.53 チャレンジ ⑧（書き取り）</option>
+              <option value="EX1">p.54 入試によく出る漢字 ①（読み）</option>
+              <option value="EX2">p.54 入試によく出る漢字 ②（読み）</option>
+              <option value="EX3">p.55 入試によく出る漢字 ③（読み）</option>
+              <option value="EX4">p.55 入試によく出る漢字 ④（読み）</option>
+              <option value="EX5">p.56 入試によく出る漢字 ⑤（読み）</option>
+              <option value="EX6">p.56 入試によく出る漢字 ⑥（読み）</option>
+              <option value="EX7">p.57 入試によく出る漢字 ⑦（読み）</option>
+              <option value="EX8">p.57 入試によく出る漢字 ⑧（読み）</option>
+            </select>
+          </div>
+          <div>
+            <label>出題順・問題数</label>
+            <select id="countSelect">
+              <option value="10">ランダム 10問</option>
+              <option value="25" selected>ランダム 25問（1単元分）</option>
+              <option value="50">ランダム 50問</option>
+              <option value="ORDER">番号順（1番から順番に全問）</option>
+            </select>
+          </div>
+        </div>
+        <button class="primary-btn" id="startBtn">この条件でスタート</button>
+      </div>
+
+      <!-- クイズ・演習エリア -->
+      <div class="panel" id="studyArea" style="display:none;">
+        <div class="stats-bar">
+          <span id="progressText">1 / 25</span>
+          <span id="catBadge" class="badge">単元</span>
+          <span id="scoreText">正解: 0</span>
+        </div>
+
+        <div class="q-sentence" id="questionBox"></div>
+        <div id="hintText" style="text-align:center;font-size:0.82rem;color:var(--muted);margin-bottom:10px;"></div>
+
+        <div id="modeChoiceView" class="choices"></div>
+
+        <div id="modeTileView" style="display:none;">
+          <div class="tile-answer-box" id="tileAnswerBox"></div>
+          <div class="tile-pool" id="tilePool"></div>
+          <div class="row-btns">
+            <button style="background:#475569;color:#fff;" onclick="clearTiles()">1文字消す / リセット</button>
+            <button style="background:#2563eb;color:#fff;" onclick="submitTiles()">決定する</button>
+          </div>
+        </div>
+
+        <div id="modeDrawView" style="display:none;">
+          <div class="canvas-wrap">
+            <canvas id="drawPad" width="320" height="170"></canvas>
+            <div class="row-btns">
+              <button style="background:#475569;color:#fff;" onclick="clearCanvas()">書き直す</button>
+              <button style="background:#f59e0b;color:#000;" id="revealDrawBtn" onclick="revealDrawAnswer()">答えを見る</button>
+            </div>
+            <div id="drawJudgeBtns" class="row-btns" style="display:none;">
+              <button style="background:#22c55e;color:#000;" onclick="judgeDraw(true)">書けた！(正解)</button>
+              <button style="background:#f43f5e;color:#fff;" onclick="judgeDraw(false)">ミス・要復習</button>
+            </div>
+          </div>
+        </div>
+
+        <div id="modeCardView" style="display:none;">
+          <button class="primary-btn" id="flipCardBtn" onclick="flipCard()">タップして答えを表示</button>
+          <div id="cardJudgeBtns" class="row-btns" style="display:none;margin-top:10px;">
+            <button style="background:#22c55e;color:#000;" onclick="judgeDraw(true)">覚えた！</button>
+            <button style="background:#f43f5e;color:#fff;" onclick="judgeDraw(false)">まだ怪しい</button>
+          </div>
+        </div>
+
+        <div class="feedback" id="feedbackBox"></div>
+        <button class="primary-btn" id="nextBtn" style="display:none;margin-top:12px;" onclick="nextQuestion()">次の問題へ →</button>
+      </div>
+
+      <!-- ノート練習用シート生成 -->
+      <div class="panel" id="noteArea" style="display:none;">
+        <div class="no-print" style="margin-bottom:12px;">
+          <p style="font-size:0.85rem;color:var(--muted);margin-top:0;">
+            ノートに番号と答えを書き写して練習するためのシートです。答え欄をタップすると個別に確認できます。
+          </p>
+          <div class="row-btns">
+            <button style="background:#334155;color:#fff;" onclick="toggleAllNoteAnswers(false)">答えを全部隠す</button>
+            <button style="background:#0284c7;color:#fff;" onclick="toggleAllNoteAnswers(true)">答えを全部表示</button>
+            <button style="background:#22c55e;color:#000;" onclick="window.print()">印刷 / PDF保存</button>
+          </div>
+        </div>
+        <div id="noteListContainer"></div>
+      </div>
+    </div>
+
+    <!-- ================= 英語セクション（Unit 6） ================= -->
+    <div id="englishSection" style="display:none;">
+      <div class="en-wrapper">
+        <div class="en-header">
+          <h2>Unit 6 単元テスト 語句対策クイズ</h2>
+          <p class="en-subtitle">空欄に当てはまる英単語を入力して「採点する」を押してください</p>
+        </div>
+
+        <div class="controls">
+          <button class="secondary" onclick="resetEnQuiz(false)">順番通りリセット</button>
+          <button class="secondary" onclick="resetEnQuiz(true)">シャッフルして出題</button>
+          <button class="secondary" onclick="toggleAllEnAnswers()">答え・解説をすべて表示</button>
+        </div>
+
+        <div id="enScoreBoard" class="score-board"></div>
+        <div id="enQuizContainer"></div>
+
+        <div class="bottom-actions">
+          <button onclick="gradeEnQuiz()">採点する</button>
+        </div>
+      </div>
+    </div>
   </div>
 
-  <div id="quizArea"></div>
-  <button class="next-btn" id="nextBtn">次の問題へ →</button>
-</div>
-
-<script>
-const QUESTIONS = [
-  // 単元3：空気の汚れと換気
-  {
-    id: "3-1", unit: "3", unitName: "3. 空気の汚れと換気", type: "重要語句",
-    q: "室内の空気の汚れを知る目安になる気体は何ですか。",
-    a: "二酸化炭素",
-    choices: ["二酸化炭素", "一酸化炭素", "窒素", "オゾン"],
-    note: "人が呼吸をしたり暖房機器を使ったりすると増えるため、室内の空気の汚れの目安になります。"
-  },
-  {
-    id: "3-2", unit: "3", unitName: "3. 空気の汚れと換気", type: "重要語句",
-    q: "室内の汚れた空気を新鮮な空気と入れ換えることを何といいますか。",
-    a: "換気",
-    choices: ["換気", "浄化", "循環", "ろ過"],
-    note: "室内の二酸化炭素濃度が基準を超えないように定期的に行う必要があります。"
-  },
-  {
-    id: "3-3", unit: "3", unitName: "3. 空気の汚れと換気", type: "重要語句",
-    q: "窓の開放や建物の隙間などで行われる換気を何といいますか。",
-    a: "自然換気",
-    choices: ["自然換気", "人工換気", "強制換気", "循環換気"],
-    note: "換気扇などの空調機器を使うものは「人工換気」といいます。"
-  },
-  {
-    id: "3-4", unit: "3", unitName: "3. 空気の汚れと換気", type: "重要語句",
-    q: "換気扇などの空調機器を利用した換気を何といいますか。",
-    a: "人工換気",
-    choices: ["人工換気", "自然換気", "機械循環", "強制排気"],
-    note: "窓の開放などによる「自然換気」と区別して覚えましょう。"
-  },
-  {
-    id: "3-5", unit: "3", unitName: "3. 空気の汚れと換気", type: "重要語句",
-    q: "物が不完全燃焼したときに発生する、無色・無臭の有毒な気体は何ですか。",
-    a: "一酸化炭素",
-    choices: ["一酸化炭素", "二酸化炭素", "二酸化硫黄", "アンモニア"],
-    note: "無色・無臭のため気づきにくく、非常に危険です。"
-  },
-  {
-    id: "3-6", unit: "3", unitName: "3. 空気の汚れと換気", type: "重要語句",
-    q: "血液中で酸素を運ぶ働きをしており、一酸化炭素と強く結合する性質をもつ成分は何ですか。",
-    a: "ヘモグロビン",
-    choices: ["ヘモグロビン", "血小板", "白血球", "インスリン"],
-    note: "一酸化炭素は酸素よりも強くヘモグロビンと結びつきます。"
-  },
-  {
-    id: "3-7", unit: "3", unitName: "3. 空気の汚れと換気", type: "重要語句",
-    q: "一酸化炭素を吸い込むことで全身が酸素不足になり引き起こされる症状を何といいますか。",
-    a: "一酸化炭素中毒",
-    choices: ["一酸化炭素中毒", "二酸化炭素中毒", "光化学スモッグ", "過呼吸症候群"],
-    note: "脳をはじめとする全身で酸素が不足し、命に関わることもあります。"
-  },
-  {
-    id: "3-8", unit: "3", unitName: "3. 空気の汚れと換気", type: "記述対策",
-    q: "空気中の二酸化炭素の濃度が増加して酸素が減少すると、体にどのような影響が現れますか。2つ答えなさい。",
-    a: "呼吸数が増す、頭痛がする。",
-    choices: [
-      "呼吸数が増す、頭痛がする。",
-      "体温が急激に下がる、耳鳴りがする。",
-      "視力が低下する、関節が痛む。",
-      "血圧が下がる、発疹が出る。"
-    ],
-    note: "記述問題では「呼吸数が増す」「頭痛がする」の2点を書けるようにしましょう。"
-  },
-  {
-    id: "3-9", unit: "3", unitName: "3. 空気の汚れと換気", type: "記述対策",
-    q: "窓を開けて効率よく自然換気をするためには、どのように窓やドアを開けるのがよいですか。",
-    a: "空気の出入り口になるドアや窓を2か所開ける。",
-    choices: [
-      "空気の出入り口になるドアや窓を2か所開ける。",
-      "天井に最も近い高い窓を1か所だけ全開にする。",
-      "外の空気を入れないようドアを閉めて換気扇を止める。",
-      "床に近い低い窓を1か所だけ細く開ける。"
-    ],
-    note: "2か所開けることで室内に空気の流れができ、効率よく入れ換わります。"
-  },
-  {
-    id: "3-10", unit: "3", unitName: "3. 空気の汚れと換気", type: "記述対策",
-    q: "一酸化炭素が人体に有害である理由を、「酸素」「ヘモグロビン」の2語を使って説明しなさい。",
-    a: "血液中のヘモグロビンと強く結合する性質があり、酸素とヘモグロビンとの結合が妨げられて全身で酸素が不足するから。",
-    choices: [
-      "血液中のヘモグロビンと強く結合し、酸素との結合を妨げて全身で酸素が不足するから。",
-      "肺の中の酸素をすべて二酸化炭素に変え、ヘモグロビンを破壊するから。",
-      "ヘモグロビンの量を急激に増やし、血液が酸素を運べなくなるから。",
-      "酸素と結びついて有毒な液体になり、ヘモグロビンを溶かすから。"
-    ],
-    note: "記述の超頻出問題です。「ヘモグロビンと強く結合」「酸素との結合が妨げられる」「酸素不足」がキーワード！"
-  },
-  {
-    id: "3-11", unit: "3", unitName: "3. 空気の汚れと換気", type: "数値・基準",
-    q: "学校環境衛生基準では、室内の二酸化炭素の濃度は何％以下であることが望ましいとされていますか。",
-    a: "0.15％以下",
-    choices: ["0.15％以下", "0.0006％以下", "1.5％以下", "5.0％以下"],
-    note: "二酸化炭素は0.15％以下、一酸化炭素の空気中濃度は0.0006％（6ppm）以下と決められています。"
-  },
-  {
-    id: "3-12", unit: "3", unitName: "3. 空気の汚れと換気", type: "トピックス",
-    q: "大量の放射線を受けると、やけどのような症状が出たり、細胞の何が傷つけられてがんになったりすることがありますか。",
-    a: "遺伝子",
-    choices: ["遺伝子", "細胞壁", "葉緑体", "神経細胞"],
-    note: "放射線は目に見えませんが、大量に受けると細胞の遺伝子が傷つけられることがあります。"
-  },
-
-  // 単元4：水の役割と飲料水の条件
-  {
-    id: "4-1", unit: "4", unitName: "4. 水の役割と飲料水の条件", type: "数値・割合",
-    q: "成人（25歳）の体重の約何％を水分が占めていますか。",
-    a: "約60％",
-    choices: ["約60％", "約50％", "約75％", "約40％"],
-    note: "赤ちゃんは約70〜80％、25歳は約60％、高齢者は約50％です。"
-  },
-  {
-    id: "4-2", unit: "4", unitName: "4. 水の役割と飲料水の条件", type: "数値・割合",
-    q: "人が汗やふん便・尿として1日に体外へ排出する水分量は約何Lですか。",
-    a: "2〜2.5L",
-    choices: ["2〜2.5L", "0.5〜1L", "4〜5L", "10L"],
-    note: "排出する分と同じだけ、飲料水や食べ物から補給してバランスをとっています。"
-  },
-  {
-    id: "4-3", unit: "4", unitName: "4. 水の役割と飲料水の条件", type: "重要語句",
-    q: "体内の水分が失われて、激しい喉の渇きや頭痛、めまいなどの症状が現れることを何といいますか。",
-    a: "脱水（脱水症状）",
-    choices: ["脱水（脱水症状）", "貧血", "熱中症", "低体温症"],
-    note: "体重の4％程度の脱水は水を飲むことで回復しますが、6％程度になると点滴が必要になります。"
-  },
-  {
-    id: "4-4", unit: "4", unitName: "4. 水の役割と飲料水の条件", type: "重要語句",
-    q: "飲料水が安全に供給されるよう、水質に対して定められている一定の基準を何といいますか。",
-    a: "水質基準",
-    choices: ["水質基準", "環境基準", "衛生基準", "浄化基準"],
-    note: "浄水場で浄化されたあと、水質検査によって水質基準を満たしているか確認されます。"
-  },
-  {
-    id: "4-5", unit: "4", unitName: "4. 水の役割と飲料水の条件", type: "重要語句",
-    q: "水道水を作るために、水を沈殿・ろ過・消毒する施設を何といいますか。",
-    a: "浄水場",
-    choices: ["浄水場", "下水処理場", "浄化槽", "貯水池"],
-    note: "飲み水を作るのが「浄水場」、汚れた水をきれいにするのが「下水処理場」です。"
-  },
-  {
-    id: "4-6", unit: "4", unitName: "4. 水の役割と飲料水の条件", type: "重要語句",
-    q: "浄水場で水を消毒するために注入される薬品（物質）は何ですか。",
-    a: "塩素",
-    choices: ["塩素", "酸素", "窒素", "二酸化炭素"],
-    note: "病原菌などを消毒するために塩素を注入します。"
-  },
-  {
-    id: "4-7", unit: "4", unitName: "4. 水の役割と飲料水の条件", type: "重要語句",
-    q: "水の用途のうち、家庭や事務所・飲食店などで使われる水をまとめて何といいますか。",
-    a: "生活用水",
-    choices: ["生活用水", "公共用水", "産業用水", "農業用水"],
-    note: "生活用水は「家庭用水」と「都市活動用水（事務所・飲食店など）」に分かれます。"
-  },
-  {
-    id: "4-8", unit: "4", unitName: "4. 水の役割と飲料水の条件", type: "重要語句",
-    q: "学校や病院などで使われる水を何といいますか。",
-    a: "公共用水",
-    choices: ["公共用水", "生活用水", "産業用水", "都市活動用水"],
-    note: "学校・病院・公園など公共の施設で使われる水です。"
-  },
-  {
-    id: "4-9", unit: "4", unitName: "4. 水の役割と飲料水の条件", type: "重要語句",
-    q: "農業や工業などで使われる水を何といいますか。",
-    a: "産業用水",
-    choices: ["産業用水", "生活用水", "公共用水", "都市活動用水"],
-    note: "農業用水や工業用水などをまとめて産業用水といいます。"
-  },
-  {
-    id: "4-10", unit: "4", unitName: "4. 水の役割と飲料水の条件", type: "記述対策",
-    q: "水は体の中でどのような役割を果たしていますか。3つのはたらきを答えなさい。",
-    a: "栄養分を運ぶ、不要な物を体外に出す、汗となって体温を下げる。",
-    choices: [
-      "栄養分を運ぶ、不要な物を体外に出す、汗となって体温を下げる。",
-      "酸素を作る、骨を強くする、筋肉を増やす。",
-      "病原菌を直接攻撃する、血糖値を上げる、血液を固める。",
-      "脂肪を分解する、体温を上げる、消化液を止める。"
-    ],
-    note: "体のなかの水分の3つの役割は記述問題でそのまま出やすいです。"
-  },
-  {
-    id: "4-11", unit: "4", unitName: "4. 水の役割と飲料水の条件", type: "並べ替え",
-    q: "水道水が浄水場で浄化される正しい順番はどれですか。",
-    a: "沈殿 → ろ過 → 消毒（塩素を注入）",
-    choices: [
-      "沈殿 → ろ過 → 消毒（塩素を注入）",
-      "ろ過 → 沈殿 → 消毒（塩素を注入）",
-      "消毒（塩素を注入） → 沈殿 → ろ過",
-      "沈殿 → 消毒（塩素を注入） → ろ過"
-    ],
-    note: "まず大きなゴミを「沈殿」させ、細かい汚れを「ろ過」で取り、最後に「消毒」します。"
-  },
-  {
-    id: "4-12", unit: "4", unitName: "4. 水の役割と飲料水の条件", type: "トピックス",
-    q: "体内の水分の割合は、年齢によってどのように変化しますか。",
-    a: "赤ちゃんは約70〜80％、25歳は約60％、高齢者は約50％と、年を取るに従って減っていく。",
-    choices: [
-      "赤ちゃんは約70〜80％、25歳は約60％、高齢者は約50％と、年を取るに従って減っていく。",
-      "赤ちゃんは約50％、25歳は約60％、高齢者は約80％と、年を取るに従って増えていく。",
-      "赤ちゃんから高齢者まで、年齢に関係なく常に約60％で一定である。",
-      "25歳が最も多く約80％で、赤ちゃんと高齢者はどちらも約50％である。"
-    ],
-    note: "年齢を重ねるほど体内の水分割合は少なくなります。"
-  },
-
-  // 単元5：生活にともなう廃棄物の処理
-  {
-    id: "5-1", unit: "5", unitName: "5. 生活にともなう廃棄物の処理", type: "重要語句",
-    q: "毎日の生活で台所や風呂などから流される排水を何といいますか。",
-    a: "生活雑排水",
-    choices: ["生活雑排水", "生活排水", "産業排水", "雨水"],
-    note: "「し尿」を含まない台所・風呂・洗濯などの排水が「生活雑排水」です。"
-  },
-  {
-    id: "5-2", unit: "5", unitName: "5. 生活にともなう廃棄物の処理", type: "重要語句",
-    q: "私たちの体から排泄されるふん便や尿のことを何といいますか。",
-    a: "し尿",
-    choices: ["し尿", "生活雑排水", "汚泥", "廃棄物"],
-    note: "し尿と生活雑排水を合わせたものが「生活排水」です。"
-  },
-  {
-    id: "5-3", unit: "5", unitName: "5. 生活にともなう廃棄物の処理", type: "重要語句",
-    q: "「生活雑排水」と、「し尿」やそれを流すために使われた水を合わせて何といいますか。",
-    a: "生活排水",
-    choices: ["生活排水", "生活雑排水", "公共用水", "産業排水"],
-    note: "「生活雑排水」と「生活排水」の言葉の使い分けはテストのひっかけ定番です！"
-  },
-  {
-    id: "5-4", unit: "5", unitName: "5. 生活にともなう廃棄物の処理", type: "重要語句",
-    q: "下水道が完備されている地域で、生活雑排水やし尿が処理される施設は何ですか。",
-    a: "下水処理場",
-    choices: ["下水処理場", "浄水場", "し尿処理施設", "清掃工場"],
-    note: "下水道を通って下水処理場に集められ、きれいにしてから川や海へ放流されます。"
-  },
-  {
-    id: "5-5", unit: "5", unitName: "5. 生活にともなう廃棄物の処理", type: "重要語句",
-    q: "下水道がまだ行き渡っていない地域で、生活排水を微生物のはたらきで処理する設備を何といいますか。",
-    a: "浄化槽（合併処理浄化槽）",
-    choices: ["浄化槽（合併処理浄化槽）", "浄水場", "貯水槽", "焼却施設"],
-    note: "微生物のはたらきを利用して汚水をきれいにする設備です。"
-  },
-  {
-    id: "5-6", unit: "5", unitName: "5. 生活にともなう廃棄物の処理", type: "重要語句",
-    q: "家庭や学校などから出されるごみは、回収された後、主にどのような2つの方法で処理されますか。",
-    a: "焼却、埋め立て",
-    choices: ["焼却、埋め立て", "ろ過、消毒", "沈殿、分解", "乾燥、圧縮"],
-    note: "近年は焼却施設や埋め立て地の処理能力が限界に近づいていることが問題です。"
-  },
-  {
-    id: "5-7", unit: "5", unitName: "5. 生活にともなう廃棄物の処理", type: "記述対策",
-    q: "生活排水やごみが適切に処理されないと発生する環境問題を3つ答えなさい。",
-    a: "水質汚濁、悪臭、土壌汚染",
-    choices: [
-      "水質汚濁、悪臭、土壌汚染",
-      "地盤沈下、騒音、振動",
-      "地球温暖化、オゾン層破壊、酸性雨",
-      "光化学スモッグ、砂漠化、森林伐採"
-    ],
-    note: "水質汚濁・悪臭・土壌汚染の原因となり、私たちの健康にも害を与えます。"
-  },
-  {
-    id: "5-8", unit: "5", unitName: "5. 生活にともなう廃棄物の処理", type: "記述対策",
-    q: "下水処理には、汚水を取り除いて生活環境を改善する他に、どのような役割がありますか。",
-    a: "居住地の雨水による浸水を防ぐ役割。",
-    choices: [
-      "居住地の雨水による浸水を防ぐ役割。",
-      "水道水に塩素を注入して消毒する役割。",
-      "家庭の飲み水を直接供給する役割。",
-      "ごみを焼却して発電する役割。"
-    ],
-    note: "大雨が降ったときに街が水浸しになる（浸水）のを防ぐ重要な役割もあります。"
-  },
-  {
-    id: "5-9", unit: "5", unitName: "5. 生活にともなう廃棄物の処理", type: "記述対策",
-    q: "廃棄物を衛生的に管理するために、私たちが日々の生活のなかで心がけるべき行動を2つ答えなさい。",
-    a: "ごみを減らす工夫をする、油は下水に流さない（適切な処理をする）。",
-    choices: [
-      "ごみを減らす工夫をする、油は下水に流さない。",
-      "ごみはすべて庭で燃やす、油は水で薄めて流す。",
-      "資源ごみもすべて燃えるごみに出す、節水をやめる。",
-      "下水道がない地域では川に直接排水を流す。"
-    ],
-    note: "油をそのまま下水に流すと水質汚濁の大きな原因になります。"
-  },
-  {
-    id: "5-10", unit: "5", unitName: "5. 生活にともなう廃棄物の処理", type: "穴埋め",
-    q: "近年、ごみの（ ① ）施設や（ ② ）地の処理能力が限界に近づいており、一部は（ ③ ）ごみとして再利用されている。",
-    a: "① 焼却 ② 埋め立て ③ 資源",
-    choices: [
-      "① 焼却 ② 埋め立て ③ 資源",
-      "① 浄化 ② 処分 ③ 産業",
-      "① ろ過 ② 貯水 ③ 生活",
-      "① 分別 ② 処理 ③ 有害"
-    ],
-    note: "資源ごみとして再利用（リサイクル）することで、焼却や埋め立ての量を減らしています。"
-  },
-  {
-    id: "5-11", unit: "5", unitName: "5. 生活にともなう廃棄物の処理", type: "トピックス",
-    q: "大規模な自然災害が起こると、廃棄物が衛生的に管理できなくなることで、どのような健康への影響が出ることがありますか。",
-    a: "感染症が流行しやすくなること。",
-    choices: [
-      "感染症が流行しやすくなること。",
-      "一酸化炭素中毒が必ず発生すること。",
-      "体内の水分割合が80％に増えること。",
-      "気管支炎がすぐに治ること。"
-    ],
-    note: "トイレが使えなくなったりごみ回収が止まったりすることで、衛生環境が悪化し感染症が広がりやすくなります。"
-  },
-
-  // 単元6：環境問題への取り組み
-  {
-    id: "6-1", unit: "6", unitName: "6. 環境問題への取り組み", type: "重要語句",
-    q: "自然界に捨てられた廃棄物が、動植物に取り込まれたり、微生物に分解されたり、大気や海水中に拡散したりする働きを何といいますか。",
-    a: "自然の浄化作用",
-    choices: ["自然の浄化作用", "食物連鎖", "循環型社会", "水質基準"],
-    note: "この限界を超える量の物質が捨てられると、環境汚染が起こります。"
-  },
-  {
-    id: "6-2", unit: "6", unitName: "6. 環境問題への取り組み", type: "重要語句",
-    q: "自動車の排出ガスや工場から出る煙などの大気汚染によって引き起こされることがある、呼吸器官の病気を2つ答えなさい。",
-    a: "気管支炎、喘息（ぜんそく）",
-    choices: [
-      "気管支炎、喘息（ぜんそく）",
-      "水俣病、イタイイタイ病",
-      "脱水症状、熱中症",
-      "一酸化炭素中毒、貧血"
-    ],
-    note: "大気汚染は呼吸器官に悪影響をおよぼします。"
-  },
-  {
-    id: "6-3", unit: "6", unitName: "6. 環境問題への取り組み", type: "重要語句",
-    q: "工場の活動や人の生活にともなって生じる、広い範囲の大気汚染、水質汚濁、土壌汚染、騒音、振動、悪臭、地盤沈下などによる被害を何といいますか。",
-    a: "公害",
-    choices: ["公害", "災害", "環境基準", "生活習慣病"],
-    note: "日本では1950〜1960年代に公害による健康被害が大きな社会問題となりました。"
-  },
-  {
-    id: "6-4", unit: "6", unitName: "6. 環境問題への取り組み", type: "重要語句",
-    q: "日本で1950〜1960年代に社会問題となった公害による健康被害の一例として、教科書に挙げられている病気は何ですか。",
-    a: "水俣病",
-    choices: ["水俣病", "気管支炎", "赤潮", "インフルエンザ"],
-    note: "工場排水に含まれる有害物質が魚介類に蓄積し、それを食べた人に健康被害が出ました。"
-  },
-  {
-    id: "6-5", unit: "6", unitName: "6. 環境問題への取り組み", type: "重要語句・年代",
-    q: "自然環境を保全し、公害を発生させない社会づくりを世界各国と協力しながら進めるために、1993年に制定された法律は何ですか。",
-    a: "環境基本法",
-    choices: ["環境基本法", "公害対策基本法", "廃棄物処理法", "食品リサイクル法"],
-    note: "1993年制定の「環境基本法」は社会科でも保健体育でも重要です。"
-  },
-  {
-    id: "6-6", unit: "6", unitName: "6. 環境問題への取り組み", type: "重要語句",
-    q: "再利用できないごみと資源となる物を分別回収することで、ごみの量を減らし、資源を循環させて利用する社会を何といいますか。",
-    a: "循環型社会",
-    choices: ["循環型社会", "情報化社会", "高齢社会", "消費社会"],
-    note: "ごみの減量と分別回収によって循環型社会の推進が求められています。"
-  },
-  {
-    id: "6-7", unit: "6", unitName: "6. 環境問題への取り組み", type: "記述対策",
-    q: "排水に含まれる有害物質などが、なぜ人の健康に悪影響をおよぼすことがあるのか説明しなさい。",
-    a: "自然の浄化作用の限界をこえて汚染された飲み水や、有害物質を吸収した農作物・魚介類を通じて人の体に取り込まれるから。",
-    choices: [
-      "汚染された飲み水や、有害物質を吸収した農作物・魚介類を通じて人の体に取り込まれるから。",
-      "空気中の酸素と反応して、すべて一酸化炭素に変化するから。",
-      "人間の皮膚に触れるだけで一瞬で遺伝子を破壊するから。",
-      "下水処理場で塩素と混ざることで強い毒ガスを発生させるから。"
-    ],
-    note: "「飲み水」「農作物や魚介類を通じて体に取り込まれる」という流れを押さえましょう。"
-  },
-  {
-    id: "6-8", unit: "6", unitName: "6. 環境問題への取り組み", type: "記述対策",
-    q: "「公害」に含まれる7つの現象（典型7公害）をすべて答えなさい。",
-    a: "大気汚染、水質汚濁、土壌汚染、騒音、振動、悪臭、地盤沈下",
-    choices: [
-      "大気汚染、水質汚濁、土壌汚染、騒音、振動、悪臭、地盤沈下",
-      "大気汚染、水質汚濁、土壌汚染、地球温暖化、酸性雨、砂漠化、赤潮",
-      "騒音、振動、悪臭、地盤沈下、放射線、感染症、脱水",
-      "大気汚染、水質汚濁、悪臭、ゴミ問題、食品ロス、浸水、赤潮"
-    ],
-    note: "「大気汚染・水質汚濁・土壌汚染・騒音・振動・悪臭・地盤沈下」の7つです。"
-  },
-  {
-    id: "6-9", unit: "6", unitName: "6. 環境問題への取り組み", type: "記述対策",
-    q: "家庭や地域から出されるごみを減らすために、私たちが身近に取り組むことができる対策を2つ答えなさい。",
-    a: "ごみの減量、分別回収",
-    choices: [
-      "ごみの減量、分別回収",
-      "焼却施設の建設、埋め立て地の拡大",
-      "塩素の注入、沈殿とろ過",
-      "自然換気、人工換気"
-    ],
-    note: "「ごみの減量」と「分別回収」で循環型社会を目指します。"
-  },
-  {
-    id: "6-10", unit: "6", unitName: "6. 環境問題への取り組み", type: "トピックス",
-    q: "本来食べられたはずの食品の廃棄量を減らすために、一人一人が心掛けるべき「3つの切り」をすべて答えなさい。",
-    a: "買い過ぎず、使い切り、食べ切る",
-    choices: [
-      "買い過ぎず、使い切り、食べ切る",
-      "切り分け、水切り、塩切り",
-      "買いだめし、作り置きし、冷凍する",
-      "減らし、分け、再利用する"
-    ],
-    note: "日本では年間500万〜800万トン（1人あたり毎日おにぎり1〜2個分）の食品廃棄が出ています。"
-  },
-  {
-    id: "6-11", unit: "6", unitName: "6. 環境問題への取り組み", type: "ミニ知識",
-    q: "日本一大きい湖である琵琶湖では、かつて何が大量発生するなどの水質悪化が問題となりましたか。",
-    a: "赤潮",
-    choices: ["赤潮", "アオコ", "水俣病", "地盤沈下"],
-    note: "その後、地域の人々が協力して清掃をするなど環境を守る取り組みが続けられています。"
-  }
-];
-
-// 状態管理
-let currentUnit = "all";
-let currentMode = "quiz"; // "quiz" | "flash"
-let missOnly = false;
-let missedIds = new Set(JSON.parse(localStorage.getItem("hoken6_missed") || "[]"));
-let deck = [];
-let index = 0;
-let score = 0;
-let answered = false;
-
-function saveMissed() {
-  localStorage.setItem("hoken6_missed", JSON.stringify([...missedIds]));
-  document.getElementById("missFilterBtn").textContent = `苦手のみ (${missedIds.size})`;
-}
-
-function buildDeck(shuffle = false) {
-  let list = QUESTIONS.filter(q => currentUnit === "all" || q.unit === currentUnit);
-  if (missOnly) {
-    list = list.filter(q => missedIds.has(q.id));
-  }
-  if (shuffle) {
-    list = [...list].sort(() => Math.random() - 0.5);
-  }
-  deck = list;
-  index = 0;
-  score = 0;
-  answered = false;
-  render();
-}
-
-function shuffleChoices(arr) {
-  return [...arr].sort(() => Math.random() - 0.5);
-}
-
-function render() {
-  saveMissed();
-  const area = document.getElementById("quizArea");
-  const nextBtn = document.getElementById("nextBtn");
-  nextBtn.classList.remove("show");
-
-  if (deck.length === 0) {
-    document.getElementById("progressText").textContent = "0 / 0";
-    document.getElementById("progressFill").style.width = "0%";
-    document.getElementById("scoreText").textContent = "正解: 0";
-    area.innerHTML = `
-      <div class="card result-card">
-        <h3>該当する問題がありません</h3>
-        <p style="color:var(--sub);font-size:0.9rem;">苦手問題が0問か、選択中の単元に該当問題がありません。</p>
-        <button class="retry-btn" onclick="resetFilter()">すべての問題を表示</button>
-      </div>
-    `;
-    return;
-  }
-
-  if (index >= deck.length) {
-    document.getElementById("progressText").textContent = `${deck.length} / ${deck.length}`;
-    document.getElementById("progressFill").style.width = "100%";
-    const rate = Math.round((score / deck.length) * 100);
-    area.innerHTML = `
-      <div class="card result-card">
-        <div class="unit-badge">お疲れさまでした！</div>
-        <div class="score-big">${score} / ${deck.length} 問正解</div>
-        <p style="font-weight:700;color:var(--sub);">正答率 ${rate}%（現在の苦手登録: ${missedIds.size}問）</p>
-        <button class="retry-btn" onclick="buildDeck(false)">最初からもう一度</button>
-        <button class="retry-btn" style="background:#0f172a;margin-left:6px;" onclick="buildDeck(true)">シャッフルして挑戦</button>
-      </div>
-    `;
-    return;
-  }
-
-  const q = deck[index];
-  answered = false;
-  document.getElementById("progressText").textContent = `${index + 1} / ${deck.length}`;
-  document.getElementById("progressFill").style.width = `${((index) / deck.length) * 100}%`;
-  document.getElementById("scoreText").textContent = `正解: ${score}`;
-
-  if (currentMode === "quiz") {
-    const opts = shuffleChoices(q.choices);
-    area.innerHTML = `
-      <div class="card">
-        <div class="badge-row">
-          <span class="unit-badge">${q.unitName}</span>
-          <span class="type-badge">${q.type}${missedIds.has(q.id) ? " ・ ★苦手" : ""}</span>
-        </div>
-        <div class="question-text">${q.q}</div>
-        <div class="choices" id="choicesBox">
-          ${opts.map(opt => `<button class="choice-btn" data-val="${escapeHtml(opt)}">${escapeHtml(opt)}</button>`).join("")}
-        </div>
-        <div class="explain-box" id="explainBox">
-          <div class="explain-title" id="explainTitle"></div>
-          <div>${escapeHtml(q.note)}</div>
-        </div>
-      </div>
-    `;
-    document.querySelectorAll(".choice-btn").forEach(btn => {
-      btn.addEventListener("click", () => handleChoice(btn, q));
-    });
-  } else {
-    area.innerHTML = `
-      <div class="card">
-        <div class="badge-row">
-          <span class="unit-badge">${q.unitName}</span>
-          <span class="type-badge">${q.type}（記述・暗記）${missedIds.has(q.id) ? " ・ ★苦手" : ""}</span>
-        </div>
-        <div class="question-text">${q.q}</div>
-        <button class="reveal-btn" id="revealBtn">答えを表示する</button>
-        <div class="flash-answer" id="flashAnswer">
-          <div class="flash-ans-main">${escapeHtml(q.a)}</div>
-          <div class="flash-note">${escapeHtml(q.note)}</div>
-        </div>
-        <div class="judge-row" id="judgeRow">
-          <button class="judge-btn btn-ok" id="btnOk">覚えた（正解）</button>
-          <button class="judge-btn btn-ng" id="btnNg">まだ曖昧（苦手登録）</button>
-        </div>
-      </div>
-    `;
-    document.getElementById("revealBtn").addEventListener("click", () => {
-      document.getElementById("revealBtn").style.display = "none";
-      document.getElementById("flashAnswer").classList.add("show");
-      document.getElementById("judgeRow").classList.add("show");
-    });
-    document.getElementById("btnOk").addEventListener("click", () => {
-      score++;
-      missedIds.delete(q.id);
-      index++;
-      render();
-    });
-    document.getElementById("btnNg").addEventListener("click", () => {
-      missedIds.add(q.id);
-      index++;
-      render();
-    });
-  }
-}
-
-function handleChoice(btn, q) {
-  if (answered) return;
-  answered = true;
-  const selected = btn.getAttribute("data-val");
-  const isCorrect = selected === q.a;
-  const allBtns = document.querySelectorAll(".choice-btn");
-
-  allBtns.forEach(b => {
-    b.disabled = true;
-    if (b.getAttribute("data-val") === q.a) {
-      b.classList.add("correct");
+  <script>
+    // 教科切り替え
+    function switchSubject(subj) {
+      const isJp = subj === "jp";
+      document.getElementById("japaneseSection").style.display = isJp ? "block" : "none";
+      document.getElementById("englishSection").style.display = isJp ? "none" : "block";
+      document.getElementById("btnSubjectJp").classList.toggle("active", isJp);
+      document.getElementById("btnSubjectEn").classList.toggle("active", !isJp);
+      window.scrollTo({ top: 0, behavior: "smooth" });
     }
-  });
 
-  const explainBox = document.getElementById("explainBox");
-  const explainTitle = document.getElementById("explainTitle");
+    // ================= 国語（漢字）データ＆ロジック =================
+    const RAW_DATA = [
+      {c:"P47_READ", t:"read", q:"陸軍の【少尉】。", a:"しょうい"},
+      {c:"P47_READ", t:"read", q:"海軍の【元帥】。", a:"げんすい"},
+      {c:"P47_READ", t:"read", q:"耳鼻【咽喉】科。", a:"いんこう"},
+      {c:"P47_READ", t:"read", q:"脇の下の【汗腺】。", a:"かんせん"},
+      {c:"P47_READ", t:"read", q:"【種痘】を受ける。", a:"しゅとう"},
+      {c:"P47_READ", t:"read", q:"【赤痢】を予防する。", a:"せきり"},
+      {c:"P47_READ", t:"read", q:"【妊娠】している女性。", a:"にんしん"},
+      {c:"P47_READ", t:"read", q:"【拷問】を禁止する。", a:"ごうもん"},
+      {c:"P47_READ", t:"read", q:"部隊が【駐屯】する。", a:"ちゅうとん"},
+      {c:"P47_READ", t:"read", q:"【捕虜】を釈放する。", a:"ほりょ"},
+      {c:"P47_READ", t:"read", q:"敵の【盲点】を突く。", a:"もうてん"},
+      {c:"P47_READ", t:"read", q:"暴力を【排斥】する。", a:"はいせき"},
+      {c:"P47_READ", t:"read", q:"歯列を【矯正】する。", a:"きょうせい"},
+      {c:"P47_READ", t:"read", q:"【硝酸】ナトリウム。", a:"しょうさん"},
+      {c:"P47_READ", t:"read", q:"【蛮勇】をふるう。", a:"ばんゆう"},
+      {c:"P47_READ", t:"read", q:"【貞淑】な人。", a:"ていしゅく"},
+      {c:"P47_READ", t:"read", q:"【愚痴】をこぼす。", a:"ぐち"},
+      {c:"P47_READ", t:"read", q:"【逓信】事業に携わる。", a:"ていしん"},
+      {c:"P47_READ", t:"read", q:"一【隻】のタンカー。", a:"せき"},
+      {c:"P47_READ", t:"read", q:"【老翁】の知恵を借りる。", a:"ろうおう"},
+      {c:"P47_READ", t:"read", q:"おじは【叔父】ともいう。", a:"おじ"},
+      {c:"P47_READ", t:"read", q:"【老婆】が民話を語る。", a:"ろうば"},
+      {c:"P47_READ", t:"read", q:"【奴隷】制度を廃止する。", a:"どれい"},
+      {c:"P47_READ", t:"read", q:"【鼻孔】をくすぐる香り。", a:"びこう"},
+      {c:"P47_READ", t:"read", q:"【食糧】を備蓄する。", a:"しょくりょう"},
 
-  if (isCorrect) {
-    score++;
-    missedIds.delete(q.id);
-    explainTitle.textContent = "⭕ 正解！";
-    explainTitle.style.color = "var(--success)";
-  } else {
-    btn.classList.add("wrong");
-    missedIds.add(q.id);
-    explainTitle.textContent = `❌ 不正解（正解: ${q.a}）`;
-    explainTitle.style.color = "var(--danger)";
-  }
+      {c:"P47_SPEC", t:"special", q:"【心地】よい音楽。", a:"ここち"},
+      {c:"P47_SPEC", t:"special", q:"【時雨】が降る。", a:"しぐれ"},
+      {c:"P47_SPEC", t:"special", q:"【意気地】がない。", a:"いくじ"},
+      {c:"P47_SPEC", t:"special", q:"【老舗】の旅館。", a:"しにせ"},
+      {c:"P47_SPEC", t:"special", q:"【紅葉】のような手。", a:"もみじ"},
+      {c:"P47_SPEC", t:"special", q:"【白髪】交じりの男性。", a:"しらが"},
+      {c:"P47_SPEC", t:"special", q:"未来ある【若人】。", a:"わこうど"},
+      {c:"P47_SPEC", t:"special", q:"【大和】言葉を使う。", a:"やまと"},
+      {c:"P47_SPEC", t:"special", q:"仕事に【差し支える】。", a:"さしつかえる"},
+      {c:"P47_SPEC", t:"special", q:"【雪崩】が起きる。", a:"なだれ"},
+      {c:"P47_SPEC", t:"special", q:"【硫黄】を含む温泉。", a:"いおう"},
+      {c:"P47_SPEC", t:"special", q:"【尻尾】を振る。", a:"しっぽ"},
+      {c:"P47_SPEC", t:"special", q:"果てしない【大海原】。", a:"おおうなばら"},
 
-  saveMissed();
-  document.getElementById("scoreText").textContent = `正解: ${score}`;
-  explainBox.classList.add("show");
-  document.getElementById("nextBtn").classList.add("show");
-}
+      {c:"P49_READ", t:"read", q:"大雨の【虞】がある。", a:"おそれ"},
+      {c:"P49_READ", t:"read", q:"【貝塚】を調査する。", a:"かいづか"},
+      {c:"P49_READ", t:"read", q:"出家して【尼】になる。", a:"あま"},
+      {c:"P49_READ", t:"read", q:"甲乙【丙】丁の評価。", a:"へい"},
+      {c:"P49_READ", t:"read", q:"【邪淫】を禁じる。", a:"じゃいん"},
+      {c:"P49_READ", t:"read", q:"大【韓】民国の国旗。", a:"かん"},
+      {c:"P49_READ", t:"read", q:"【憧憬】の念を抱く。", a:"しょうけい"},
+      {c:"P49_READ", t:"read", q:"ヨットの【右舷】。", a:"うげん"},
+      {c:"P49_READ", t:"read", q:"夢から【覚醒】する。", a:"かくせい"},
+      {c:"P49_READ", t:"read", q:"【失踪】者を捜索する。", a:"しっそう"},
+      {c:"P49_READ", t:"read", q:"麦から造った【焼酎】。", a:"しょうちゅう"},
+      {c:"P49_READ", t:"read", q:"【妖怪】の伝説を聞く。", a:"ようかい"},
+      {c:"P49_READ", t:"read", q:"【妖しい】光を放つ。", a:"あやしい"},
+      {c:"P49_READ", t:"read", q:"【拉致】事件を捜査する。", a:"らち"},
+      {c:"P49_READ", t:"read", q:"【賄賂】の容疑がかかる。", a:"わいろ"},
+      {c:"P49_READ", t:"read", q:"畑に【畝】を作る。", a:"うね"},
+      {c:"P49_READ", t:"read", q:"【賭け】事を禁止する。", a:"かけ"},
+      {c:"P49_READ", t:"read", q:"三月を【弥生】とよぶ。", a:"やよい"},
+      {c:"P49_READ", t:"read", q:"【瑠璃】色の器。", a:"るり"},
+      {c:"P49_READ", t:"read", q:"【刹那】的な考え方。", a:"せつな"},
+      {c:"P49_READ", t:"read", q:"【艦艇】が航行する。", a:"かんてい"},
+      {c:"P49_READ", t:"read", q:"【儒教】の精神を学ぶ。", a:"じゅきょう"},
+      {c:"P49_READ", t:"read", q:"【囚人】を護送する。", a:"しゅうじん"},
+      {c:"P49_READ", t:"read", q:"刑事が【殉職】する。", a:"じゅんしょく"},
+      {c:"P49_READ", t:"read", q:"【逝去】の知らせを聞く。", a:"せいきょ"},
 
-function escapeHtml(str) {
-  return str.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
-}
+      {c:"P49_SPEC", t:"special", q:"美しい【乙女】。", a:"おとめ"},
+      {c:"P49_SPEC", t:"special", q:"家の【最寄り】の駅。", a:"もより"},
+      {c:"P49_SPEC", t:"special", q:"【五月雨】の候。", a:"さみだれ"},
+      {c:"P49_SPEC", t:"special", q:"【小豆】を煮る。", a:"あずき"},
+      {c:"P49_SPEC", t:"special", q:"【吹雪】に見舞われる。", a:"ふぶき"},
+      {c:"P49_SPEC", t:"special", q:"【名残】を惜しむ。", a:"なごり"},
+      {c:"P49_SPEC", t:"special", q:"【為替】相場の動き。", a:"かわせ"},
+      {c:"P49_SPEC", t:"special", q:"剣道の【竹刀】。", a:"しない"},
+      {c:"P49_SPEC", t:"special", q:"庭に【砂利】を敷く。", a:"じゃり"},
+      {c:"P49_SPEC", t:"special", q:"【息子】が二人いる。", a:"むすこ"},
+      {c:"P49_SPEC", t:"special", q:"固【唾】をのむ。", a:"つば"},
+      {c:"P49_SPEC", t:"special", q:"【三味線】を弾く。", a:"しゃみせん"},
+      {c:"P49_SPEC", t:"special", q:"【足袋】をはく。", a:"たび"},
 
-function resetFilter() {
-  missOnly = false;
-  document.getElementById("missFilterBtn").classList.remove("active-miss");
-  buildDeck(false);
-}
+      {c:"CH1", t:"write", q:"海外の商品を【あつかう】。", a:"扱う"},
+      {c:"CH1", t:"write", q:"【イライ】を受ける。", a:"依頼"},
+      {c:"CH1", t:"write", q:"敵を【イカク】する。", a:"威嚇"},
+      {c:"CH1", t:"write", q:"答えが【ちがう】。", a:"違う"},
+      {c:"CH1", t:"write", q:"木製の【イス】に座る。", a:"椅子"},
+      {c:"CH1", t:"write", q:"大気【オセン】を防ぐ。", a:"汚染"},
+      {c:"CH1", t:"write", q:"森の【おく】に分け入る。", a:"奥"},
+      {c:"CH1", t:"write", q:"食物【センイ】をとる。", a:"繊維"},
+      {c:"CH1", t:"write", q:"本を見てお【カシ】を作る。", a:"菓子"},
+      {c:"CH1", t:"write", q:"夏期【キュウカ】を取る。", a:"休暇"},
+      {c:"CH1", t:"write", q:"絵に【インエイ】をつける。", a:"陰影"},
+      {c:"CH1", t:"write", q:"太陽が雲に【かくれる】。", a:"隠れる"},
+      {c:"CH1", t:"write", q:"両者を【ヒカク】する。", a:"比較"},
+      {c:"CH1", t:"write", q:"喉がからからに【かわく】。", a:"渇く"},
+      {c:"CH1", t:"write", q:"映画の【ヨイン】が残る。", a:"余韻"},
+      {c:"CH1", t:"write", q:"スポーツで【あせ】をかく。", a:"汗"},
+      {c:"CH1", t:"write", q:"【エン】がわに座る。", a:"縁"},
+      {c:"CH1", t:"write", q:"【イッシュン】の出来事。", a:"一瞬"},
+      {c:"CH1", t:"write", q:"優勝旗を【ダッカン】する。", a:"奪還"},
+      {c:"CH1", t:"write", q:"イベントを【キカク】する。", a:"企画"},
+      {c:"CH1", t:"write", q:"書類に判を【おす】。", a:"押す"},
+      {c:"CH1", t:"write", q:"【シンドウ】の少ない車。", a:"振動"},
+      {c:"CH1", t:"write", q:"好奇心【オウセイ】な人。", a:"旺盛"},
+      {c:"CH1", t:"write", q:"【カクウ】の物語を読む。", a:"架空"},
+      {c:"CH1", t:"write", q:"司会は【キンチョウ】する。", a:"緊張"},
 
-// イベント登録
-document.querySelectorAll(".tab-btn").forEach(tab => {
-  tab.addEventListener("click", () => {
-    document.querySelectorAll(".tab-btn").forEach(t => t.classList.remove("active"));
-    tab.classList.add("active");
-    currentUnit = tab.dataset.unit;
-    buildDeck(false);
-  });
-});
+      {c:"CH2", t:"write", q:"新しい【くつ】を買う。", a:"靴"},
+      {c:"CH2", t:"write", q:"遺跡を【ハックツ】する。", a:"発掘"},
+      {c:"CH2", t:"write", q:"軽率な行動を【いましめる】。", a:"戒める"},
+      {c:"CH2", t:"write", q:"【イッカツ】して注文する。", a:"一括"},
+      {c:"CH2", t:"write", q:"初志を【つらぬく】。", a:"貫く"},
+      {c:"CH2", t:"write", q:"【ケンジツ】な生き方。", a:"堅実"},
+      {c:"CH2", t:"write", q:"電池を【コウカン】する。", a:"交換"},
+      {c:"CH2", t:"write", q:"手紙に思いを【こめる】。", a:"込める"},
+      {c:"CH2", t:"write", q:"名声を【カクトク】する。", a:"獲得"},
+      {c:"CH2", t:"write", q:"果実を【シュウカク】する。", a:"収穫"},
+      {c:"CH2", t:"write", q:"不要な文を【サクジョ】する。", a:"削除"},
+      {c:"CH2", t:"write", q:"鼻を【シゲキ】する臭い。", a:"刺激"},
+      {c:"CH2", t:"write", q:"山の【シャメン】を歩く。", a:"斜面"},
+      {c:"CH2", t:"write", q:"【ユウガ】な身のこなし。", a:"優雅"},
+      {c:"CH2", t:"write", q:"台風が【シュウライ】する。", a:"襲来"},
+      {c:"CH2", t:"write", q:"【ガクシュウジュク】の先生。", a:"学習塾"},
+      {c:"CH2", t:"write", q:"考え方が【あまい】。", a:"甘い"},
+      {c:"CH2", t:"write", q:"論理の【ムジュン】を突く。", a:"矛盾"},
+      {c:"CH2", t:"write", q:"洗濯物が【かわく】。", a:"乾く"},
+      {c:"CH2", t:"write", q:"【くわしい】説明を聞く。", a:"詳しい"},
+      {c:"CH2", t:"write", q:"合格を【ギガン】する。", a:"祈願"},
+      {c:"CH2", t:"write", q:"【ギジンホウ】を用いる。", a:"擬人法"},
+      {c:"CH2", t:"write", q:"【からい】料理が苦手だ。", a:"辛い"},
+      {c:"CH2", t:"write", q:"会議が長時間に【およぶ】。", a:"及ぶ"},
+      {c:"CH2", t:"write", q:"【カンキョウ】に適応する。", a:"環境"},
 
-document.getElementById("modeQuiz").addEventListener("click", () => {
-  currentMode = "quiz";
-  document.getElementById("modeQuiz").classList.add("active");
-  document.getElementById("modeFlash").classList.remove("active");
-  buildDeck(false);
-});
+      {c:"CH3", t:"write", q:"【とびら】を閉める。", a:"扉"},
+      {c:"CH3", t:"write", q:"【おそろしい】出来事。", a:"恐ろしい"},
+      {c:"CH3", t:"write", q:"【キョウジュン】な態度。", a:"恭順"},
+      {c:"CH3", t:"write", q:"栄光に【かがやく】。", a:"輝く"},
+      {c:"CH3", t:"write", q:"駅までの【キョリ】を測る。", a:"距離"},
+      {c:"CH3", t:"write", q:"広場に歌声が【ひびく】。", a:"響く"},
+      {c:"CH3", t:"write", q:"国王の【ソクイ】を祝う会。", a:"即位"},
+      {c:"CH3", t:"write", q:"品物を【ふくろ】に詰める。", a:"袋"},
+      {c:"CH3", t:"write", q:"【ギゼン】的な行い。", a:"偽善"},
+      {c:"CH3", t:"write", q:"【はずかしい】思いをする。", a:"恥ずかしい"},
+      {c:"CH3", t:"write", q:"約束の時間に【チコク】する。", a:"遅刻"},
+      {c:"CH3", t:"write", q:"旅行を【マンキツ】する。", a:"満喫"},
+      {c:"CH3", t:"write", q:"熱湯で【サッキン】する。", a:"殺菌"},
+      {c:"CH3", t:"write", q:"【クウキョ】な議論。", a:"空虚"},
+      {c:"CH3", t:"write", q:"記録に【チョウセン】する。", a:"挑戦"},
+      {c:"CH3", t:"write", q:"【モッキン】を演奏する。", a:"木琴"},
+      {c:"CH3", t:"write", q:"予算を【チョウカ】する。", a:"超過"},
+      {c:"CH3", t:"write", q:"【えり】を正して話を聞く。", a:"襟"},
+      {c:"CH3", t:"write", q:"庭の雑草を【ぬく】。", a:"抜く"},
+      {c:"CH3", t:"write", q:"試合を【ジッキョウ】する。", a:"実況"},
+      {c:"CH3", t:"write", q:"【センクシャ】をたたえる。", a:"先駆者"},
+      {c:"CH3", t:"write", q:"自然の【オンケイ】を受ける。", a:"恩恵"},
+      {c:"CH3", t:"write", q:"【なやみ】を打ち明ける。", a:"悩み"},
+      {c:"CH3", t:"write", q:"うわさを小耳に【はさむ】。", a:"挟む"},
+      {c:"CH3", t:"write", q:"旅館に【シュクハク】する。", a:"宿泊"},
 
-document.getElementById("modeFlash").addEventListener("click", () => {
-  currentMode = "flash";
-  document.getElementById("modeFlash").classList.add("active");
-  document.getElementById("modeQuiz").classList.remove("active");
-  buildDeck(false);
-});
+      {c:"CH4", t:"write", q:"【ハクリョク】のある映像。", a:"迫力"},
+      {c:"CH4", t:"write", q:"【ケイリュウ】で釣りをする。", a:"渓流"},
+      {c:"CH4", t:"write", q:"老木が【たおれる】。", a:"倒れる"},
+      {c:"CH4", t:"write", q:"【はまべ】を散歩する。", a:"浜辺"},
+      {c:"CH4", t:"write", q:"野菜を【ハンバイ】する。", a:"販売"},
+      {c:"CH4", t:"write", q:"【モハン】演技を示す。", a:"模範"},
+      {c:"CH4", t:"write", q:"【クンショウ】を授与する。", a:"勲章"},
+      {c:"CH4", t:"write", q:"激しい運動で【つかれる】。", a:"疲れる"},
+      {c:"CH4", t:"write", q:"文化を【ケイショウ】する。", a:"継承"},
+      {c:"CH4", t:"write", q:"【コウリョウ】とした原野。", a:"荒涼"},
+      {c:"CH4", t:"write", q:"家の【かぎ】を開ける。", a:"鍵"},
+      {c:"CH4", t:"write", q:"赤ちゃんを【だく】。", a:"抱く"},
+      {c:"CH4", t:"write", q:"顕微鏡で【サイボウ】を見る。", a:"細胞"},
+      {c:"CH4", t:"write", q:"人材を【ハケン】する。", a:"派遣"},
+      {c:"CH4", t:"write", q:"【まぼろし】のような光景。", a:"幻"},
+      {c:"CH4", t:"write", q:"【ケンメイ】に努力する。", a:"懸命"},
+      {c:"CH4", t:"write", q:"【トウメイ】なガラス戸。", a:"透明"},
+      {c:"CH4", t:"write", q:"【ギコウ】を凝らす。", a:"技巧"},
+      {c:"CH4", t:"write", q:"心理学を【センコウ】する。", a:"専攻"},
+      {c:"CH4", t:"write", q:"大豆を【ハッコウ】させる。", a:"発酵"},
+      {c:"CH4", t:"write", q:"質問【コウモク】を絞る。", a:"項目"},
+      {c:"CH4", t:"write", q:"【こし】に手を当てる。", a:"腰"},
+      {c:"CH4", t:"write", q:"【ザセツ】を乗り越える。", a:"挫折"},
+      {c:"CH4", t:"write", q:"【ソガイカン】を味わう。", a:"疎外感"},
+      {c:"CH4", t:"write", q:"感動の【なみだ】を流す。", a:"涙"},
 
-document.getElementById("missFilterBtn").addEventListener("click", () => {
-  missOnly = !missOnly;
-  document.getElementById("missFilterBtn").classList.toggle("active-miss", missOnly);
-  buildDeck(false);
-});
+      {c:"CH5", t:"write", q:"辞典の【サクイン】を開く。", a:"索引"},
+      {c:"CH5", t:"write", q:"【ザンシン】な考え。", a:"斬新"},
+      {c:"CH5", t:"write", q:"【タイシボウ】を減らす。", a:"体脂肪"},
+      {c:"CH5", t:"write", q:"監督が【サイハイ】を振る。", a:"采配"},
+      {c:"CH5", t:"write", q:"相手の言葉を【さえぎる】。", a:"遮る"},
+      {c:"CH5", t:"write", q:"【トクシュ】な技能。", a:"特殊"},
+      {c:"CH5", t:"write", q:"【ユウシュウ】な成績。", a:"優秀"},
+      {c:"CH5", t:"write", q:"【マサツ】で熱が生じる。", a:"摩擦"},
+      {c:"CH5", t:"write", q:"【シツゲン】の中を歩く。", a:"湿原"},
+      {c:"CH5", t:"write", q:"渡り鳥の【ハンショクチ】。", a:"繁殖地"},
+      {c:"CH5", t:"write", q:"体力が【おとろえる】。", a:"衰える"},
+      {c:"CH5", t:"write", q:"【ジョウショウ】気流。", a:"上昇"},
+      {c:"CH5", t:"write", q:"任務を【スイコウ】する。", a:"遂行"},
+      {c:"CH5", t:"write", q:"【イッセイ】に立ち上がる。", a:"一斉"},
+      {c:"CH5", t:"write", q:"【ジョウブ】な造りの建物。", a:"丈夫"},
+      {c:"CH5", t:"write", q:"協力を【ヨウセイ】する。", a:"要請"},
+      {c:"CH5", t:"write", q:"窓ガラスを【ふく】。", a:"拭く"},
+      {c:"CH5", t:"write", q:"異国の文化に【ふれる】。", a:"触れる"},
+      {c:"CH5", t:"write", q:"【シンセキ】が一堂に会する。", a:"親戚"},
+      {c:"CH5", t:"write", q:"緊張で声が【ふるえる】。", a:"震える"},
+      {c:"CH5", t:"write", q:"【ジンゾウ】の検査。", a:"腎臓"},
+      {c:"CH5", t:"write", q:"客間を【ソウジ】する。", a:"掃除"},
+      {c:"CH5", t:"write", q:"壁ぎわに机を【すえる】。", a:"据える"},
+      {c:"CH5", t:"write", q:"【しろあと】を訪れる。", a:"城跡"},
+      {c:"CH5", t:"write", q:"賛成が過半数を【しめる】。", a:"占める"},
 
-document.getElementById("shuffleBtn").addEventListener("click", () => {
-  buildDeck(true);
-});
+      {c:"CH6", t:"write", q:"他人を【うらやむ】。", a:"羨む"},
+      {c:"CH6", t:"write", q:"学問の【キソ】を固める。", a:"基礎"},
+      {c:"CH6", t:"write", q:"【ダイタン】な行動を取る。", a:"大胆"},
+      {c:"CH6", t:"write", q:"【さわぎ】が収まる。", a:"騒ぎ"},
+      {c:"CH6", t:"write", q:"全国大会を【セイハ】する。", a:"制覇"},
+      {c:"CH6", t:"write", q:"進路を【センタク】する。", a:"選択"},
+      {c:"CH6", t:"write", q:"【トクチョウ】のある声。", a:"特徴"},
+      {c:"CH6", t:"write", q:"【めずらしい】花が咲く。", a:"珍しい"},
+      {c:"CH6", t:"write", q:"【ハクシュ】が起こる。", a:"拍手"},
+      {c:"CH6", t:"write", q:"【バクゼン】とした話。", a:"漠然"},
+      {c:"CH6", t:"write", q:"森林を【バッサイ】する。", a:"伐採"},
+      {c:"CH6", t:"write", q:"【イッパン】の人の声を聞く。", a:"一般"},
+      {c:"CH6", t:"write", q:"偉人を【ハイシュツ】する。", a:"輩出"},
+      {c:"CH6", t:"write", q:"雨雲が空を【おおう】。", a:"覆う"},
+      {c:"CH6", t:"write", q:"作者に敬意を【はらう】。", a:"払う"},
+      {c:"CH6", t:"write", q:"【ケイベツ】のまなざし。", a:"軽蔑"},
+      {c:"CH6", t:"write", q:"【いそがしい】毎日を送る。", a:"忙しい"},
+      {c:"CH6", t:"write", q:"身なりを【つくろう】。", a:"繕う"},
+      {c:"CH6", t:"write", q:"やかんで湯を【わかす】。", a:"沸かす"},
+      {c:"CH6", t:"write", q:"仕事を【カンペキ】にこなす。", a:"完璧"},
+      {c:"CH6", t:"write", q:"【リレキショ】を提出する。", a:"履歴書"},
+      {c:"CH6", t:"write", q:"兄は【シリョ】深い。", a:"思慮"},
+      {c:"CH6", t:"write", q:"妹の【となり】に座る。", a:"隣"},
+      {c:"CH6", t:"write", q:"【ロウカ】を静かに歩く。", a:"廊下"},
+      {c:"CH6", t:"write", q:"あみどを【閉める】。", a:"閉める"},
 
-document.getElementById("nextBtn").addEventListener("click", () => {
-  index++;
-  render();
-});
+      {c:"CH7", t:"write", q:"新入生を【カンゲイ】する。", a:"歓迎"},
+      {c:"CH7", t:"write", q:"【おろかな】行為をしない。", a:"愚かな"},
+      {c:"CH7", t:"write", q:"盛大な【シュクエン】を開く。", a:"祝宴"},
+      {c:"CH7", t:"write", q:"【キッポウ】が届く。", a:"吉報"},
+      {c:"CH7", t:"write", q:"気持ちが【イシュク】する。", a:"萎縮"},
+      {c:"CH7", t:"write", q:"【すず】の音が聞こえる。", a:"鈴"},
+      {c:"CH7", t:"write", q:"記憶が【アイマイ】だ。", a:"曖昧"},
+      {c:"CH7", t:"write", q:"雨具を【ケイタイ】する。", a:"携帯"},
+      {c:"CH7", t:"write", q:"新進【キエイ】の作家。", a:"気鋭"},
+      {c:"CH7", t:"write", q:"さつまいもを【食べる】。", a:"食べる"},
+      {c:"CH7", t:"write", q:"物を【ゾザツ】に扱う。", a:"粗雑"},
+      {c:"CH7", t:"write", q:"【イジン】の伝記を読む。", a:"偉人"},
+      {c:"CH7", t:"write", q:"使える【ゴイ】を増やす。", a:"語彙"},
+      {c:"CH7", t:"write", q:"資料を【エツラン】する。", a:"閲覧"},
+      {c:"CH7", t:"write", q:"権利を【ホウキ】する。", a:"放棄"},
+      {c:"CH7", t:"write", q:"植物【ズカン】で調べる。", a:"図鑑"},
+      {c:"CH7", t:"write", q:"作品を【ケイジ】する。", a:"掲示"},
+      {c:"CH7", t:"write", q:"【チュウセン】で当たる。", a:"抽選"},
+      {c:"CH7", t:"write", q:"後世に【カコン】を残す。", a:"禍根"},
+      {c:"CH7", t:"write", q:"作品にまつわる【イツワ】。", a:"逸話"},
+      {c:"CH7", t:"write", q:"【キガ】を乗り切る。", a:"飢餓"},
+      {c:"CH7", t:"write", q:"切り立った【がけ】の上。", a:"崖"},
+      {c:"CH7", t:"write", q:"選手【センセイ】をする。", a:"宣誓"},
+      {c:"CH7", t:"write", q:"忘れ物をして【あわてる】。", a:"慌てる"},
+      {c:"CH7", t:"write", q:"【ヘイコウ】感覚を養う。", a:"平衡"},
 
-// 初期起動
-buildDeck(false);
-</script>
+      {c:"CH8", t:"write", q:"力いっぱい【つな】を引く。", a:"綱"},
+      {c:"CH8", t:"write", q:"氷を木づちで【くだく】。", a:"砕く"},
+      {c:"CH8", t:"write", q:"作物を【サイバイ】する。", a:"栽培"},
+      {c:"CH8", t:"write", q:"講演の【ヨウシ】をまとめる。", a:"要旨"},
+      {c:"CH8", t:"write", q:"国の【フクシ】行政。", a:"福祉"},
+      {c:"CH8", t:"write", q:"発言を【ひかえる】。", a:"控える"},
+      {c:"CH8", t:"write", q:"【ヒキン】な例を挙げる。", a:"卑近"},
+      {c:"CH8", t:"write", q:"全力【シッソウ】をする。", a:"疾走"},
+      {c:"CH8", t:"write", q:"意見が【イッチ】する。", a:"一致"},
+      {c:"CH8", t:"write", q:"注意を【カンキ】する。", a:"喚起"},
+      {c:"CH8", t:"write", q:"【みにくい】争いをやめる。", a:"醜い"},
+      {c:"CH8", t:"write", q:"計画が【キドウ】に乗る。", a:"軌道"},
+      {c:"CH8", t:"write", q:"相手と【コウショウ】する。", a:"交渉"},
+      {c:"CH8", t:"write", q:"【さわやかな】風が吹く。", a:"爽やかな"},
+      {c:"CH8", t:"write", q:"バスの【シャショウ】。", a:"車掌"},
+      {c:"CH8", t:"write", q:"【ジンソク】に対処する。", a:"迅速"},
+      {c:"CH8", t:"write", q:"【アンショウ】に乗り上げる。", a:"暗礁"},
+      {c:"CH8", t:"write", q:"単純な作業に【あきる】。", a:"飽きる"},
+      {c:"CH8", t:"write", q:"【ヨクヨウ】をつけて話す。", a:"抑揚"},
+      {c:"CH8", t:"write", q:"出場選手を【はげます】。", a:"励ます"},
+      {c:"CH8", t:"write", q:"【キク】の花が咲く。", a:"菊"},
+      {c:"CH8", t:"write", q:"相手の攻撃を【ソシ】する。", a:"阻止"},
+      {c:"CH8", t:"write", q:"【カンヨウ】な人柄。", a:"寛容"},
+      {c:"CH8", t:"write", q:"空気が【カンソウ】する。", a:"乾燥"},
+      {c:"CH8", t:"write", q:"古代の王朝が【ほろびる】。", a:"滅びる"},
+
+      {c:"EX1", t:"read", q:"深い霧が町を【覆う】。", a:"おおう"},
+      {c:"EX1", t:"read", q:"選手がスランプに【陥る】。", a:"おちいる"},
+      {c:"EX1", t:"read", q:"別の可能性を【示唆】する。", a:"しさ"},
+      {c:"EX1", t:"read", q:"甘い香りが辺りに【漂う】。", a:"ただよう"},
+      {c:"EX1", t:"read", q:"話を途中で【遮る】。", a:"さえぎる"},
+      {c:"EX1", t:"read", q:"【丁寧】な話し方をする。", a:"ていねい"},
+      {c:"EX1", t:"read", q:"友の顔が【脳裏】に浮かぶ。", a:"のうり"},
+      {c:"EX1", t:"read", q:"ボランティアを【募る】。", a:"つのる"},
+      {c:"EX1", t:"read", q:"内に【潜む】力を引き出す。", a:"ひそむ"},
+      {c:"EX1", t:"read", q:"優勝祝賀会を【催す】。", a:"もよおす"},
+      {c:"EX1", t:"read", q:"生活費を【稼ぐ】。", a:"かせぐ"},
+      {c:"EX1", t:"read", q:"大会の新記録に【挑む】。", a:"いどむ"},
+      {c:"EX1", t:"read", q:"交通規制を【緩和】する。", a:"かんわ"},
+      {c:"EX1", t:"read", q:"【巧みな】技を見せる。", a:"たくみな"},
+      {c:"EX1", t:"read", q:"失言を取り【繕う】。", a:"つくろう"},
+      {c:"EX1", t:"read", q:"人混みに【紛れる】。", a:"まぎれる"},
+      {c:"EX1", t:"read", q:"一点を【凝視】する。", a:"ぎょうし"},
+      {c:"EX1", t:"read", q:"長い年月を【隔てる】。", a:"へだてる"},
+      {c:"EX1", t:"read", q:"海外の任地に【赴く】。", a:"おもむく"},
+      {c:"EX1", t:"read", q:"仲間どうしで話が【弾む】。", a:"はずむ"},
+      {c:"EX1", t:"read", q:"栄養のバランスが【偏る】。", a:"かたよる"},
+      {c:"EX1", t:"read", q:"【怠惰】な生活を改める。", a:"たいだ"},
+      {c:"EX1", t:"read", q:"流行は【廃れる】のが早い。", a:"すたれる"},
+      {c:"EX1", t:"read", q:"【厄介】な問題を持ち込む。", a:"やっかい"},
+      {c:"EX1", t:"read", q:"人生の師と【仰ぐ】。", a:"あおぐ"},
+
+      {c:"EX2", t:"read", q:"周囲の人に注意を【促す】。", a:"うながす"},
+      {c:"EX2", t:"read", q:"寺の【境内】を散歩する。", a:"けいだい"},
+      {c:"EX2", t:"read", q:"秋の【気配】を感じる。", a:"けはい"},
+      {c:"EX2", t:"read", q:"【柔和】な笑顔を見せる。", a:"にゅうわ"},
+      {c:"EX2", t:"read", q:"【鮮やかな】ファインプレー。", a:"あざやかな"},
+      {c:"EX2", t:"read", q:"【穏やかな】毎日を送る。", a:"おだやかな"},
+      {c:"EX2", t:"read", q:"文章の【体裁】を整える。", a:"ていさい"},
+      {c:"EX2", t:"read", q:"技術の進歩が【著しい】。", a:"いちじるしい"},
+      {c:"EX2", t:"read", q:"細部のデザインに【凝る】。", a:"こる"},
+      {c:"EX2", t:"read", q:"こみ上げる怒りを【抑える】。", a:"おさえる"},
+      {c:"EX2", t:"read", q:"外国語を巧みに【操る】。", a:"あやつる"},
+      {c:"EX2", t:"read", q:"患者に先進医療を【施す】。", a:"ほどこす"},
+      {c:"EX2", t:"read", q:"両者の【折衷】案を示す。", a:"せっちゅう"},
+      {c:"EX2", t:"read", q:"客の【便宜】を図る。", a:"べんぎ"},
+      {c:"EX2", t:"read", q:"静かな【雰囲気】を好む。", a:"ふんいき"},
+      {c:"EX2", t:"read", q:"相手の要求を【拒む】。", a:"こばむ"},
+      {c:"EX2", t:"read", q:"自分の過去を【顧みる】。", a:"かえりみる"},
+      {c:"EX2", t:"read", q:"会への出席を【強いる】。", a:"しいる"},
+      {c:"EX2", t:"read", q:"再会の喜びに【浸る】。", a:"ひたる"},
+      {c:"EX2", t:"read", q:"自然の恩恵を【享受】する。", a:"きょうじゅ"},
+      {c:"EX2", t:"read", q:"技術開発に【携わる】。", a:"たずさわる"},
+      {c:"EX2", t:"read", q:"【厳かな】空気に包まれる。", a:"おごそかな"},
+      {c:"EX2", t:"read", q:"【頻繁】に連絡を取る。", a:"ひんぱん"},
+      {c:"EX2", t:"read", q:"人々の通行を【妨げる】。", a:"さまたげる"},
+      {c:"EX2", t:"read", q:"勢力の【均衡】を保つ。", a:"きんこう"},
+
+      {c:"EX3", t:"write", q:"誤りを【シテキ】する。", a:"指摘"},
+      {c:"EX3", t:"write", q:"調査【タイショウ】を絞る。", a:"対象"},
+      {c:"EX3", t:"write", q:"才能を【ハッキ】する。", a:"発揮"},
+      {c:"EX3", t:"write", q:"海辺で夕日を【ながめる】。", a:"眺める"},
+      {c:"EX3", t:"write", q:"【ソボク】な若者に出会う。", a:"素朴"},
+      {c:"EX3", t:"write", q:"違いが【ケンチョ】に現れる。", a:"顕著"},
+      {c:"EX3", t:"write", q:"時間に【ヨユウ】がある。", a:"余裕"},
+      {c:"EX3", t:"write", q:"優秀賞を【カクトク】する。", a:"獲得"},
+      {c:"EX3", t:"write", q:"自己【ショウカイ】をする。", a:"紹介"},
+      {c:"EX3", t:"write", q:"権力に【テイコウ】する。", a:"抵抗"},
+      {c:"EX3", t:"write", q:"【タイショウ】的な考え方。", a:"対照"},
+      {c:"EX3", t:"write", q:"町で【グウゼン】友達に会う。", a:"偶然"},
+      {c:"EX3", t:"write", q:"勝利に【コウケン】する。", a:"貢献"},
+      {c:"EX3", t:"write", q:"既成【ガイネン】に縛られる。", a:"概念"},
+      {c:"EX3", t:"write", q:"成長の【カテイ】を記録する。", a:"過程"},
+      {c:"EX3", t:"write", q:"小麦を【シュウカク】する。", a:"収穫"},
+      {c:"EX3", t:"write", q:"新入生を【カンゲイ】する。", a:"歓迎"},
+      {c:"EX3", t:"write", q:"損害を【ホショウ】する。", a:"補償"},
+      {c:"EX3", t:"write", q:"制度が【ホウカイ】する。", a:"崩壊"},
+      {c:"EX3", t:"write", q:"機械を【ソウサ】する。", a:"操作"},
+      {c:"EX3", t:"write", q:"【バクゼン】とした不安。", a:"漠然"},
+      {c:"EX3", t:"write", q:"困難に【ソウグウ】する。", a:"遭遇"},
+      {c:"EX3", t:"write", q:"寒さを【ガマン】する。", a:"我慢"},
+      {c:"EX3", t:"write", q:"絵画を【カンショウ】する。", a:"鑑賞"},
+      {c:"EX3", t:"write", q:"【キミョウ】な出来事。", a:"奇妙"},
+
+      {c:"EX4", t:"write", q:"優勝は【ヨウイ】ではない。", a:"容易"},
+      {c:"EX4", t:"write", q:"確かな【ショウコ】をつかむ。", a:"証拠"},
+      {c:"EX4", t:"write", q:"話を聞いて【ナットク】する。", a:"納得"},
+      {c:"EX4", t:"write", q:"目の【サッカク】を起こす。", a:"錯覚"},
+      {c:"EX4", t:"write", q:"一般に【フキュウ】する。", a:"普及"},
+      {c:"EX4", t:"write", q:"色が【ビミョウ】に違う。", a:"微妙"},
+      {c:"EX4", t:"write", q:"雨が地面に【シントウ】する。", a:"浸透"},
+      {c:"EX4", t:"write", q:"都市国家が【ハンエイ】する。", a:"繁栄"},
+      {c:"EX4", t:"write", q:"【フクザツ】な模様を描く。", a:"複雑"},
+      {c:"EX4", t:"write", q:"発言を【コウカイ】する。", a:"後悔"},
+      {c:"EX4", t:"write", q:"規則を【テッテイ】させる。", a:"徹底"},
+      {c:"EX4", t:"write", q:"【キョクタン】な例を挙げる。", a:"極端"},
+      {c:"EX4", t:"write", q:"【カンキョウ】破壊を防ぐ。", a:"環境"},
+      {c:"EX4", t:"write", q:"平和の【ショウチョウ】。", a:"象徴"},
+      {c:"EX4", t:"write", q:"絶好の【キカイ】を逃す。", a:"機会"},
+      {c:"EX4", t:"write", q:"救助を【ヨウセイ】する。", a:"要請"},
+      {c:"EX4", t:"write", q:"【シュンカン】を写し取る。", a:"瞬間"},
+      {c:"EX4", t:"write", q:"物語の【テンカイ】を追う。", a:"展開"},
+      {c:"EX4", t:"write", q:"海外に【タイザイ】する。", a:"滞在"},
+      {c:"EX4", t:"write", q:"自信を【ソウシツ】する。", a:"喪失"},
+      {c:"EX4", t:"write", q:"【シンチョウ】に行動する。", a:"慎重"},
+      {c:"EX4", t:"write", q:"【ショウドウ】的に叫ぶ。", a:"衝動"},
+      {c:"EX4", t:"write", q:"パーティーに【まねく】。", a:"招く"},
+      {c:"EX4", t:"write", q:"障害物を【ハイジョ】する。", a:"排除"},
+      {c:"EX4", t:"write", q:"接戦に【コウフン】する。", a:"興奮"},
+
+      {c:"EX5", t:"read", q:"【柔らかい】口調で話す。", a:"やわらかい"},
+      {c:"EX5", t:"read", q:"料理の素材を【吟味】する。", a:"ぎんみ"},
+      {c:"EX5", t:"read", q:"【唯一】の願いがかなう。", a:"ゆいいつ"},
+      {c:"EX5", t:"read", q:"少しの間【辛抱】する。", a:"しんぼう"},
+      {c:"EX5", t:"read", q:"己の意志を【貫く】。", a:"つらぬく"},
+      {c:"EX5", t:"read", q:"優勝旗を【掲げる】。", a:"かかげる"},
+      {c:"EX5", t:"read", q:"製品を【過剰】に供給する。", a:"かじょう"},
+      {c:"EX5", t:"read", q:"【静寂】に包まれる。", a:"せいじゃく"},
+      {c:"EX5", t:"read", q:"【語彙】が乏しい。", a:"ごい"},
+      {c:"EX5", t:"read", q:"人生の【岐路】に立つ。", a:"きろ"},
+      {c:"EX5", t:"read", q:"落ち込む友を【慰める】。", a:"なぐさめる"},
+      {c:"EX5", t:"read", q:"寺の名の【由来】を調べる。", a:"ゆらい"},
+      {c:"EX5", t:"read", q:"【滑らかな】肌触りの布。", a:"なめらかな"},
+      {c:"EX5", t:"read", q:"重要な任務を【遂行】する。", a:"すいこう"},
+      {c:"EX5", t:"read", q:"部屋の【隅】に棚を置く。", a:"すみ"},
+      {c:"EX5", t:"read", q:"車の流れが【滞る】。", a:"とどこおる"},
+      {c:"EX5", t:"read", q:"樹木を【伐採】する。", a:"ばっさい"},
+      {c:"EX5", t:"read", q:"【既成】事実として認める。", a:"きせい"},
+      {c:"EX5", t:"read", q:"練習の成果を【披露】する。", a:"ひろう"},
+      {c:"EX5", t:"read", q:"落ち着いて試験に【臨む】。", a:"のぞむ"},
+      {c:"EX5", t:"read", q:"【不朽】の名作と名高い絵。", a:"ふきゅう"},
+      {c:"EX5", t:"read", q:"【万全】の措置を講じる。", a:"ばんぜん"},
+      {c:"EX5", t:"read", q:"重い責任の【伴う】仕事。", a:"ともなう"},
+      {c:"EX5", t:"read", q:"公園のごみを【拾う】。", a:"ひろう"},
+      {c:"EX5", t:"read", q:"【雑踏】の中を歩く。", a:"ざっとう"},
+
+      {c:"EX6", t:"read", q:"急な事態に【慌てる】。", a:"あわてる"},
+      {c:"EX6", t:"read", q:"顔の【輪郭】を描く。", a:"りんかく"},
+      {c:"EX6", t:"read", q:"【平穏】な毎日を過ごす。", a:"へいおん"},
+      {c:"EX6", t:"read", q:"【率直】な意見を述べる。", a:"そっちょく"},
+      {c:"EX6", t:"read", q:"多くの【傑作】を生み出す。", a:"けっさく"},
+      {c:"EX6", t:"read", q:"【朗らかな】性格の人。", a:"ほがらかな"},
+      {c:"EX6", t:"read", q:"為替相場が【変動】する。", a:"へんどう"},
+      {c:"EX6", t:"read", q:"過去のことに【執着】する。", a:"しゅうちゃく"},
+      {c:"EX6", t:"read", q:"駄々をこねる子を【諭す】。", a:"さとす"},
+      {c:"EX6", t:"read", q:"夕飯の【支度】をする。", a:"したく"},
+      {c:"EX6", t:"read", q:"作品に思いを【凝縮】する。", a:"ぎょうしゅく"},
+      {c:"EX6", t:"read", q:"大きな損害を【被る】。", a:"こうむる"},
+      {c:"EX6", t:"read", q:"【膨大】な量の情報を扱う。", a:"ぼうだい"},
+      {c:"EX6", t:"read", q:"花壇の手入れを【怠る】。", a:"おこたる"},
+      {c:"EX6", t:"read", q:"新しい先生が【赴任】する。", a:"ふにん"},
+      {c:"EX6", t:"read", q:"相手の判断に【委ねる】。", a:"ゆだねる"},
+      {c:"EX6", t:"read", q:"腹筋を【鍛える】。", a:"きたえる"},
+      {c:"EX6", t:"read", q:"思い出を心に【刻む】。", a:"きざむ"},
+      {c:"EX6", t:"read", q:"広告を【掲載】する。", a:"けいさい"},
+      {c:"EX6", t:"read", q:"【円滑】な進行を心掛ける。", a:"えんかつ"},
+      {c:"EX6", t:"read", q:"話の内容が【矛盾】する。", a:"むじゅん"},
+      {c:"EX6", t:"read", q:"自然の【恩恵】を受ける。", a:"おんけい"},
+      {c:"EX6", t:"read", q:"集中力が【欠如】する。", a:"けつじょ"},
+      {c:"EX6", t:"read", q:"当初の目的を【遂げる】。", a:"とげる"},
+      {c:"EX6", t:"read", q:"午後から天気が【崩れる】。", a:"くずれる"},
+
+      {c:"EX7", t:"write", q:"原因を【ブンセキ】する。", a:"分析"},
+      {c:"EX7", t:"write", q:"【カンタン】な図に表す。", a:"簡単"},
+      {c:"EX7", t:"write", q:"新人俳優が脚光を【あびる】。", a:"浴びる"},
+      {c:"EX7", t:"write", q:"今の状況を【ハアク】する。", a:"把握"},
+      {c:"EX7", t:"write", q:"健康的な生活を【イジ】する。", a:"維持"},
+      {c:"EX7", t:"write", q:"体に疲労が【チクセキ】する。", a:"蓄積"},
+      {c:"EX7", t:"write", q:"決勝戦に【いどむ】。", a:"挑む"},
+      {c:"EX7", t:"write", q:"【けわしい】表情で考え込む。", a:"険しい"},
+      {c:"EX7", t:"write", q:"本番で【キンチョウ】する。", a:"緊張"},
+      {c:"EX7", t:"write", q:"人々に注意を【カンキ】する。", a:"喚起"},
+      {c:"EX7", t:"write", q:"苦手を【コクフク】する。", a:"克服"},
+      {c:"EX7", t:"write", q:"【インショウ】に残る体験。", a:"印象"},
+      {c:"EX7", t:"write", q:"【ジュンスイ】な気持ち。", a:"純粋"},
+      {c:"EX7", t:"write", q:"【メンミツ】な取材をする。", a:"綿密"},
+      {c:"EX7", t:"write", q:"修理を【イライ】する。", a:"依頼"},
+      {c:"EX7", t:"write", q:"山の上に城を【きずく】。", a:"築く"},
+      {c:"EX7", t:"write", q:"血液が【ジュンカン】する。", a:"循環"},
+      {c:"EX7", t:"write", q:"【シンケン】に話を聞く。", a:"真剣"},
+      {c:"EX7", t:"write", q:"費用を【フタン】する。", a:"負担"},
+      {c:"EX7", t:"write", q:"僧侶が念仏を【となえる】。", a:"唱える"},
+      {c:"EX7", t:"write", q:"客の要望を【ハンエイ】する。", a:"反映"},
+      {c:"EX7", t:"write", q:"【チツジョ】ある行動をする。", a:"秩序"},
+      {c:"EX7", t:"write", q:"宇宙に【カンシン】がある。", a:"関心"},
+      {c:"EX7", t:"write", q:"最新技術を【クシ】する。", a:"駆使"},
+      {c:"EX7", t:"write", q:"空気が【キハク】な山地。", a:"希薄"},
+
+      {c:"EX8", t:"write", q:"【キゲン】よく歌を歌う。", a:"機嫌"},
+      {c:"EX8", t:"write", q:"絶景に【アットウ】される。", a:"圧倒"},
+      {c:"EX8", t:"write", q:"【トクチョウ】のある話し方。", a:"特徴"},
+      {c:"EX8", t:"write", q:"小さな店を【いとなむ】。", a:"営む"},
+      {c:"EX8", t:"write", q:"【キボ】の大きな計画。", a:"規模"},
+      {c:"EX8", t:"write", q:"【イゼン】として未完成だ。", a:"依然"},
+      {c:"EX8", t:"write", q:"野球の【キソ】を教わる。", a:"基礎"},
+      {c:"EX8", t:"write", q:"【ショウゲキ】的なニュース。", a:"衝撃"},
+      {c:"EX8", t:"write", q:"【ダキョウ】せずに取り組む。", a:"妥協"},
+      {c:"EX8", t:"write", q:"友人を部に【カンユウ】する。", a:"勧誘"},
+      {c:"EX8", t:"write", q:"日本語に【ホンヤク】する。", a:"翻訳"},
+      {c:"EX8", t:"write", q:"天地【ソウゾウ】の神話。", a:"創造"},
+      {c:"EX8", t:"write", q:"論の【コンキョ】を示す。", a:"根拠"},
+      {c:"EX8", t:"write", q:"山頂に【トウタツ】する。", a:"到達"},
+      {c:"EX8", t:"write", q:"趣味に時間を【ついやす】。", a:"費やす"},
+      {c:"EX8", t:"write", q:"市場の【ケイコウ】をつかむ。", a:"傾向"},
+      {c:"EX8", t:"write", q:"参加を【ゼンテイ】に話す。", a:"前提"},
+      {c:"EX8", t:"write", q:"セーターを【あむ】。", a:"編む"},
+      {c:"EX8", t:"write", q:"ひたいの汗を【拭う】。", a:"ぬぐう"},
+      {c:"EX8", t:"write", q:"庭で野菜を【サイバイ】する。", a:"栽培"},
+      {c:"EX8", t:"write", q:"【シンコク】な事態に直面する。", a:"深刻"},
+      {c:"EX8", t:"write", q:"世の【フウチョウ】に逆らう。", a:"風潮"},
+      {c:"EX8", t:"write", q:"腕力を【ジマン】する。", a:"自慢"},
+      {c:"EX8", t:"write", q:"【ギセイ】を出さない。", a:"犠牲"},
+      {c:"EX8", t:"write", q:"危ない場所を【さける】。", a:"避ける"}
+    ];
+
+    const QUESTIONS = RAW_DATA.map((item, idx) => ({ id: idx + 1, ...item }));
+    let progressData = JSON.parse(localStorage.getItem("kanji_dojo_v1") || "{}");
+
+    function saveProgress() {
+      localStorage.setItem("kanji_dojo_v1", JSON.stringify(progressData));
+      updateMasterBadge();
+    }
+    function recordResult(id, isCorrect) {
+      if (!progressData[id]) progressData[id] = { ok: 0, ng: 0 };
+      if (isCorrect) progressData[id].ok++;
+      else progressData[id].ng++;
+      saveProgress();
+    }
+    function updateMasterBadge() {
+      const mastered = Object.values(progressData).filter(v => v.ok > 0 && v.ok >= v.ng).length;
+      document.getElementById("totalMasterBadge").textContent = `習得 ${mastered} / ${QUESTIONS.length}`;
+    }
+
+    let currentMode = "choice";
+    let activeList = [];
+    let currentIndex = 0;
+    let score = 0;
+    let selectedTiles = [];
+
+    document.querySelectorAll(".tab-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        currentMode = btn.dataset.mode;
+        document.getElementById("studyArea").style.display = "none";
+        document.getElementById("noteArea").style.display = "none";
+      });
+    });
+
+    function shuffle(arr) {
+      const a = [...arr];
+      for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
+      }
+      return a;
+    }
+
+    document.getElementById("startBtn").addEventListener("click", () => {
+      const cat = document.getElementById("categorySelect").value;
+      const cnt = document.getElementById("countSelect").value;
+
+      let pool = cat === "ALL" ? [...QUESTIONS] : QUESTIONS.filter(q => q.c === cat);
+
+      if (currentMode === "weak") {
+        pool = pool.filter(q => {
+          const st = progressData[q.id];
+          return st && st.ng > 0 && st.ng >= st.ok;
+        });
+        if (pool.length === 0) {
+          alert("現在この範囲に『苦手・ミス記録』の問題はありません！まずは他のモードで演習してみよう。");
+          return;
+        }
+      }
+
+      if (cnt !== "ORDER") {
+        pool = shuffle(pool).slice(0, Number(cnt));
+      }
+
+      activeList = pool;
+      currentIndex = 0;
+      score = 0;
+
+      if (currentMode === "note") {
+        renderNoteSheet(activeList);
+        return;
+      }
+
+      document.getElementById("noteArea").style.display = "none";
+      document.getElementById("studyArea").style.display = "block";
+      renderQuestion();
+    });
+
+    function formatSentence(qStr) {
+      return qStr.replace(/【(.+?)】/g, (_, inner) => `<span class="target">${inner}</span>`);
+    }
+
+    function renderQuestion() {
+      const q = activeList[currentIndex];
+      document.getElementById("progressText").textContent = `${currentIndex + 1} / ${activeList.length}`;
+      document.getElementById("scoreText").textContent = `正解: ${score}`;
+
+      const badge = document.getElementById("catBadge");
+      badge.className = "badge " + q.t;
+      badge.textContent = q.t === "write" ? "書き取り" : (q.t === "special" ? "特別な読み" : "読み");
+
+      document.getElementById("questionBox").innerHTML = formatSentence(q.q);
+      document.getElementById("feedbackBox").className = "feedback";
+      document.getElementById("feedbackBox").textContent = "";
+      document.getElementById("nextBtn").style.display = "none";
+
+      ["modeChoiceView", "modeTileView", "modeDrawView", "modeCardView"].forEach(id => {
+        document.getElementById(id).style.display = "none";
+      });
+
+      if (currentMode === "choice" || currentMode === "weak") {
+        setupChoiceMode(q);
+      } else if (currentMode === "tile") {
+        setupTileMode(q);
+      } else if (currentMode === "draw") {
+        setupDrawMode(q);
+      } else if (currentMode === "card") {
+        setupCardMode(q);
+      }
+    }
+
+    function setupChoiceMode(q) {
+      const view = document.getElementById("modeChoiceView");
+      view.style.display = "grid";
+      view.innerHTML = "";
+      document.getElementById("hintText").textContent = "正しいものを1つタップ（スマホ変換バレなし）";
+
+      const sameType = QUESTIONS.filter(item => item.t === q.t && item.a !== q.a);
+      const similarLen = sameType.filter(item => Math.abs(item.a.length - q.a.length) <= 1);
+      const sourcePool = similarLen.length >= 3 ? similarLen : sameType;
+      const distractors = shuffle(sourcePool).slice(0, 3).map(item => item.a);
+      const options = shuffle([q.a, ...distractors]);
+
+      options.forEach(opt => {
+        const btn = document.createElement("button");
+        btn.className = "choice-btn";
+        btn.textContent = opt;
+        btn.onclick = () => {
+          document.querySelectorAll(".choice-btn").forEach(b => b.disabled = true);
+          const isOk = opt === q.a;
+          if (isOk) {
+            btn.classList.add("correct");
+            score++;
+            showFeedback(true, `正解！ 「${q.a}」`);
+          } else {
+            btn.classList.add("wrong");
+            document.querySelectorAll(".choice-btn").forEach(b => {
+              if (b.textContent === q.a) b.classList.add("correct");
+            });
+            showFeedback(false, `不正解… 正解は「${q.a}」`);
+          }
+          recordResult(q.id, isOk);
+          document.getElementById("nextBtn").style.display = "block";
+        };
+        view.appendChild(btn);
+      });
+    }
+
+    function setupTileMode(q) {
+      document.getElementById("modeTileView").style.display = "block";
+      document.getElementById("hintText").textContent = "下のパネルから1文字ずつ順番にタップして答えを作ろう";
+      selectedTiles = [];
+
+      const ansChars = Array.from(q.a);
+      const dummyChars = [];
+      const otherPool = shuffle(QUESTIONS.filter(item => item.t === q.t && item.id !== q.id));
+      for (const item of otherPool) {
+        for (const ch of Array.from(item.a)) {
+          if (!ansChars.includes(ch) && !dummyChars.includes(ch)) {
+            dummyChars.push(ch);
+          }
+          if (ansChars.length + dummyChars.length >= Math.max(8, ansChars.length + 4)) break;
+        }
+        if (ansChars.length + dummyChars.length >= Math.max(8, ansChars.length + 4)) break;
+      }
+
+      const allTiles = shuffle([...ansChars, ...dummyChars]);
+      const poolEl = document.getElementById("tilePool");
+      poolEl.innerHTML = "";
+      document.getElementById("tileAnswerBox").textContent = "";
+
+      allTiles.forEach((ch, idx) => {
+        const btn = document.createElement("button");
+        btn.className = "tile-btn";
+        btn.textContent = ch;
+        btn.dataset.idx = idx;
+        btn.onclick = () => {
+          btn.classList.add("used");
+          selectedTiles.push({ ch, btn });
+          document.getElementById("tileAnswerBox").textContent = selectedTiles.map(t => t.ch).join("");
+        };
+        poolEl.appendChild(btn);
+      });
+    }
+
+    function clearTiles() {
+      if (selectedTiles.length === 0) return;
+      const last = selectedTiles.pop();
+      last.btn.classList.remove("used");
+      document.getElementById("tileAnswerBox").textContent = selectedTiles.map(t => t.ch).join("");
+    }
+
+    function submitTiles() {
+      const q = activeList[currentIndex];
+      const userAns = selectedTiles.map(t => t.ch).join("");
+      if (!userAns) return;
+      const isOk = userAns === q.a;
+      if (isOk) {
+        score++;
+        showFeedback(true, `大正解！ 「${q.a}」`);
+      } else {
+        showFeedback(false, `残念！ あなたの解答:「${userAns}」 / 正解:「${q.a}」`);
+      }
+      recordResult(q.id, isOk);
+      document.getElementById("nextBtn").style.display = "block";
+    }
+
+    const canvas = document.getElementById("drawPad");
+    const ctx = canvas.getContext("2d");
+    let drawing = false;
+
+    function initCanvasStyle() {
+      ctx.fillStyle = "#ffffff";
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+      ctx.strokeStyle = "#e2e8f0";
+      ctx.lineWidth = 1;
+      ctx.setLineDash([4, 4]);
+      ctx.beginPath();
+      ctx.moveTo(canvas.width / 2, 0);
+      ctx.lineTo(canvas.width / 2, canvas.height);
+      ctx.moveTo(0, canvas.height / 2);
+      ctx.lineTo(canvas.width, canvas.height / 2);
+      ctx.stroke();
+      ctx.setLineDash([]);
+      ctx.strokeStyle = "#0f172a";
+      ctx.lineWidth = 4;
+      ctx.lineCap = "round";
+      ctx.lineJoin = "round";
+    }
+
+    function getPos(e) {
+      const rect = canvas.getBoundingClientRect();
+      const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+      const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+      return {
+        x: (clientX - rect.left) * (canvas.width / rect.width),
+        y: (clientY - rect.top) * (canvas.height / rect.height)
+      };
+    }
+
+    canvas.addEventListener("pointerdown", e => {
+      drawing = true;
+      const p = getPos(e);
+      ctx.beginPath();
+      ctx.moveTo(p.x, p.y);
+    });
+    canvas.addEventListener("pointermove", e => {
+      if (!drawing) return;
+      const p = getPos(e);
+      ctx.lineTo(p.x, p.y);
+      ctx.stroke();
+    });
+    window.addEventListener("pointerup", () => { drawing = false; });
+
+    function clearCanvas() { initCanvasStyle(); }
+
+    function setupDrawMode(q) {
+      document.getElementById("modeDrawView").style.display = "block";
+      document.getElementById("hintText").textContent = "白い枠に指やペンで漢字（または読み）を書いて答え合わせしよう";
+      document.getElementById("revealDrawBtn").style.display = "block";
+      document.getElementById("drawJudgeBtns").style.display = "none";
+      initCanvasStyle();
+    }
+
+    function revealDrawAnswer() {
+      const q = activeList[currentIndex];
+      document.getElementById("revealDrawBtn").style.display = "none";
+      document.getElementById("drawJudgeBtns").style.display = "flex";
+      showFeedback(true, `正解： 【 ${q.a} 】`);
+    }
+
+    function judgeDraw(isOk) {
+      const q = activeList[currentIndex];
+      if (isOk) score++;
+      recordResult(q.id, isOk);
+      nextQuestion();
+    }
+
+    function setupCardMode(q) {
+      document.getElementById("modeCardView").style.display = "block";
+      document.getElementById("hintText").textContent = "頭の中で答えを思い浮かべてからタップ！";
+      document.getElementById("flipCardBtn").style.display = "block";
+      document.getElementById("cardJudgeBtns").style.display = "none";
+    }
+
+    function flipCard() {
+      const q = activeList[currentIndex];
+      document.getElementById("flipCardBtn").style.display = "none";
+      document.getElementById("cardJudgeBtns").style.display = "flex";
+      showFeedback(true, `答え： 【 ${q.a} 】`);
+    }
+
+    function showFeedback(isOk, text) {
+      const fb = document.getElementById("feedbackBox");
+      fb.textContent = text;
+      fb.className = "feedback show " + (isOk ? "ok" : "ng");
+    }
+
+    function nextQuestion() {
+      currentIndex++;
+      if (currentIndex >= activeList.length) {
+        document.getElementById("questionBox").innerHTML = `お疲れさま！ 完了！<br><span style="font-size:1.1rem;color:#38bdf8;">スコア: ${score} / ${activeList.length} 問正解</span>`;
+        ["modeChoiceView", "modeTileView", "modeDrawView", "modeCardView"].forEach(id => {
+          document.getElementById(id).style.display = "none";
+        });
+        document.getElementById("feedbackBox").className = "feedback";
+        document.getElementById("nextBtn").style.display = "none";
+        document.getElementById("hintText").textContent = "上の「この条件でスタート」から再挑戦できます";
+        return;
+      }
+      renderQuestion();
+    }
+
+    function renderNoteSheet(list) {
+      document.getElementById("studyArea").style.display = "none";
+      document.getElementById("noteArea").style.display = "block";
+      const container = document.getElementById("noteListContainer");
+      container.innerHTML = "";
+
+      list.forEach((q, i) => {
+        const row = document.createElement("div");
+        row.className = "note-item";
+        const formattedQ = q.q.replace(/【(.+?)】/g, '<span class="u">$1</span>');
+        row.innerHTML = `
+          <div class="note-q"><strong>(${i + 1})</strong> ${formattedQ}</div>
+          <div class="note-ans hidden-ans" onclick="this.classList.toggle('hidden-ans')">${q.a}</div>
+        `;
+        container.appendChild(row);
+      });
+    }
+
+    function toggleAllNoteAnswers(show) {
+      document.querySelectorAll(".note-ans").forEach(el => {
+        if (show) el.classList.remove("hidden-ans");
+        else el.classList.add("hidden-ans");
+      });
+    }
+
+    updateMasterBadge();
+
+    // ================= 英語（Unit 6）データ＆ロジック =================
+    const quizData = [
+      {
+        id: 1,
+        jp: "学校に行ければいいのに。",
+        parts: ["I ", null, " I ", null, " ", null, " to school."],
+        answers: ["wish", "could", "go"],
+        full: "I wish I could go to school.",
+        note: "【仮定法過去】I wish + 主語 + 過去形 で「〜だったらいいのに」を表します。"
+      },
+      {
+        id: 2,
+        jp: "あなたは今までにこのように感じたことはありますか。",
+        parts: ["Have you ever ", null, " ", null, " ", null, "?"],
+        answers: ["felt", "this", "way"],
+        full: "Have you ever felt this way?",
+        note: "【現在完了（経験）】Have you ever + 過去分詞 / this way（このように）。"
+      },
+      {
+        id: 3,
+        jp: "未使用の学用品を私たちに送ってください。",
+        parts: [null, " ", null, " ", null, " school ", null, "."],
+        answers: ["Send", "us", "unused", "supplies"],
+        full: "Send us unused school supplies.",
+        note: "【命令文】Send + 人 + モノ（人にモノを送る）。school supplies（学用品）。"
+      },
+      {
+        id: 4,
+        jp: "あなたたちは海外の子供たちにそれらを寄付することができます。",
+        parts: ["You can ", null, " them to children ", null, "."],
+        answers: ["donate", "abroad"],
+        full: "You can donate them to children abroad.",
+        note: "donate A to B（AをBに寄付する） / abroad（海外へ・海外の）。"
+      },
+      {
+        id: 5,
+        jp: "それまでに、26万個より多くのランドセルが送られています。",
+        parts: [null, " ", null, ", ", null, " ", null, " 260,000 backpacks have ", null, " ", null, "."],
+        answers: ["So", "far", "more", "than", "been", "sent"],
+        full: "So far, more than 260,000 backpacks have been sent.",
+        note: "So far（今のところ・それまでに） / have been + 過去分詞（現在完了の受動態）。"
+      },
+      {
+        id: 6,
+        jp: "もし勉強しなかったら、読んだり書いたりできないでしょう。",
+        parts: ["If you ", null, " ", null, ", you ", null, " read or write."],
+        answers: ["didn't", "study", "couldn't"],
+        full: "If you didn't study, you couldn't read or write.",
+        note: "【仮定法過去】If + 主語 + 過去形, 主語 + could(would) + 原形。"
+      },
+      {
+        id: 7,
+        jp: "学校のない生活を想像してください。",
+        parts: [null, " your life ", null, " school."],
+        answers: ["Imagine", "without"],
+        full: "Imagine your life without school.",
+        note: "Imagine（〜を想像する） / without（〜なしで・〜のない）。"
+      },
+      {
+        id: 8,
+        jp: "もしあなたが読み書きできなければ、本から情報を得ることができないでしょう。",
+        parts: ["If you ", null, " ", null, ", you ", null, " get information ", null, " books."],
+        answers: ["were", "illiterate", "couldn't", "through"],
+        full: "If you were illiterate, you couldn't get information through books.",
+        note: "仮定法のbe動詞は原則 were を使用。illiterate（読み書きができない）/ through（〜を通して）。"
+      },
+      {
+        id: 9,
+        jp: "もし、彼が私の電話番号を知っていれば、私に電話をかけてくれるのにな。",
+        parts: ["If he ", null, " my phone number, he ", null, " ", null, " me."],
+        answers: ["knew", "would", "call"],
+        full: "If he knew my phone number, he would call me.",
+        note: "【仮定法過去】know の過去形 knew と will の過去形 would を使います。"
+      },
+      {
+        id: 10,
+        jp: "生徒たちは学校の用意ができています。",
+        parts: ["Students are ", null, " ", null, " school."],
+        answers: ["ready", "for"],
+        full: "Students are ready for school.",
+        note: "be ready for 〜（〜の準備ができている）。"
+      },
+      {
+        id: 11,
+        jp: "子供たちは屋外でランドセルを机として使うことができます。",
+        parts: ["Children can use backpacks ", null, " desks ", null, " the ", null, " ", null, "."],
+        answers: ["as", "in", "open", "air"],
+        full: "Children can use backpacks as desks in the open air.",
+        note: "use A as B（AをBとして使う） / in the open air（屋外で）。"
+      },
+      {
+        id: 12,
+        jp: "ランドセルの大部分はペンとノートと一緒に届きます。",
+        parts: [null, " ", null, " backpacks come with pens and notebooks."],
+        answers: ["Most", "of"],
+        full: "Most of backpacks come with pens and notebooks.",
+        note: "Most of 〜（〜の大部分） / come with 〜（〜と一緒に届く・〜が付いている）。"
+      },
+      {
+        id: 13,
+        jp: "そのことが彼らの両親に息子や娘を学校に通わせるように促すことになります。",
+        parts: ["It ", null, " their ", null, " ", null, " send their ", null, " (and) ", null, " to school."],
+        answers: ["encourages", "parents", "to", "sons", "daughters"],
+        full: "It encourages their parents to send their sons and daughters to school.",
+        note: "encourage + 人 + to + 動詞の原形（人に〜するよう促す）。主語が It なので三単現の s をつけます。"
+      },
+      {
+        id: 14,
+        jp: "他の物品やサービスが地球上のあちこちである国から別の国へと移動しています。",
+        parts: [null, " goods and ", null, " travel from ", null, " country to ", null, " all around the ", null, "."],
+        answers: ["Other", "services", "one", "another", "globe"],
+        full: "Other goods and services travel from one country to another all around the globe.",
+        note: "from one 〜 to another（ある〜から別の〜へ） / the globe（地球）。"
+      },
+      {
+        id: 15,
+        jp: "日本は生き残るために外国との貿易に頼っています。",
+        parts: ["Japan ", null, " ", null, " foreign trade ", null, " its ", null, "."],
+        answers: ["depends", "on", "for", "survival"],
+        full: "Japan depends on foreign trade for its survival.",
+        note: "depend on A for B（BのためにAに頼る） / survival（生き残り・生存）。"
+      },
+      {
+        id: 16,
+        jp: "私たちが食べている鶏肉の3分の1は外国から来ています。",
+        parts: [null, " ", null, " the chicken ", null, " we eat ", null, " from other countries."],
+        answers: ["one-third", "of", "that", "comes"],
+        full: "One-third of the chicken that we eat comes from other countries.",
+        note: "one-third（3分の1） / that（関係代名詞） / 主語が単数扱いなので comes。"
+      },
+      {
+        id: 17,
+        jp: "もし私たちが鶏肉を輸入しなかったら、フライドチキンはかなり高価になっているでしょう。",
+        parts: ["If we ", null, " ", null, " chicken, fried chicken ", null, " be ", null, " ", null, "."],
+        answers: ["didn't", "import", "would", "quite", "expensive"],
+        full: "If we didn't import chicken, fried chicken would be quite expensive.",
+        note: "import（輸入する） / quite（かなり） / expensive（高価な）。"
+      },
+      {
+        id: 18,
+        jp: "実際、多くの商品が海外で作られています。",
+        parts: [null, " ", null, ", many products are made in other countries."],
+        answers: ["In", "fact"],
+        full: "In fact, many products are made in other countries.",
+        note: "In fact（実際・実は） / are made（作られている：受動態）。"
+      },
+      {
+        id: 19,
+        jp: "電子機器も例外ではありません。",
+        parts: [null, " devices are ", null, " ", null, "."],
+        answers: ["Electronic", "no", "exception"],
+        full: "Electronic devices are no exception.",
+        note: "Electronic（電子の） / be no exception（例外ではない）。"
+      },
+      {
+        id: 20,
+        jp: "私たちの外国との関係はますます相互依存するようになっています。",
+        parts: ["Our ", null, " with foreign countries are becoming ", null, " and ", null, " ", null, "."],
+        answers: ["relationships", "more", "more", "interdependent"],
+        full: "Our relationships with foreign countries are becoming more and more interdependent.",
+        note: "more and more 〜（ますます〜） / interdependent（相互に依存し合う）。"
+      }
+    ];
+
+    let currentEnQuestions = [...quizData];
+    let showAllEn = false;
+
+    function normalizeEn(str) {
+      return str
+        .trim()
+        .toLowerCase()
+        .replace(/[’‘]/g, "'")
+        .replace(/\s+/g, " ");
+    }
+
+    function renderEnQuiz() {
+      const container = document.getElementById("enQuizContainer");
+      container.innerHTML = "";
+      document.getElementById("enScoreBoard").style.display = "none";
+
+      currentEnQuestions.forEach((q, idx) => {
+        const card = document.createElement("div");
+        card.className = "question-card";
+        card.id = `en-card-${idx}`;
+
+        const jp = document.createElement("div");
+        jp.className = "jp-text";
+        jp.textContent = `(${q.id}) ${q.jp}`;
+        card.appendChild(jp);
+
+        const en = document.createElement("div");
+        en.className = "en-sentence";
+
+        let blankIndex = 0;
+        q.parts.forEach(part => {
+          if (part !== null) {
+            const span = document.createElement("span");
+            span.textContent = part;
+            en.appendChild(span);
+          } else {
+            const ans = q.answers[blankIndex];
+            const input = document.createElement("input");
+            input.type = "text";
+            input.className = "blank";
+            input.dataset.qIdx = idx;
+            input.dataset.bIdx = blankIndex;
+            input.autocomplete = "off";
+            input.autocapitalize = "none";
+            input.spellcheck = false;
+            input.style.width = `${Math.max(ans.length * 11 + 20, 64)}px`;
+            en.appendChild(input);
+            blankIndex++;
+          }
+        });
+        card.appendChild(en);
+
+        const fb = document.createElement("div");
+        fb.className = "en-feedback" + (showAllEn ? " show" : "");
+        fb.id = `en-fb-${idx}`;
+        fb.innerHTML = `
+          <div class="answer-key">正解：${q.full}</div>
+          <div class="grammar-note">${q.note}</div>
+        `;
+        card.appendChild(fb);
+
+        container.appendChild(card);
+      });
+    }
+
+    function gradeEnQuiz() {
+      let correctCount = 0;
+
+      currentEnQuestions.forEach((q, idx) => {
+        const card = document.getElementById(`en-card-${idx}`);
+        const fb = document.getElementById(`en-fb-${idx}`);
+        const inputs = card.querySelectorAll("input.blank");
+        let allBlankCorrect = true;
+
+        inputs.forEach((input, bIdx) => {
+          const userVal = normalizeEn(input.value);
+          const expected = normalizeEn(q.answers[bIdx]);
+
+          input.classList.remove("correct", "wrong");
+
+          const isMatch =
+            userVal === expected ||
+            (q.id === 13 && bIdx === 0 && userVal === "encourage");
+
+          if (isMatch) {
+            input.classList.add("correct");
+          } else {
+            input.classList.add("wrong");
+            allBlankCorrect = false;
+          }
+        });
+
+        card.classList.remove("is-correct", "is-wrong");
+        if (allBlankCorrect) {
+          card.classList.add("is-correct");
+          correctCount++;
+        } else {
+          card.classList.add("is-wrong");
+        }
+        fb.classList.add("show");
+      });
+
+      const scoreBoard = document.getElementById("enScoreBoard");
+      scoreBoard.textContent = `結果：${currentEnQuestions.length} 問中 ${correctCount} 問正解！`;
+      scoreBoard.style.display = "block";
+      scoreBoard.scrollIntoView({ behavior: "smooth", block: "center" });
+    }
+
+    function resetEnQuiz(doShuffle) {
+      showAllEn = false;
+      currentEnQuestions = [...quizData];
+      if (doShuffle) {
+        for (let i = currentEnQuestions.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [currentEnQuestions[i], currentEnQuestions[j]] = [currentEnQuestions[j], currentEnQuestions[i]];
+        }
+      }
+      renderEnQuiz();
+    }
+
+    function toggleAllEnAnswers() {
+      showAllEn = !showAllEn;
+      document.querySelectorAll(".en-feedback").forEach(el => {
+        el.classList.toggle("show", showAllEn);
+      });
+    }
+
+    renderEnQuiz();
+  </script>
 </body>
 </html>
